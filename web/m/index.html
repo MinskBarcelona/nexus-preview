@@ -2906,9 +2906,7 @@ html body.mob #stage .detail .lead{font-size:49px!important}
 html body.mob #stage .detail .body{font-size:47px!important}
 html body.mob #stage .swl{font-size:39px!important}
 .lang button{position:relative}.lang button::after{content:"";position:absolute;inset:-26px -6px}
-.mdots button,.isdots button{position:relative}html body.mob.short #stage #p-mod #mcards{translate:0 -50px}
-html body.mob.short #stage #p-mod .mc .mx{font-size:37px!important}
-html body.mob #stage #p-inst #iswrap{translate:0 115px}
+.mdots button,.isdots button{position:relative}html body.mob.short #stage #p-mod .mc .mx{font-size:37px!important}
 /* Menú de seccions i etiquetes de la home: icona visible, text sencer, aire (3-XII) */
 html body.mob #stage .hnav{height:184px!important;padding:10px!important;gap:6px!important}
 html body.mob #stage .hi{gap:8px!important;padding:10px 4px!important;line-height:1.1!important}
@@ -2922,21 +2920,17 @@ html body.mob #stage .tile .ring{width:150px!important;height:150px!important;ma
 html body.mob #stage .tile b{font-size:36px!important;position:relative;z-index:2;text-shadow:0 2px 10px #000,0 0 4px #000}
 html body.mob #stage #p-tech .chip{translate:0 50px}
 html body.mob #stage #p-ai #a2{translate:0 130px}
-html body.mob #stage #p-mod #mcards{translate:0 200px}
-html body.mob #stage #p-des .dcard{translate:0 160px}
 /* Pantalla fixa adaptada (3-XII): res no queda sota «Book a meeting» (comença a y≈1726) */
 html body.mob #stage .kicker,html body.mob #stage .kicker span,html body.mob #stage .kicker .nx{font-size:36px!important}
 html body.mob.short #stage #p-des .dstat{translate:0 130px}
 html body.mob.short #stage #p-des .dzoom{translate:0 90px}
-html body.mob.short #stage #p-des .dcard{translate:0 -130px}
-html body.mob.short #stage #p-inst #iswrap{translate:0 -105px}
 html body.mob.short #stage #p-inst .is .ib{font-size:37px!important}
 
-/* «Book a meeting» a dalt a la dreta (EN/DE ocult fins que es validi l'alemany) · 3-XII */
+/* «Book a meeting» a baix i centrat (zona còmoda del polze); EN/DE ocult fins que es validi l'alemany · 3-XII */
 html body.mob #stage .lang{display:none!important}
-html body.mob #stage .bcta{top:58px!important;bottom:auto!important;left:auto!important;right:56px!important;translate:none!important;height:121px!important;padding:0 40px 0 34px!important;gap:12px!important}
-html body.mob #stage .bcta span{font-size:36px!important}
-html body.mob #stage .bcta .ms{width:40px!important;height:40px!important}
+html body.mob #stage .bcta{top:auto!important;bottom:calc(64px + var(--ex,0px) * .25)!important;left:50%!important;right:auto!important;translate:-50% 0!important;height:132px!important;min-width:520px;justify-content:center;padding:0 56px 0 46px!important;gap:14px!important}
+html body.mob #stage .bcta span{font-size:38px!important}
+html body.mob #stage .bcta .ms{width:44px!important;height:44px!important}
 /* Indicador de passos: línies curtes i juntes dins d'una càpsula; cada línia té 36×47 px de zona tàctil */
 html body.mob #stage .page>.mdots,html body.mob #stage .page>.isdots{top:calc(1730px + var(--ex,0px) * .7)!important;translate:none!important;left:50%!important;right:auto!important;width:auto!important;transform:translateX(-50%);gap:0!important;padding:0 18px!important;border-radius:70px;background:rgba(14,16,24,.45);border:1px solid rgba(255,255,255,.10)}
 html body.mob #stage .mdots button,html body.mob #stage .isdots button{all:unset;position:relative;display:block;width:100px!important;height:130px!important;cursor:pointer;background:none!important;box-shadow:none!important}
@@ -2952,11 +2946,9 @@ html body.mob #stage.has-detail .page.on#p-tech .head h1{opacity:.15;transition:
 html body.mob #stage #d-spec,html body.mob #stage #d-spec *{font-size:32px!important;line-height:1.45!important}
 html body.mob #stage #d-spec dl{grid-template-columns:1fr!important;row-gap:0!important}
 html body.mob #stage #d-spec dd{white-space:normal!important;margin-bottom:12px!important}
-/* Home: «Book a meeting» a baix i centrat (a les seccions, a dalt a la dreta) */
-html body.mob #stage:has(#p-home.on) .bcta{top:auto!important;bottom:calc(70px + var(--ex,0px) * .25)!important;right:auto!important;left:50%!important;translate:-50% 0!important}
 /* Degradat inferior del tòtem: el vídeo es fon a negre cap a baix */
 html body.mob #stage .lnd-hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 45%,#000 92%)}
-html body.mob #stage .page>.swhint{top:calc(1870px + var(--ex,0px) * .7)!important;bottom:auto!important;translate:none!important}
+html body.mob #stage .page>.swhint{display:none!important}
 /* Panell obert (xifra, gràfic, mockup): fons més fosc com al tòtem i el subtítol s'amaga perquè no es llegeixi a través del vidre */
 html body.mob #stage.has-detail .page.on .lnd-hdr{filter:brightness(.4) saturate(.8);transition:filter .6s ease}
 html body.mob #stage .page .lnd-hdr{transition:filter .6s ease}
@@ -3715,5 +3707,23 @@ window.__mState=function(){ let s=0; try{ if(page==="mod") s=Math.max(0,modA); i
 { const m=/^(\w+)(?:-(\d+))?(?::(\w+))?$/.exec(location.hash.slice(1)); if(m&&m[1]!=="home") setTimeout(()=>{ try{ __mGo(m[1],m[2],m[3]); }catch(e){} },60); }
 { const _go=go; go=function(p){ try{ document.querySelectorAll("#p-"+p+" video").forEach(v=>{ if(v.preload==="none"){ v.preload="auto"; try{v.load();}catch(e){} } }); }catch(e){} _go(p); try{ history.replaceState(null,"",p==="home"?location.pathname:"#"+p); }catch(e){} }; }
 </script>
+<script>/* mòbil: la targeta activa sempre just a sobre dels punts del carrusel, i els punts just a sobre de «Book a meeting» */
+(()=>{const st=document.getElementById('stage');if(!st)return;
+const G1=26,G2=30;
+const conf=[['p-mod','#mcards','#mcards .mc.on','#mdots'],['p-inst','#iswrap','#iswrap .is.on:not(.isapp)','#isdots'],['p-des','.dcard','.dcard',null]];
+function run(){ if(!document.body.classList.contains('mob'))return; const K=st.getBoundingClientRect().width/1080; if(!K)return;
+  const cta=st.querySelector('.bcta'); if(!cta)return; const ctaTop=cta.offsetTop;
+  st.querySelectorAll('.page>.hint').forEach(h=>{ const ht=ctaTop-G2-(h.offsetHeight||50); h.style.setProperty('top',ht+'px','important'); h.style.setProperty('translate','none','important'); });
+  conf.forEach(([pid,wrapSel,cardSel,dotSel])=>{ const P=document.getElementById(pid); if(!P)return; const wrap=P.querySelector(wrapSel); if(!wrap)return;
+    let limit=ctaTop-G2;
+    if(dotSel){ const d=P.querySelector(dotSel); if(d){ const dh=d.offsetHeight||130; const dt=ctaTop-G2-dh; d.style.setProperty('top',dt+'px','important'); limit=dt-G1; } }
+    const card=P.querySelector(cardSel); if(!card||card.offsetHeight===0){ wrap.style.translate=''; return; }
+    const cur=parseFloat(wrap.dataset.ty||0); const r=card.getBoundingClientRect(), sr=st.getBoundingClientRect();
+    const bottom=(r.bottom-sr.top)/K - cur; const ty=Math.round(limit-bottom);
+    if(Math.abs(ty-cur)>1){ wrap.dataset.ty=ty; wrap.style.setProperty('translate','0 '+ty+'px','important'); } }); }
+let raf=0; const kick=()=>{ if(!raf) raf=requestAnimationFrame(()=>{raf=0;run();}); };
+new MutationObserver(kick).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});
+addEventListener('resize',kick); setInterval(run,500); run();
+})();</script>
 </body>
 </html>
