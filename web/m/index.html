@@ -3652,7 +3652,7 @@ window.__mGo=function(h,st,k){ st=+st||0; k=k||null; if(!h||!document.getElement
   if(h==="inst") setTimeout(()=>{ instShow(st); instAuto(); },760); };
 window.__mState=function(){ let s=0; try{ if(page==="mod") s=Math.max(0,modA); if(page==="inst") s=Math.max(0,instA); }catch(e){} return {id:page,st:s,k:(page==="ai"||page==="tech")&&typeof open==="string"?open:null}; };
 { const m=/^(\w+)(?:-(\d+))?(?::(\w+))?$/.exec(location.hash.slice(1)); if(m&&m[1]!=="home") setTimeout(()=>{ try{ __mGo(m[1],m[2],m[3]); }catch(e){} },60); }
-{ const _go=go; go=function(p){ _go(p); try{ history.replaceState(null,"",p==="home"?location.pathname:"#"+p); }catch(e){} }; }
+{ const _go=go; go=function(p){ try{ document.querySelectorAll("#p-"+p+" video").forEach(v=>{ if(v.preload==="none"){ v.preload="auto"; try{v.load();}catch(e){} } }); }catch(e){} _go(p); try{ history.replaceState(null,"",p==="home"?location.pathname:"#"+p); }catch(e){} }; }
 </script>
 </body>
 </html>
