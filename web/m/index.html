@@ -2940,7 +2940,7 @@ html body.mob #stage #d-spec,html body.mob #stage #d-spec *{font-size:32px!impor
 html body.mob #stage #d-spec dl{grid-template-columns:1fr!important;row-gap:0!important}
 html body.mob #stage #d-spec dd{white-space:normal!important;margin-bottom:12px!important}
 /* Degradat inferior del tòtem: el vídeo es fon a negre cap a baix */
-html body.mob #stage .lnd-hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 45%,#000 92%)}
+html body.mob #stage .lnd-hdr::before{content:"";position:absolute;left:0;right:0;top:auto;bottom:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 45%,#000 92%)}
 html body.mob #stage .page>.swhint{display:none!important}
 /* Panell obert (xifra, gràfic, mockup): fons més fosc com al tòtem i el subtítol s'amaga perquè no es llegeixi a través del vidre */
 html body.mob #stage.has-detail .page.on .lnd-hdr{filter:brightness(.4) saturate(.8);transition:filter .6s ease}
@@ -2954,22 +2954,26 @@ html body.mob #stage .page .hero,html body.mob #stage .page .aihero,html body.mo
 html body.mob #stage.has-detail .page.on .hero,html body.mob #stage.has-detail .page.on .aihero{filter:brightness(.45) saturate(.85)}
 html body.mob #stage:has(.appov.on,.meetov.on,.vidov.on) .page.on .lnd-hdr,html body.mob #stage:has(.appov.on,.meetov.on,.vidov.on) .page.on .hero,html body.mob #stage:has(.appov.on,.meetov.on,.vidov.on) .page.on .aihero{filter:brightness(.4) saturate(.8)}
 
-/* Installation · pas de l'app (mòbil): mòbil + títol i text a la dreta, botons 2×2 a sota; mides accessibles */
-html body.mob #stage #p-inst .is.isapp{display:grid!important;grid-template-columns:230px 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"ph t" "ph x" "ls ls";column-gap:40px!important;row-gap:22px;left:-80px!important;right:-80px!important;padding:0 50px!important;height:auto!important;align-items:start;justify-content:stretch!important}
+/* Installation · pas de l'app (mòbil): títol i text a dalt a tot l'ample; a sota, mòbil gran a l'esquerra i els 4 botons a la dreta */
+html body.mob #stage #p-inst .is.isapp{display:grid!important;grid-template-columns:308px 1fr;grid-template-rows:auto auto auto;grid-template-areas:"t t" "x x" "ph ls";column-gap:44px!important;row-gap:20px;left:-80px!important;right:-80px!important;padding:0 50px!important;height:auto!important;align-items:center;justify-content:stretch!important}
 html body.mob #stage #p-inst .isapp .apcol{display:contents!important}
-html body.mob #stage #p-inst .isapp .apphone2{grid-area:ph;width:410px!important;height:880px!important;scale:.56;transform-origin:0 0;margin:0 -180px -387px 0!important}
+html body.mob #stage #p-inst .isapp .apphone2{grid-area:ph;width:410px!important;height:880px!important;scale:.75;transform-origin:0 0;margin:0 -102px -220px 0!important;align-self:start}
 html body.mob #stage #p-inst .isapp b{grid-area:t;font-size:46px!important;line-height:1.15!important}
-html body.mob #stage #p-inst .isapp .ix{grid-area:x;font-size:38px!important;line-height:1.4!important;margin:0!important;color:#DADADD}
-html body.mob #stage #p-inst .isapp .aplist2{grid-area:ls;width:auto!important;display:grid!important;grid-template-columns:1fr 1fr;gap:14px!important;margin:6px 0 0!important}
-html body.mob #stage #p-inst .isapp .aplist2 .apb{min-height:121px!important;padding:16px 22px!important;font-size:36px!important;line-height:1.15}
+html body.mob #stage #p-inst .isapp .ix{grid-area:x;font-size:38px!important;line-height:1.4!important;margin:0 0 8px!important;color:#DADADD}
+html body.mob #stage #p-inst .isapp .aplist2{grid-area:ls;width:auto!important;display:flex!important;flex-direction:column;gap:14px!important;margin:0!important}
+html body.mob #stage #p-inst .isapp .aplist2 .apb{min-height:121px!important;padding:16px 24px!important;font-size:36px!important;line-height:1.15}
 html body.mob #stage #p-inst .isapp .aplist2 .apb .apn{font-size:33px!important}
 html body.mob #stage #p-inst .isapp .aplist2 .apb span:last-child{white-space:normal!important;font-size:36px!important}
 html body.mob #stage #p-inst .isapp .aptap{display:none!important}
+html body.mob #stage #p-inst.app .head .sub{opacity:0;transition:opacity .4s}
+/* el vídeo de fons de l'app es fon per dalt (no es veu el tall) */
+html body.mob #stage #p-inst .lnd-hdr video{transition:-webkit-mask-position .8s}
 
 /* Installation · app en pantalles baixes: el subtítol s'amaga i el mòbil es fa una mica més petit perquè no trepitgi el títol */
 html body.mob.short #stage #p-inst.app .head .sub{opacity:0}
-html body.mob.short #stage #p-inst .isapp .apphone2{scale:.48;margin:0 -213px -458px 0!important}
-html body.mob.short #stage #p-inst .is.isapp{grid-template-columns:197px 1fr}
+html body.mob.short #stage #p-inst .isapp .apphone2{scale:.6;margin:0 -164px -352px 0!important}
+html body.mob.short #stage #p-inst .is.isapp{grid-template-columns:246px 1fr;row-gap:14px}
+html body.mob.short #stage #p-inst .isapp .aplist2 .apb{min-height:116px!important}
 /* Design en pantalles baixes: xifra més compacta perquè no toqui el producte */
 html body.mob.short #stage #p-des .dnum{font-size:104px!important}
 
