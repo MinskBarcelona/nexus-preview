@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Visor mòbil · Nexus web</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#1b2046 0%,#07080f 70%);color:#fff;font:14px/1.4 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center}
+  header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:16px}
+  header b{margin-right:8px;font-weight:600;letter-spacing:.02em}
+  button,a.btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;text-decoration:none}
+  button.on{background:#4256F9;border-color:#4256F9}
+  .wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 16px 24px;width:100%}
+  .phone{position:relative;border-radius:56px;padding:14px;background:#0b0b0e;box-shadow:0 0 0 2px #2a2c36,0 30px 80px rgba(0,0,0,.6);transform-origin:top center}
+  .phone iframe{display:block;border:0;border-radius:44px;background:#000}
+  .island{position:absolute;top:24px;left:50%;translate:-50% 0;width:120px;height:34px;border-radius:20px;background:#000;z-index:2;pointer-events:none}
+  .info{opacity:.6;font-size:12px;padding-bottom:14px}
+</style>
+</head>
+<body>
+<header>
+  <b>Visor mòbil</b>
+  <button data-w="393" data-h="852" class="on">iPhone 15 · 393×852</button>
+  <button data-w="430" data-h="932">iPhone 15 Pro Max · 430×932</button>
+  <button data-w="375" data-h="667">iPhone SE · 375×667</button>
+  <button data-w="412" data-h="915">Android · 412×915</button>
+  <button id="rl">↻ Recarregar</button>
+  <a class="btn" id="nw" target="_blank">Obrir en pestanya</a>
+</header>
+<div class="wrap"><div class="phone" id="ph"><div class="island"></div><iframe id="f" title="Nexus mòbil"></iframe></div></div>
+<div class="info" id="inf"></div>
+<script>
+const f=document.getElementById('f'), ph=document.getElementById('ph'), inf=document.getElementById('inf');
+let W=393,H=852;
+const url=()=>'m/index.html?v='+Date.now();
+function load(){ const u=url(); f.src=u; document.getElementById('nw').href=u; }
+function fit(){ f.width=W; f.height=H; const avail=innerHeight-ph.getBoundingClientRect().top-40, s=Math.min(1,avail/(H+28),(innerWidth-32)/(W+28)); ph.style.transform='scale('+s+')'; ph.style.marginBottom=((H+28)*(s-1))+'px'; inf.textContent=W+'×'+H+' px · escala '+Math.round(s*100)+'%'; }
+document.querySelectorAll('button[data-w]').forEach(b=>b.onclick=()=>{ document.querySelectorAll('button[data-w]').forEach(x=>x.classList.remove('on')); b.classList.add('on'); W=+b.dataset.w; H=+b.dataset.h; fit(); load(); });
+document.getElementById('rl').onclick=load;
+addEventListener('resize',fit); fit(); load();
+</script>
+</body>
+</html>
