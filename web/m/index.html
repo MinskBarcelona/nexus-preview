@@ -2946,6 +2946,18 @@ html body.mob #stage .mdots button:focus-visible::before,html body.mob #stage .i
 /* Installation pas app: el mòbil no trepitja el títol */
 html body.mob #stage #p-inst .is.isapp{translate:0 30px}
 html body.mob.short #stage #p-inst .is.isapp{translate:0 150px;scale:.9}
+
+html body.mob #stage #p-tech ~ .detail,html body.mob #stage .detail{margin-top:0}
+html body.mob #stage.has-detail .page.on#p-tech .head h1{opacity:.15;transition:opacity .3s}
+html body.mob #stage #d-spec,html body.mob #stage #d-spec *{font-size:32px!important;line-height:1.45!important}
+html body.mob #stage #d-spec dl{grid-template-columns:1fr!important;row-gap:0!important}
+html body.mob #stage #d-spec dd{white-space:normal!important;margin-bottom:12px!important}
+/* Panell obert (xifra, gràfic, mockup): fons més fosc com al tòtem i el subtítol s'amaga perquè no es llegeixi a través del vidre */
+html body.mob #stage.has-detail .page.on .lnd-hdr{filter:brightness(.4) saturate(.8);transition:filter .6s ease}
+html body.mob #stage .page .lnd-hdr{transition:filter .6s ease}
+html body.mob #stage.has-detail .page.on .head .sub{opacity:0;transition:opacity .3s}
+html body.mob #stage.has-detail .page.on .chip:not(.on){opacity:.25}
+html body.mob #stage .detail{background:linear-gradient(160deg,rgba(66,86,249,.16),rgba(14,16,28,.0) 55%),rgba(10,12,22,.9)!important}
 </style>
 <style id="mob">
 #presenter,#m-ui,#m-ui .holder{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
