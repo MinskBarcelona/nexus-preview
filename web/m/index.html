@@ -2922,8 +2922,8 @@ html body.mob #stage #p-tech .chip{translate:0 50px}
 html body.mob #stage #p-ai #a2{translate:0 130px}
 /* Pantalla fixa adaptada (3-XII): res no queda sota «Book a meeting» (comença a y≈1726) */
 html body.mob #stage .kicker,html body.mob #stage .kicker span,html body.mob #stage .kicker .nx{font-size:36px!important}
-html body.mob.short #stage #p-des .dstat{translate:0 130px}
-html body.mob.short #stage #p-des .dzoom{translate:0 90px}
+html body.mob.short #stage #p-des .dstat{translate:0 98px}
+html body.mob.short #stage #p-des .dzoom{translate:0 120px}
 html body.mob.short #stage #p-inst .is .ib{font-size:37px!important}
 
 /* «Book a meeting» a baix i centrat (zona còmoda del polze); EN/DE ocult fins que es validi l'alemany · 3-XII */
@@ -2938,8 +2938,6 @@ html body.mob #stage .mdots button::before,html body.mob #stage .isdots button::
 html body.mob #stage .mdots button.on::before,html body.mob #stage .isdots button.on::before{width:70px;background:#4256F9;box-shadow:0 0 14px rgba(66,86,249,.7)}
 html body.mob #stage .mdots button:focus-visible::before,html body.mob #stage .isdots button:focus-visible::before{outline:3px solid #fff;outline-offset:6px}
 /* Installation pas app: el mòbil no trepitja el títol */
-html body.mob #stage #p-inst .is.isapp{translate:0 30px}
-html body.mob.short #stage #p-inst .is.isapp{translate:0 150px;scale:.9}
 
 html body.mob #stage #p-tech ~ .detail,html body.mob #stage .detail{margin-top:0}
 html body.mob #stage.has-detail .page.on#p-tech .head h1{opacity:.15;transition:opacity .3s}
@@ -2960,6 +2958,25 @@ html body.mob #stage .detail{background:linear-gradient(160deg,rgba(66,86,249,.1
 html body.mob #stage .page .hero,html body.mob #stage .page .aihero,html body.mob #stage .page .dzoom,html body.mob #stage .page .mfx,html body.mob #stage .page .igfx{transition:filter .6s ease}
 html body.mob #stage.has-detail .page.on .hero,html body.mob #stage.has-detail .page.on .aihero{filter:brightness(.45) saturate(.85)}
 html body.mob #stage:has(.appov.on,.meetov.on,.vidov.on) .page.on .lnd-hdr,html body.mob #stage:has(.appov.on,.meetov.on,.vidov.on) .page.on .hero,html body.mob #stage:has(.appov.on,.meetov.on,.vidov.on) .page.on .aihero{filter:brightness(.4) saturate(.8)}
+
+/* Installation · pas de l'app (mòbil): mòbil + títol i text a la dreta, botons 2×2 a sota; mides accessibles */
+html body.mob #stage #p-inst .is.isapp{display:grid!important;grid-template-columns:230px 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"ph t" "ph x" "ls ls";column-gap:40px!important;row-gap:22px;left:-80px!important;right:-80px!important;padding:0 50px!important;height:auto!important;align-items:start;justify-content:stretch!important}
+html body.mob #stage #p-inst .isapp .apcol{display:contents!important}
+html body.mob #stage #p-inst .isapp .apphone2{grid-area:ph;width:410px!important;height:880px!important;scale:.56;transform-origin:0 0;margin:0 -180px -387px 0!important}
+html body.mob #stage #p-inst .isapp b{grid-area:t;font-size:46px!important;line-height:1.15!important}
+html body.mob #stage #p-inst .isapp .ix{grid-area:x;font-size:38px!important;line-height:1.4!important;margin:0!important;color:#DADADD}
+html body.mob #stage #p-inst .isapp .aplist2{grid-area:ls;width:auto!important;display:grid!important;grid-template-columns:1fr 1fr;gap:14px!important;margin:6px 0 0!important}
+html body.mob #stage #p-inst .isapp .aplist2 .apb{min-height:121px!important;padding:16px 22px!important;font-size:36px!important;line-height:1.15}
+html body.mob #stage #p-inst .isapp .aplist2 .apb .apn{font-size:33px!important}
+html body.mob #stage #p-inst .isapp .aplist2 .apb span:last-child{white-space:normal!important;font-size:36px!important}
+html body.mob #stage #p-inst .isapp .aptap{display:none!important}
+
+/* Installation · app en pantalles baixes: el subtítol s'amaga i el mòbil es fa una mica més petit perquè no trepitgi el títol */
+html body.mob.short #stage #p-inst.app .head .sub{opacity:0}
+html body.mob.short #stage #p-inst .isapp .apphone2{scale:.48;margin:0 -213px -458px 0!important}
+html body.mob.short #stage #p-inst .is.isapp{grid-template-columns:197px 1fr}
+/* Design en pantalles baixes: xifra més compacta perquè no toqui el producte */
+html body.mob.short #stage #p-des .dnum{font-size:104px!important}
 </style>
 <style id="mob">
 #presenter,#m-ui,#m-ui .holder{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
@@ -3710,7 +3727,7 @@ window.__mState=function(){ let s=0; try{ if(page==="mod") s=Math.max(0,modA); i
 <script>/* mòbil: la targeta activa sempre just a sobre dels punts del carrusel, i els punts just a sobre de «Book a meeting» */
 (()=>{const st=document.getElementById('stage');if(!st)return;
 const G1=26,G2=30;
-const conf=[['p-mod','#mcards','#mcards .mc.on','#mdots'],['p-inst','#iswrap','#iswrap .is.on:not(.isapp)','#isdots'],['p-des','.dcard','.dcard',null]];
+const conf=[['p-mod','#mcards','#mcards .mc.on','#mdots'],['p-inst','#iswrap','#iswrap .is.on','#isdots'],['p-des','.dcard','.dcard',null]];
 function run(){ if(!document.body.classList.contains('mob'))return; const K=st.getBoundingClientRect().width/1080; if(!K)return;
   const cta=st.querySelector('.bcta'); if(!cta)return; const ctaTop=cta.offsetTop;
   st.querySelectorAll('.page>.hint').forEach(h=>{ const ht=ctaTop-G2-(h.offsetHeight||50); h.style.setProperty('top',ht+'px','important'); h.style.setProperty('translate','none','important'); });
