@@ -2879,6 +2879,34 @@ body:has(#p-ai.ph) .bcta{z-index:30}
 .lang button{position:relative;font-size:30px!important;padding:20px 30px!important}
 .lang button::after{content:"";position:absolute;inset:-26px -6px}
 .tile .ring{width:172px!important;height:172px!important}
+
+/* ===================== Accessibilitat mòbil (3-XII) =====================
+   Escala mòbil ≈ 0,364. Mínims: lectura 16 px = 44 · etiquetes 12–14 px = 33–38 · zona tàctil 44 px = 121 (px d'escenari) */
+html body.mob #stage .hm-sub{font-size:44px!important;line-height:1.4!important}
+html body.mob #stage .hm-vlabel{font-size:38px!important}
+html body.mob #stage .tile b{font-size:36px!important}
+html body.mob #stage .tile em{font-size:33px!important}
+html body.mob #stage .kicker,html body.mob #stage .kicker span,html body.mob #stage .kicker .nx{font-size:36px!important}
+html body.mob #stage .hi,html body.mob #stage .hi span,html body.mob #stage .hnav button span,html body.mob #stage .page:not(#p-home) .hnav button span{font-size:33px!important}
+html body.mob #stage #p-des .dcap{font-size:36px!important}
+html body.mob #stage .hnav{top:222px!important;height:140px!important}
+html body.mob #stage .head{top:394px!important}
+html body.mob #stage .lang button{font-size:36px!important;padding:22px 30px!important}
+html body.mob #stage .bcta{height:121px!important;padding:0 54px 0 46px!important}
+html body.mob #stage .bcta span{font-size:38px!important}
+html body.mob #stage .chip .ct,html body.mob #stage .ct{font-size:38px!important}
+html body.mob #stage .chip .l{font-size:33px!important}
+html body.mob #stage .chip small{font-size:33px!important}
+html body.mob #stage .hint,html body.mob #stage .hint span{font-size:38px!important}
+html body.mob #stage .hint .ms{width:44px!important;height:44px!important}
+html body.mob #stage .mc .mx,html body.mob #stage .mx,html body.mob #stage .dcard p,html body.mob #stage .is .ix{font-size:40px!important;line-height:1.4!important}
+html body.mob #stage .is .ib{font-size:36px!important;line-height:1.45!important}
+html body.mob #stage #p-des .dcap,html body.mob #stage #p-des .dstat .dcap{font-size:33px!important}
+html body.mob #stage .detail .lead{font-size:46px!important}
+html body.mob #stage .detail .body{font-size:44px!important}
+html body.mob #stage .swl{font-size:36px!important}
+.lang button{position:relative}.lang button::after{content:"";position:absolute;inset:-20px -4px}
+.mdots button,.isdots button{position:relative}.mdots button::after,.isdots button::after{content:"";position:absolute;left:50%;top:50%;width:121px;height:121px;translate:-50% -50%}
 </style>
 <style id="mob">
 #presenter,#m-ui,#m-ui .holder{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
