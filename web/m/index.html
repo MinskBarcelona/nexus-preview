@@ -2892,8 +2892,6 @@ html body.mob #stage #p-des .dcap{font-size:39px!important}
 html body.mob #stage .hnav{top:222px!important;height:140px!important}
 html body.mob #stage .head{top:394px!important}
 html body.mob #stage .lang button{font-size:39px!important;padding:22px 30px!important}
-html body.mob #stage .bcta{height:130px!important;padding:0 54px 0 46px!important}
-html body.mob #stage .bcta span{font-size:41px!important}
 html body.mob #stage .chip .ct,html body.mob #stage .ct{font-size:41px!important}
 html body.mob #stage .chip .l{font-size:35px!important}
 html body.mob #stage .chip small{font-size:35px!important}
@@ -2928,9 +2926,6 @@ html body.mob.short #stage #p-inst .is .ib{font-size:37px!important}
 
 /* «Book a meeting» a baix i centrat (zona còmoda del polze); EN/DE ocult fins que es validi l'alemany · 3-XII */
 html body.mob #stage .lang{display:none!important}
-html body.mob #stage .bcta{top:auto!important;bottom:calc(64px + var(--ex,0px) * .25)!important;left:50%!important;right:auto!important;translate:-50% 0!important;height:132px!important;min-width:520px;justify-content:center;padding:0 56px 0 46px!important;gap:14px!important}
-html body.mob #stage .bcta span{font-size:38px!important}
-html body.mob #stage .bcta .ms{width:44px!important;height:44px!important}
 /* Indicador de passos: línies curtes i juntes dins d'una càpsula; cada línia té 36×47 px de zona tàctil */
 html body.mob #stage .page>.mdots,html body.mob #stage .page>.isdots{top:calc(1730px + var(--ex,0px) * .7)!important;translate:none!important;left:50%!important;right:auto!important;width:auto!important;transform:translateX(-50%);gap:0!important;padding:0 18px!important;border-radius:70px;background:rgba(14,16,24,.45);border:1px solid rgba(255,255,255,.10)}
 html body.mob #stage .mdots button,html body.mob #stage .isdots button{all:unset;position:relative;display:block;width:100px!important;height:130px!important;cursor:pointer;background:none!important;box-shadow:none!important}
@@ -2977,6 +2972,14 @@ html body.mob.short #stage #p-inst .isapp .apphone2{scale:.48;margin:0 -213px -4
 html body.mob.short #stage #p-inst .is.isapp{grid-template-columns:197px 1fr}
 /* Design en pantalles baixes: xifra més compacta perquè no toqui el producte */
 html body.mob.short #stage #p-des .dnum{font-size:104px!important}
+
+/* «Book a meeting»: el mateix botó del tòtem; només s'amplia la zona tàctil (invisible) fins a 44 px */
+html body.mob #stage .bcta::after{content:"";position:absolute;left:-6px;right:-6px;top:-14px;bottom:-14px}
+/* Marges laterals (pantalles més estretes que 9:16): el fons s'estén pels costats amb el mateix degradat/vídeo del tòtem */
+html body.mob{background:radial-gradient(ellipse 120% 60% at 50% 45%,#0a1240 0%,#05070f 60%,#000 100%)}
+html body.mob #stage{overflow-x:visible!important;overflow-y:clip!important}
+html body.mob #stage .page{overflow-x:visible!important}
+html body.mob #stage .lnd-hdr{left:calc(-1 * var(--sx,0px))!important;right:calc(-1 * var(--sx,0px))!important;width:auto!important}
 </style>
 <style id="mob">
 #presenter,#m-ui,#m-ui .holder{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
@@ -3704,7 +3707,7 @@ paint();
 (()=>{ // coloca y escala la UI (1080×1920) dentro de la ventana
   const stage=document.getElementById("stage"), holder=document.querySelector("#m-ui .holder");
   holder.appendChild(stage);
-  const place=()=>{ document.body.classList.toggle("mob",innerWidth<760); const w=holder.clientWidth||innerWidth, h=holder.clientHeight||innerHeight, k=Math.min(w/1080,h/1920), H=Math.max(1920,Math.round(h/k)); stage.style.height=H+"px"; stage.style.left=Math.max(0,(w-1080*k)/2)+"px"; document.body.classList.toggle("short",H-1920<200); stage.style.setProperty("--ex",(H-1920)+"px"); stage.style.transform=`scale(${k})`; };
+  const place=()=>{ document.body.classList.toggle("mob",innerWidth<760); const w=holder.clientWidth||innerWidth, h=holder.clientHeight||innerHeight, k=Math.min(w/1080,h/1920), H=Math.max(1920,Math.round(h/k)); stage.style.height=H+"px"; stage.style.left=Math.max(0,(w-1080*k)/2)+"px"; document.body.classList.toggle("short",H-1920<200); stage.style.setProperty("--sx",Math.max(0,(w/k-1080)/2)+"px"); stage.style.setProperty("--ex",(H-1920)+"px"); stage.style.transform=`scale(${k})`; };
   addEventListener("resize",place); new ResizeObserver(place).observe(document.body); place();
 })();
 document.addEventListener("selectstart",e=>e.preventDefault()); { const st=document.getElementById("stage"); if(st) st.addEventListener("scroll",()=>{ if(st.scrollTop||st.scrollLeft){ st.scrollTop=0; st.scrollLeft=0; } }); document.querySelectorAll(".page").forEach(p=>p.addEventListener("scroll",()=>{ if(p.scrollTop||p.scrollLeft){ p.scrollTop=0; p.scrollLeft=0; } })); } document.addEventListener("dragstart",e=>e.preventDefault());
