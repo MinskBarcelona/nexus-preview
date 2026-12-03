@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(()=>{ const PH=()=>innerWidth<560||(innerHeight<500&&matchMedia("(pointer:coarse)").matches)||innerWidth<innerHeight*1.05; if(/[?&](m|embed)=1/.test(location.search)) return; const go=()=>{ if(!PH()){ let p=""; try{ p=(typeof page!=="undefined"&&page)||location.hash.slice(1); if(p==="mod"&&typeof modA!=="undefined"&&modA>0) p+="-"+modA; if(p==="inst"&&typeof instA!=="undefined"&&instA>0) p+="-"+instA; if((p==="ai"||p==="tech")&&typeof open==="string"&&open) p+=":"+open; }catch(e){} location.replace("../index.html"+location.search+(p&&p!=="home"?"#"+p:"")); } }; go(); addEventListener("resize",go); })();</script>
-<script>/* mòbil lleuger: sense desenfocaments (l iPhone es quedava sense memòria). ?fx=1 els torna a posar */(function(){var q=location.search;var c="";if(!/[?&]fx=1/.test(q))c+="*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;will-change:auto!important}";if(/novid=1/.test(q))c+="video{display:none!important}";if(c)document.write("<style>"+c+"</style>");if(/novid=1/.test(q))addEventListener("DOMContentLoaded",function(){document.querySelectorAll("video").forEach(function(v){v.removeAttribute("src");v.querySelectorAll("source").forEach(function(x){x.remove()});v.load&&v.load();v.play=function(){return Promise.resolve()}})});})();</script>
+<script>/* mòbil: efectes de vidre més lleugers (desenfocament de fons reduït, sense capes will-change). ?fx=1 = complet · ?nofx=1 = sense efectes */(function(){var q=location.search;var c="";if(/[?&]nofx=1/.test(q))c+="*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;will-change:auto!important}";else if(!/[?&]fx=1/.test(q))c+="*,*::before,*::after{will-change:auto!important}";if(/novid=1/.test(q))c+="video{display:none!important}";if(c)document.write("<style>"+c+"</style>");if(/novid=1/.test(q))addEventListener("DOMContentLoaded",function(){document.querySelectorAll("video").forEach(function(v){v.removeAttribute("src");v.querySelectorAll("source").forEach(function(x){x.remove()});v.load&&v.load();v.play=function(){return Promise.resolve()}})});})();</script>
 <title>Manusa Nexus</title>
 <style>
 @font-face{font-family:'FS Emeric';font-style:normal;font-weight:200;font-display:swap;src:url(../assets/fsemeric-200.woff2) format('woff2')}
@@ -56,7 +56,7 @@ body{height:100%;margin:0;background:var(--black);color:var(--white);
 .top{position:absolute;left:80px;right:80px;top:72px;display:flex;align-items:center;justify-content:space-between}
 .logo{height:46px;width:auto;display:block}
 .lang{display:flex;gap:6px;padding:6px;border-radius:40px;background:linear-gradient(var(--glass),var(--glass)),rgba(14,16,24,.10);border:1px solid var(--glass-edge);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .lang button{all:unset;cursor:pointer;font-size:24px;font-weight:500;letter-spacing:.04em;padding:12px 22px;border-radius:30px;color:var(--mist);transition:background .5s var(--door),color .5s}
 .lang button:disabled{opacity:.35;cursor:default}
 .lang button[aria-pressed="true"]{background:rgba(255,255,255,.12);color:var(--white)}
@@ -103,7 +103,7 @@ h1{margin:22px 0 0;font-weight:300;font-size:119px;line-height:.98;letter-spacin
 /* ---------- Chips (cristales plegados) ---------- */
 .chip{all:unset;position:absolute;width:290px;padding:26px 30px 28px;border-radius:30px;cursor:pointer;
   background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 55%,rgba(66,86,249,.06)),rgba(14,16,24,.10);
-  border:1px solid var(--glass-edge);backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);
+  border:1px solid var(--glass-edge);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
   transition:opacity .6s var(--door),transform .7s var(--door),border-color .5s,background .5s}
 .chip .n{display:block;font-size:76px;font-weight:300;letter-spacing:-.03em;line-height:1}
@@ -136,7 +136,7 @@ h1{margin:22px 0 0;font-weight:300;font-size:119px;line-height:.98;letter-spacin
 /* El detalle crece desde la cifra tocada hasta el centro de la pantalla */
 .detail{position:absolute;left:80px;top:0;width:920px;border-radius:36px;padding:52px 56px 54px;z-index:5;
   background:linear-gradient(160deg,rgba(66,86,249,.34),rgba(66,86,249,.09) 60%,rgba(66,86,249,.16)),rgba(14,16,24,.10);
-  border:1px solid rgba(66,86,249,.85);backdrop-filter:blur(34px) saturate(150%);-webkit-backdrop-filter:blur(34px) saturate(150%);
+  border:1px solid rgba(66,86,249,.85);backdrop-filter:blur(10px) saturate(150%);-webkit-backdrop-filter:blur(10px) saturate(150%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 80px rgba(66,86,249,.22),0 40px 120px rgba(0,0,0,.6);
   transform-origin:0 0;opacity:0;visibility:hidden;pointer-events:none}
 .detail.open{opacity:1;visibility:visible;pointer-events:auto}
@@ -158,7 +158,7 @@ h1{margin:22px 0 0;font-weight:300;font-size:119px;line-height:.98;letter-spacin
 /* ---------- Menú horizontal (segundo nivel, siempre visible) ---------- */
 .hnav{position:absolute;left:56px;right:56px;top:168px;height:116px;display:flex;gap:4px;padding:8px;border-radius:34px;z-index:4;
   background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 60%,rgba(66,86,249,.06)),rgba(14,16,24,.10);
-  border:1px solid var(--glass-edge);backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);
+  border:1px solid var(--glass-edge);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .hi{all:unset;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:26px;cursor:pointer;
   color:var(--mist);font-size:21px;font-weight:500;text-align:center;line-height:1.15;padding:0 6px;transition:background .5s var(--door),color .4s}
@@ -200,7 +200,7 @@ h1{margin:22px 0 0;font-weight:300;font-size:119px;line-height:.98;letter-spacin
   background:radial-gradient(closest-side,rgba(150,165,255,.36),rgba(66,86,249,.2) 50%,transparent);filter:blur(30px);animation:breathe 7s ease-in-out infinite}
 .hm-play{all:unset;position:absolute;left:50%;top:50%;translate:-50% -55%;width:176px;height:176px;border-radius:50%;cursor:pointer;z-index:2;
   background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 60%,rgba(66,86,249,.18)),rgba(14,16,24,.10);
-  border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px) saturate(150%);-webkit-backdrop-filter:blur(10px) saturate(150%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 60px rgba(66,86,249,.35)}
 .hm-play .tri{position:absolute;left:54%;top:50%;translate:-50% -50%;border-style:solid;border-width:28px 0 28px 46px;border-color:transparent transparent transparent #fff}
 .hm-play:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
@@ -216,7 +216,7 @@ h1{margin:22px 0 0;font-weight:300;font-size:119px;line-height:.98;letter-spacin
 .tile.t5{left:823px;top:1214px}
 .tile .ring{width:136px;height:136px;border-radius:50%;display:grid;place-items:center;margin-bottom:22px;
   background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 60%,rgba(66,86,249,.10)),rgba(14,16,24,.10);
-  border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px) saturate(150%);-webkit-backdrop-filter:blur(10px) saturate(150%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:transform .6s var(--door),border-color .4s,background .4s}
 .tile .ms{width:58px;height:58px;color:var(--white)}
 .tile b{display:block;font-size:27px;font-weight:500;color:var(--white);line-height:1.2}
@@ -225,7 +225,7 @@ h1{margin:22px 0 0;font-weight:300;font-size:119px;line-height:.98;letter-spacin
 .tile:focus-visible{outline:none}
 .tile:focus-visible .ring{outline:3px solid var(--blue);outline-offset:6px}
 .toast{position:absolute;left:50%;bottom:184px;translate:-50% 0;z-index:40;padding:22px 34px;border-radius:40px;font-size:24px;color:#fff;white-space:nowrap;
-  background:rgba(20,22,30,.75);border:1px solid var(--glass-edge);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s var(--door);pointer-events:none}
+  background:rgba(20,22,30,.75);border:1px solid var(--glass-edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s var(--door);pointer-events:none}
 .toast.on{opacity:1;transform:none}
 .vidov{position:absolute;inset:0;z-index:50;background:#000;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s}
 .vidov.on{opacity:1;pointer-events:auto}
@@ -244,7 +244,7 @@ html[lang="de"] #p-ai .head h1{font-size:90px}
 .track{position:absolute;left:36.2%;top:96%;width:12%;height:4.5%;translate:-50% -50%;border-radius:50%;border:2px solid rgba(140,160,255,.9);
   box-shadow:0 0 24px rgba(66,86,249,.8),inset 0 0 18px rgba(66,86,249,.5);animation:ring 2.4s ease-out infinite}
 .tag{position:absolute;left:41%;top:39%;display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:30px;font-size:21px;font-weight:500;color:#fff;
-  background:rgba(14,16,24,.45);border:1px solid rgba(140,160,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:tagIn 4s ease-in-out infinite}
+  background:rgba(14,16,24,.45);border:1px solid rgba(140,160,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:tagIn 4s ease-in-out infinite}
 .tag .dot{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue)}
 @keyframes conePulse{0%,100%{opacity:.7}50%{opacity:1}}
 @keyframes scan{0%{top:28.5%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:90%;opacity:0}}
@@ -277,7 +277,7 @@ html[lang="de"] .chip.w .n{font-size:42px}
 .menu-open .scrim{opacity:1;pointer-events:auto}
 .menu{position:absolute;right:56px;top:172px;width:680px;z-index:25;padding:16px;border-radius:38px;
   background:linear-gradient(170deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 60%,rgba(66,86,249,.1)),rgba(10,12,18,.65);
-  border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(34px) saturate(150%);-webkit-backdrop-filter:blur(34px) saturate(150%);
+  border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(10px) saturate(150%);-webkit-backdrop-filter:blur(10px) saturate(150%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 40px 120px rgba(0,0,0,.6);
   clip-path:inset(0 0 100% 0 round 38px);pointer-events:none;transition:clip-path .75s var(--door)}
 .menu-open .menu{clip-path:inset(0 0 0 0 round 38px);pointer-events:auto}
@@ -359,7 +359,7 @@ body.clean #m-full .badge{visibility:hidden}
 
 /* --- Barra de control --- */
 .ctrl{position:fixed;left:18px;top:18px;z-index:10;display:flex;gap:4px;padding:5px;border-radius:30px;
-  background:rgba(20,22,30,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(20,22,30,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   font:500 13px/1 Raleway,system-ui,sans-serif;transition:opacity .4s}
 .ctrl button{all:unset;cursor:pointer;padding:9px 16px;border-radius:24px;color:#9AA0B4}
 .ctrl button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff}
@@ -816,7 +816,7 @@ html[lang="de"] #p-des h1{font-size:88px}
 .dcard{position:absolute;left:40px;right:40px;top:1300px;z-index:2;display:grid;grid-template-columns:380px 1fr;gap:10px 34px;align-items:start;
   padding:30px 34px 26px;border-radius:30px;
   background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 55%),rgba(12,12,14,.80);
-  border:1px solid rgba(66,86,249,.85);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  border:1px solid rgba(66,86,249,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -16px 30px -20px rgba(66,86,249,.85),0 0 26px rgba(66,86,249,.32),0 16px 40px rgba(0,0,0,.5)}
 .prof{width:380px;height:300px;display:block;overflow:visible}
 .prof .pv{fill:none;stroke-width:2;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.4s cubic-bezier(.45,0,.55,1)}
@@ -876,7 +876,7 @@ html[lang="de"] #p-des h1{font-size:88px}
 /* ===================== B v31 ===================== */
 /* Modular system · indicador de lliscar: mà que va i ve entre dues fletxes, fins que la persona llisca */
 .swhint{position:absolute;left:50%;top:1170px;translate:-50% 0;z-index:3;display:flex;align-items:center;gap:6px;padding:12px 26px 12px 18px;border-radius:40px;
-  background:rgba(12,12,14,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(12,12,14,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
 .swhint.on{opacity:1;transform:none}
 .swhint .chev{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
@@ -1205,7 +1205,7 @@ html[lang="de"] #p-inst h1{font-size:84px}
 #p-des.z4 .dz-motor{filter:drop-shadow(0 0 24px rgba(66,86,249,.35))}
 /* Installation: la ploma travessa la targeta (que la desenfoca) i es fon al final de la pantalla; cau ràpid i després frena */
 #p-inst .iswrap{z-index:2}
-#p-inst .is{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 55%),rgba(12,12,14,.62)}
+#p-inst .is{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 55%),rgba(12,12,14,.62)}
 .fstage{top:0;height:1920px;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 82%,transparent 94%);mask-image:linear-gradient(180deg,#000 0,#000 82%,transparent 94%)}
 #p-inst.f1 .fw{animation:fwDrop2 11s linear infinite}
 @keyframes fwDrop2{
@@ -1747,7 +1747,7 @@ img,video,svg{-webkit-user-drag:none}
 #p-des .dstat .gleg{display:none}
 /* Design: targeta de vidre (glassmorphism) */
 #p-des .dcard{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 55%,rgba(255,255,255,.06)),rgba(20,22,30,.28);
-  backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
+  backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);
   border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -14px 30px -22px rgba(66,86,249,.7),0 20px 50px rgba(0,0,0,.45)}
 /* Textos de les targetes amb equilibri de línies */
 .dcard b,.dcard p,.is b,.is .ix,.is .ib,.mc b,.mc .mx,.chip .n,.chip .ct,.detail h2,.detail .lead,.detail .body,.apcol b,.apcol .ix{text-wrap:balance}
@@ -1761,13 +1761,13 @@ img,video,svg{-webkit-user-drag:none}
 /* Totes les targetes amb l'estil del panell desplegat de Technology: fons fosc gairebé opac, filet blau suau,
    reflex superior, llum blava molt lleu a les cantonades i ombra profunda */
 #p-mod .mc,#p-mod .mc.on,#p-des .dcard,#p-inst .is:not(.isapp){background:radial-gradient(55% 40% at 14% 0%,rgba(66,86,249,.22),transparent 70%),radial-gradient(50% 40% at 92% 100%,rgba(66,86,249,.16),transparent 70%),linear-gradient(165deg,rgba(66,86,249,.07),rgba(66,86,249,0) 40%,rgba(66,86,249,.04)),rgba(12,12,15,.9)!important;border:1px solid rgba(66,86,249,.6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -40px 70px -40px rgba(66,86,249,.25),0 0 50px rgba(66,86,249,.12),0 30px 80px rgba(0,0,0,.6)!important;border-radius:32px!important;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #p-mod .mc b,#p-des .dcard b,#p-inst .is:not(.isapp) b{font-weight:600;letter-spacing:-.01em;color:#fff}
 #p-mod .mc .mx,#p-des .dcard p,#p-inst .is:not(.isapp) .ib{color:#DADADD;font-weight:400}
 
 /* ===================== B v81 ===================== */
 /* Targetes i panells en vidre: fons translúcid amb el desenfocament ben visible (blur 26 px) */
-#p-mod .mc,#p-mod .mc.on,#p-des .dcard,#p-inst .is:not(.isapp),.detail{background:radial-gradient(55% 40% at 14% 0%,rgba(66,86,249,.22),transparent 70%),radial-gradient(50% 40% at 92% 100%,rgba(66,86,249,.16),transparent 70%),linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(66,86,249,.06)),rgba(14,15,20,.42)!important;backdrop-filter:blur(26px) saturate(1.35)!important;-webkit-backdrop-filter:blur(26px) saturate(1.35)!important}
+#p-mod .mc,#p-mod .mc.on,#p-des .dcard,#p-inst .is:not(.isapp),.detail{background:radial-gradient(55% 40% at 14% 0%,rgba(66,86,249,.22),transparent 70%),radial-gradient(50% 40% at 92% 100%,rgba(66,86,249,.16),transparent 70%),linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(66,86,249,.06)),rgba(14,15,20,.42)!important;backdrop-filter:blur(10px) saturate(1.35)!important;-webkit-backdrop-filter:blur(10px) saturate(1.35)!important}
 
 /* ===================== B v86 ===================== */
 /* Design: la targeta amb les mateixes mides de text i marge que Modular system i Installation */
@@ -2170,7 +2170,7 @@ body:has(#p-ai.ph) .bcta{z-index:30}
 .aida{position:absolute;left:80px;top:965px;width:920px;height:720px;z-index:6;pointer-events:none;opacity:0;transform:translateY(60px);
   transition:opacity .5s ease,transform .9s cubic-bezier(.16,1,.3,1);border-radius:40px;border:1px solid rgba(66,86,249,.6);
   background:radial-gradient(55% 40% at 14% 0%,rgba(66,86,249,.22),transparent 70%),radial-gradient(50% 40% at 92% 100%,rgba(66,86,249,.16),transparent 70%),linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(66,86,249,.06)),rgba(14,15,20,.55);
-  backdrop-filter:blur(26px) saturate(1.35);-webkit-backdrop-filter:blur(26px) saturate(1.35);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  backdrop-filter:blur(10px) saturate(1.35);-webkit-backdrop-filter:blur(10px) saturate(1.35);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 #p-ai.da .aida{opacity:1;transform:none;transition:opacity .6s ease .35s,transform 1.2s cubic-bezier(.16,1,.3,1) .35s}
 #p-ai.da .aibg img,#p-ai.sec .aibg img{filter:brightness(.3) saturate(.8)}
 #p-ai.sec .aibg img{filter:brightness(.55) saturate(.9)}
