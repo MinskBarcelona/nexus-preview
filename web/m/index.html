@@ -2906,15 +2906,9 @@ html body.mob #stage .detail .lead{font-size:49px!important}
 html body.mob #stage .detail .body{font-size:47px!important}
 html body.mob #stage .swl{font-size:39px!important}
 .lang button{position:relative}.lang button::after{content:"";position:absolute;inset:-26px -6px}
-.mdots button,.isdots button{position:relative}.mdots button::after,.isdots button::after{content:"";position:absolute;left:50%;top:50%;width:124px;height:124px;translate:-50% -50%}
-html body.mob #stage .mdots,html body.mob #stage .isdots{gap:110px!important}
-html body.mob.short #stage .page>.mdots,html body.mob.short #stage .page>.isdots,html body.mob.short #stage .page>.swhint{translate:0 -60px!important}
-html body.mob.short #stage .mdots{top:1720px!important}
-html body.mob.short #stage #p-inst .isdots{top:1640px!important}
-html body.mob.short #stage #p-mod #mcards{translate:0 -150px}
+.mdots button,.isdots button{position:relative}html body.mob.short #stage #p-mod #mcards{translate:0 40px}
 html body.mob.short #stage #p-mod .mc .mx{font-size:37px!important}
-html body.mob #stage #p-inst #iswrap{translate:0 -80px}
-html body.mob #stage #p-inst .page>.isdots{translate:0 calc(var(--ex,0px) * .5 + 130px)!important}
+html body.mob #stage #p-inst #iswrap{translate:0 90px}
 /* Menú de seccions i etiquetes de la home: icona visible, text sencer, aire (3-XII) */
 html body.mob #stage .hnav{height:184px!important;padding:10px!important;gap:6px!important}
 html body.mob #stage .hi{gap:8px!important;padding:10px 4px!important;line-height:1.1!important}
@@ -2928,13 +2922,30 @@ html body.mob #stage .tile .ring{width:150px!important;height:150px!important;ma
 html body.mob #stage .tile b{font-size:36px!important;position:relative;z-index:2;text-shadow:0 2px 10px #000,0 0 4px #000}
 html body.mob #stage #p-tech .chip{translate:0 50px}
 html body.mob #stage #p-ai #a2{translate:0 130px}
+html body.mob #stage #p-mod #mcards{translate:0 80px}
+html body.mob #stage #p-des .dcard{translate:0 40px}
 /* Pantalla fixa adaptada (3-XII): res no queda sota «Book a meeting» (comença a y≈1726) */
 html body.mob #stage .kicker,html body.mob #stage .kicker span,html body.mob #stage .kicker .nx{font-size:36px!important}
 html body.mob.short #stage #p-des .dstat{translate:0 130px}
 html body.mob.short #stage #p-des .dzoom{translate:0 90px}
-html body.mob.short #stage #p-des .dcard{translate:0 -150px}
-html body.mob.short #stage #p-inst #iswrap{translate:0 -260px}
+html body.mob.short #stage #p-des .dcard{translate:0 -30px}
+html body.mob.short #stage #p-inst #iswrap{translate:0 -90px}
 html body.mob.short #stage #p-inst .is .ib{font-size:37px!important}
+
+/* «Book a meeting» a dalt a la dreta (EN/DE ocult fins que es validi l'alemany) · 3-XII */
+html body.mob #stage .lang{display:none!important}
+html body.mob #stage .bcta{top:58px!important;bottom:auto!important;left:auto!important;right:56px!important;translate:none!important;height:121px!important;padding:0 40px 0 34px!important;gap:12px!important}
+html body.mob #stage .bcta span{font-size:36px!important}
+html body.mob #stage .bcta .ms{width:40px!important;height:40px!important}
+/* Indicador de passos: línies curtes i juntes dins d'una càpsula; cada línia té 36×47 px de zona tàctil */
+html body.mob #stage .page>.mdots,html body.mob #stage .page>.isdots{top:calc(1770px + var(--ex,0px))!important;translate:none!important;left:50%!important;right:auto!important;width:auto!important;transform:translateX(-50%);gap:0!important;padding:0 18px!important;border-radius:70px;background:rgba(14,16,24,.45);border:1px solid rgba(255,255,255,.10)}
+html body.mob #stage .mdots button,html body.mob #stage .isdots button{all:unset;position:relative;display:block;width:100px!important;height:130px!important;cursor:pointer;background:none!important;box-shadow:none!important}
+html body.mob #stage .mdots button::before,html body.mob #stage .isdots button::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:10px;translate:-50% -50%;border-radius:6px;background:rgba(255,255,255,.35);transition:width .4s,background .4s}
+html body.mob #stage .mdots button.on::before,html body.mob #stage .isdots button.on::before{width:70px;background:#4256F9;box-shadow:0 0 14px rgba(66,86,249,.7)}
+html body.mob #stage .mdots button:focus-visible::before,html body.mob #stage .isdots button:focus-visible::before{outline:3px solid #fff;outline-offset:6px}
+/* Installation pas app: el mòbil no trepitja el títol */
+html body.mob #stage #p-inst .is.isapp{translate:0 30px}
+html body.mob.short #stage #p-inst .is.isapp{translate:0 150px;scale:.9}
 </style>
 <style id="mob">
 #presenter,#m-ui,#m-ui .holder{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
