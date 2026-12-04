@@ -2984,6 +2984,7 @@ html body.mob{background:radial-gradient(ellipse 120% 60% at 50% 45%,#0a1240 0%,
 html body.mob #stage{overflow-x:visible!important;overflow-y:clip!important}
 html body.mob #stage .page{overflow-x:visible!important}
 html body.mob #stage .lnd-hdr{left:calc(-1 * var(--sx,0px))!important;right:calc(-1 * var(--sx,0px))!important;width:auto!important}
+html body.mob #stage.has-detail #p-ai .chip:not(.on){opacity:0!important;pointer-events:none}
 </style>
 <style id="mob">
 #presenter,#m-ui,#m-ui .holder{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
@@ -3748,6 +3749,17 @@ const conf=[['p-mod','#mcards','#mcards .mc.on','#mdots'],['p-inst','#iswrap','#
 function run(){ if(!document.body.classList.contains('mob'))return; const K=st.getBoundingClientRect().width/1080; if(!K)return;
   const cta=st.querySelector('.bcta'); if(!cta)return; const ctaTop=cta.offsetTop;
   st.querySelectorAll('.page>.hint').forEach(h=>{ const ht=ctaTop-G2-(h.offsetHeight||50); h.style.setProperty('top',ht+'px','important'); h.style.setProperty('translate','none','important'); });
+  /* AI: el panell no tapa el gràfic. Vision/Connected → panell a baix (el gràfic queda a dalt); Predicting/Data → panell a dalt i el mòbil/gràfic a sota, encaixat fins al botó */
+  (()=>{ const P=document.getElementById('p-ai'), d=document.querySelector('.detail'); if(!P||!d) return;
+    const sr=st.getBoundingClientRect(), Y=e=>{const r=e.getBoundingClientRect();return [(r.top-sr.top)/K,(r.bottom-sr.top)/K];};
+    const open=st.classList.contains('has-detail')&&P.classList.contains('on');
+    const g=P.classList.contains('ph')?P.querySelector('.aiph'):P.classList.contains('da')?P.querySelector('.aida'):null;
+    ['.aiph','.aida'].forEach(sel=>{const e=P.querySelector(sel); if(e&&e!==g){e.style.scale='';e.style.translate='';}});
+    if(!open||!d.classList.contains('open')){ d.style.marginTop=''; return; }
+    if(P.classList.contains('vis')||P.classList.contains('sec')){ const cur=parseFloat(d.style.marginTop)||0; const [,b]=Y(d); const want=ctaTop-G2-(b-cur); d.style.marginTop=Math.max(0,want)+'px'; return; }
+    d.style.marginTop='';
+    if(g){ const [,db]=Y(d); let gt=0,e=g; while(e&&e!==st){ gt+=e.offsetTop; e=e.offsetParent; } const gh=g.offsetHeight; const top=Math.max(db+28,gt), bot=ctaTop-G2; const sc=Math.min(1,(bot-top)/gh); g.style.transformOrigin='50% 0'; g.style.scale=String(sc.toFixed(3)); g.style.translate='0 '+Math.round(top-gt)+'px'; }
+  })();
   conf.forEach(([pid,wrapSel,cardSel,dotSel])=>{ const P=document.getElementById(pid); if(!P)return; const wrap=P.querySelector(wrapSel); if(!wrap)return;
     let limit=ctaTop-G2;
     if(dotSel){ const d=P.querySelector(dotSel); if(d){ const dh=d.offsetHeight||130; const dt=ctaTop-G2-dh; d.style.setProperty('top',dt+'px','important'); limit=dt-G1; } }
