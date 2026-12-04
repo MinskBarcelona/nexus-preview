@@ -3745,7 +3745,7 @@ window.__mState=function(){ let s=0; try{ if(page==="mod") s=Math.max(0,modA); i
       if(v.dataset.rel){ v.setAttribute("src",v.dataset.rel); delete v.dataset.rel; ch=true; }
       v.querySelectorAll("source[data-rel]").forEach(x=>{ x.setAttribute("src",x.dataset.rel); delete x.dataset.rel; ch=true; });
       if(ch||v.preload==="none"){ v.preload="auto"; try{v.load();}catch(e){} } });
-  }catch(e){} _go(p); try{ history.replaceState(null,"",p==="home"?location.pathname:"#"+p); }catch(e){} }; }
+  }catch(e){} _go(p); try{ if(!window.__pop){ const u=p==="home"?location.pathname+location.search:"#"+p; if((location.hash.slice(1)||"home")!==p) history.pushState({p},"",u); } }catch(e){} }; addEventListener("popstate",()=>{ const p=location.hash.slice(1)||"home"; window.__pop=1; try{ go(p); }catch(e){} window.__pop=0; }); }
 </script>
 <script>/* mòbil: la targeta activa sempre just a sobre dels punts del carrusel, i els punts just a sobre de «Book a meeting» */
 (()=>{const st=document.getElementById('stage');if(!st)return;

@@ -23,7 +23,7 @@
   .bt{align-items:flex-end;padding-bottom:6px}
   .url{background:#2c2c2e;border-radius:12px;padding:9px 0;width:88%;text-align:center;font-size:14px}
   .bb{flex-direction:column;gap:10px;padding-top:8px;justify-content:flex-start}
-  .tools{display:flex;justify-content:space-around;width:100%;opacity:.7;font-size:18px}
+  .nb{cursor:pointer;min-width:44px;min-height:32px;display:inline-grid;place-items:center;opacity:1}.tools{display:flex;justify-content:space-around;width:100%;opacity:.7;font-size:18px}
   .info{opacity:.6;font-size:12px;padding-bottom:14px}
 </style>
 </head>
@@ -46,13 +46,14 @@ const f=document.getElementById('f'), ph=document.getElementById('ph'), inf=docu
 let W=393,H=852,T=59,B=134,KD='ios',NAV=true,TOP=false;const bt=document.getElementById('bt'),bb=document.getElementById('bb');
 const url=()=>'m/index.html?v='+Date.now();
 function load(){ const u=url(); f.src=u; document.getElementById('nw').href=u; }
-function chrome(){ const t=NAV?T:0,b=NAV?B:0; bt.style.height=t+'px'; bb.style.height=b+'px'; bt.innerHTML=(NAV&&KD==='and')?'<div class="url">manusa.com</div>':''; if(NAV&&KD==='ios'&&TOP){ bt.style.height=(T+50)+'px'; bb.style.height=Math.max(0,b-50)+'px'; bt.innerHTML='<div class="url">manusa.com</div>'; bb.innerHTML='<div class="tools"><span>‹</span><span>›</span><span>⇪</span><span>▢</span><span>⧉</span></div>'; return H-(t+b); }
-  bb.innerHTML=NAV?(KD==='ios'?'<div class="url">manusa.com</div><div class="tools"><span>‹</span><span>›</span><span>⇪</span><span>▢</span><span>⧉</span></div>':'<div class="tools"><span>◁</span><span>○</span><span>▢</span></div>'):''; if(!NAV){bt.style.height=(KD==='ios'?T:24)+'px';} return H-(parseFloat(bt.style.height)+b); }
+function chrome(){ const t=NAV?T:0,b=NAV?B:0; bt.style.height=t+'px'; bb.style.height=b+'px'; bt.innerHTML=(NAV&&KD==='and')?'<div class="url">manusa.com</div>':''; if(NAV&&KD==='ios'&&TOP){ bt.style.height=(T+50)+'px'; bb.style.height=Math.max(0,b-50)+'px'; bt.innerHTML='<div class="url">manusa.com</div>'; bb.innerHTML='<div class="tools"><span class="nb" data-d="-1">‹</span><span class="nb" data-d="1">›</span><span>⇪</span><span>▢</span><span>⧉</span></div>'; return H-(t+b); }
+  bb.innerHTML=NAV?(KD==='ios'?'<div class="url">manusa.com</div><div class="tools"><span class="nb" data-d="-1">‹</span><span class="nb" data-d="1">›</span><span>⇪</span><span>▢</span><span>⧉</span></div>':'<div class="tools"><span>◁</span><span>○</span><span>▢</span></div>'):''; if(!NAV){bt.style.height=(KD==='ios'?T:24)+'px';} return H-(parseFloat(bt.style.height)+b); }
 function fit(){ const vh=chrome(); f.width=W; f.height=vh; const avail=innerHeight-ph.getBoundingClientRect().top-40, s=Math.min(1,avail/(H+28),(innerWidth-32)/(W+28)); ph.style.transform='scale('+s+')'; ph.style.marginBottom=((H+28)*(s-1))+'px'; inf.textContent='Pantalla '+W+'×'+H+' · zona visible de la web '+W+'×'+vh+' px · escala '+Math.round(s*100)+'%'; }
 document.querySelectorAll('button[data-w]').forEach(b=>b.onclick=()=>{ document.querySelectorAll('button[data-w]').forEach(x=>x.classList.remove('on')); b.classList.add('on'); W=+b.dataset.w; H=+b.dataset.h; T=+b.dataset.t; B=+b.dataset.b; KD=b.dataset.k; fit(); load(); });
 document.getElementById('rl').onclick=load;
 document.getElementById('top').onclick=e=>{TOP=!TOP;e.target.classList.toggle('on',TOP);fit();load();};
 document.getElementById('nav').onclick=e=>{NAV=!NAV;e.target.classList.toggle('on',NAV);fit();load();};
+document.addEventListener('click',e=>{const n=e.target.closest('.nb');if(!n)return;try{f.contentWindow.history.go(+n.dataset.d);}catch(x){}});
 addEventListener('resize',fit); fit(); load();
 </script>
 </body>
