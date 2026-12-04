@@ -3753,6 +3753,7 @@ const G1=26,G2=30;
 const conf=[['p-mod','#mcards','#mcards .mc.on','#mdots'],['p-inst','#iswrap','#iswrap .is.on','#isdots'],['p-des','.dcard','.dcard',null]];
 function run(){ if(!document.body.classList.contains('mob'))return; const K=st.getBoundingClientRect().width/1080; if(!K)return;
   const cta=st.querySelector('.bcta'); if(!cta)return; const ctaTop=cta.offsetTop;
+  (()=>{ const v=document.getElementById('hdrv-home'), hv=st.querySelector('#p-home .hm-vid'), pl=document.getElementById('hm-play'); if(!v||!hv||!pl||!v.offsetHeight) return; const sr=st.getBoundingClientRect(); const vr=v.getBoundingClientRect(); const cur=parseFloat(hv.dataset.ty||0); const pr=pl.getBoundingClientRect(); const want=(vr.top+vr.height*0.523-sr.top)/K, now=((pr.top+pr.bottom)/2-sr.top)/K-cur; const ty=Math.round(want-now); if(Math.abs(ty-cur)>1){ hv.dataset.ty=ty; hv.style.setProperty('margin-top',ty+'px','important'); } })();
   st.querySelectorAll('.page>.hint').forEach(h=>{ const ht=ctaTop-G2-(h.offsetHeight||50); h.style.setProperty('top',ht+'px','important'); h.style.setProperty('translate','none','important'); });
   /* AI: el panell no tapa el gràfic. Vision/Connected → panell a baix (el gràfic queda a dalt); Predicting/Data → panell a dalt i el mòbil/gràfic a sota, encaixat fins al botó */
   (()=>{ const P=document.getElementById('p-ai'), d=document.querySelector('.detail'); if(!P||!d) return;
