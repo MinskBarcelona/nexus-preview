@@ -3756,7 +3756,10 @@ function run(){ if(!document.body.classList.contains('mob'))return; const K=st.g
     const g=P.classList.contains('ph')?P.querySelector('.aiph'):P.classList.contains('da')?P.querySelector('.aida'):null;
     ['.aiph','.aida'].forEach(sel=>{const e=P.querySelector(sel); if(e&&e!==g){e.style.scale='';e.style.translate='';}});
     if(!open||!d.classList.contains('open')){ d.style.marginTop=''; return; }
-    if(P.classList.contains('vis')||P.classList.contains('sec')){ const cur=parseFloat(d.style.marginTop)||0; const [,b]=Y(d); const want=ctaTop-G2-(b-cur); d.style.marginTop=Math.max(0,want)+'px'; return; }
+    const L=[P.querySelector('.aibg'),P.querySelector('.lnd-hdr')].filter(Boolean);
+    if(!P.classList.contains('sec')||!open||!d.classList.contains('open')) L.forEach(e=>{e.style.scale='';e.style.translate='';e.style.transformOrigin='';e.style.webkitMaskImage=e.style.maskImage='';});
+    if(open&&d.classList.contains('open')&&P.classList.contains('sec')&&L.length){ { const cur=parseFloat(d.style.marginTop)||0; const [t0]=Y(d); const h=P.querySelector('h1,h2,.ttl'); let want=660; if(h){ const [,hb]=Y(h); want=Math.round(hb+30); } d.style.marginTop=(cur+want-t0)+'px'; } const db=Y(d)[1]; const ref=L[0]; const cs=ref.style.translate; let lt=0,e=ref; while(e&&e!==st){lt+=e.offsetTop;e=e.offsetParent;} const T0=lt+560,B0=lt+1235; const top=db+36, bot=ctaTop-G2; const sc=Math.min(1,(bot-top)/(B0-T0)); const ty=Math.round(top-T0); L.forEach(x=>{let xt=0,q=x; while(q&&q!==st){xt+=q.offsetTop;q=q.offsetParent;} x.style.transformOrigin='50% '+(T0-xt)+'px'; if(x.classList.contains('lnd-hdr')){x.style.webkitMaskImage=x.style.maskImage='radial-gradient(ellipse 50% 30% at 50% '+(T0-xt+330)+'px,#000 55%,transparent 100%)';} x.style.scale=sc.toFixed(3); x.style.translate='0 '+ty+'px';}); return; }
+    if(P.classList.contains('vis')){ const cur=parseFloat(d.style.marginTop)||0; const [,b]=Y(d); const want=ctaTop-G2-(b-cur); d.style.marginTop=Math.max(0,want)+'px'; return; }
     d.style.marginTop='';
     if(g){ const [,db]=Y(d); let gt=0,e=g; while(e&&e!==st){ gt+=e.offsetTop; e=e.offsetParent; } const gh=g.offsetHeight; const top=Math.max(db+28,gt), bot=ctaTop-G2; const sc=Math.min(1,(bot-top)/gh); g.style.transformOrigin='50% 0'; g.style.scale=String(sc.toFixed(3)); g.style.translate='0 '+Math.round(top-gt)+'px'; }
   })();
