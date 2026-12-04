@@ -2961,7 +2961,7 @@ html body.mob #stage #p-inst .isapp .apphone2{grid-area:ph;width:410px!important
 html body.mob #stage #p-inst .isapp b{grid-area:t;margin-top:8px;font-size:46px!important;line-height:1.15!important}
 html body.mob #stage #p-inst .isapp .ix{grid-area:x;font-size:38px!important;line-height:1.4!important;margin:0 0 8px!important;color:#DADADD}
 html body.mob #stage #p-inst .isapp .aplist2{grid-area:ls;align-self:end;justify-self:start;max-width:420px;width:auto!important;display:flex!important;flex-direction:column;gap:14px!important;margin:0 0 22px 0!important}
-html body.mob #stage #p-inst .isapp .aplist2 .apb{min-height:121px!important;padding:16px 24px!important;font-size:36px!important;line-height:1.15}
+html body.mob #stage #p-inst .isapp .aplist2 .apb{min-height:126px!important;padding:16px 24px!important;font-size:36px!important;line-height:1.15}
 html body.mob #stage #p-inst .isapp .aplist2 .apb .apn{font-size:33px!important}
 html body.mob #stage #p-inst .isapp .aplist2 .apb span:last-child{white-space:normal!important;font-size:36px!important}
 html body.mob #stage #p-inst .isapp .aptap{display:none!important}
@@ -2973,7 +2973,7 @@ html body.mob #stage #p-inst .lnd-hdr video{transition:-webkit-mask-position .8s
 html body.mob.short #stage #p-inst.app .head .sub{opacity:0}
 html body.mob.short #stage #p-inst .isapp .apphone2{scale:.52;margin:0 -197px -422px 0!important}
 html body.mob.short #stage #p-inst .is.isapp{grid-template-columns:213px 1fr;row-gap:10px}
-html body.mob.short #stage #p-inst .isapp .aplist2 .apb{min-height:116px!important}
+html body.mob.short #stage #p-inst .isapp .aplist2 .apb{min-height:126px!important}
 /* Design en pantalles baixes: xifra més compacta perquè no toqui el producte */
 html body.mob.short #stage #p-des .dnum{font-size:104px!important}
 
@@ -3010,6 +3010,9 @@ body.mob #stage .page>.lnd-hdr{-webkit-mask-image:linear-gradient(180deg,transpa
 body.mob #stage .page>.swhint,body.mob #stage .page>.isdots,body.mob #stage .page>.mdots{translate:0 calc(var(--ex,0px) * .5 + 210px)!important}
 html body.mob #stage.has-detail #p-ai.on .lnd-hdr,html body.mob #stage.has-detail #p-ai.on .aihero{filter:none!important}
 #p-ai.sec .aibg img,#p-ai.sec.sxvon .aibg video#aiv,#p-ai.sec .lnd-hdr video{filter:none!important}
+html body.mob #stage #mdots button,html body.mob #stage #isdots button{position:relative}
+html body.mob #stage #mdots button::after,html body.mob #stage #isdots button::after{content:"";position:absolute;left:-14px;right:-14px;top:-10px;bottom:-10px}
+html body.mob.mscroll,html body.mob.mscroll #holder,html body.mob.mscroll .holder{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
@@ -3714,7 +3717,7 @@ paint();
 (()=>{ // coloca y escala la UI (1080×1920) dentro de la ventana
   const stage=document.getElementById("stage"), holder=document.querySelector("#m-ui .holder");
   holder.appendChild(stage);
-  const place=()=>{ document.body.classList.toggle("mob",innerWidth<760); const w=holder.clientWidth||innerWidth, h=holder.clientHeight||innerHeight, k=Math.min(w/1080,h/1920), H=Math.max(1920,Math.round(h/k)); stage.style.height=H+"px"; stage.style.left=Math.max(0,(w-1080*k)/2)+"px"; document.body.classList.toggle("short",H-1920<200); stage.style.setProperty("--sx",Math.max(0,(w/k-1080)/2)+"px"); stage.style.setProperty("--ex",(H-1920)+"px"); stage.style.transform=`scale(${k})`; };
+  const place=()=>{ document.body.classList.toggle("mob",innerWidth<760); const w=holder.clientWidth||innerWidth, h=holder.clientHeight||innerHeight, mb=innerWidth<760, k=mb?w/1080:Math.min(w/1080,h/1920), H=(mb&&h/k>=1760)?Math.round(h/k):Math.max(1920,Math.round(h/k)); document.body.classList.toggle("mscroll",mb&&h/k<1760); stage.style.setProperty("--vh",(h/k)+"px"); stage.style.height=H+"px"; stage.style.left=Math.max(0,(w-1080*k)/2)+"px"; document.body.classList.toggle("short",H-1920<200); stage.style.setProperty("--sx",Math.max(0,(w/k-1080)/2)+"px"); stage.style.setProperty("--ex",(H-1920)+"px"); stage.style.transform=`scale(${k})`; };
   addEventListener("resize",place); new ResizeObserver(place).observe(document.body); place();
 })();
 document.addEventListener("selectstart",e=>e.preventDefault()); { const st=document.getElementById("stage"); if(st) st.addEventListener("scroll",()=>{ if(st.scrollTop||st.scrollLeft){ st.scrollTop=0; st.scrollLeft=0; } }); document.querySelectorAll(".page").forEach(p=>p.addEventListener("scroll",()=>{ if(p.scrollTop||p.scrollLeft){ p.scrollTop=0; p.scrollLeft=0; } })); } document.addEventListener("dragstart",e=>e.preventDefault());
