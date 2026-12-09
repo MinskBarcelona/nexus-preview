@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(()=>{ const PH=()=>innerWidth<560||(innerHeight<500&&matchMedia("(pointer:coarse)").matches)||innerWidth<innerHeight*1.05; if(/[?&](m|embed)=1/.test(location.search)) return; const go=()=>{ if(!PH()){ let p=""; try{ p=(typeof page!=="undefined"&&page)||location.hash.slice(1); if(p==="mod"&&typeof modA!=="undefined"&&modA>0) p+="-"+modA; if(p==="inst"&&typeof instA!=="undefined"&&instA>0) p+="-"+instA; if((p==="ai"||p==="tech")&&typeof open==="string"&&open) p+=":"+open; }catch(e){} location.replace("../index.html"+location.search+(p&&p!=="home"?"#"+p:"")); } }; go(); addEventListener("resize",go); })();</script>
-<script>/* mòbil: efectes iguals que al tòtem (sense capes will-change, que només gasten memòria). ?nofx=1 = sense efectes */(function(){var q=location.search;var c="";if(/[?&]noglass=1/.test(q))c+="*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}";if(/[?&]noblur=1/.test(q))c+="*,*::before,*::after{filter:none!important}";if(/[?&]nofx=1/.test(q))c+="*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;will-change:auto!important}";else if(!/[?&]fx=1/.test(q))c+="*,*::before,*::after{will-change:auto!important}";if(/novid=1/.test(q))c+="video{display:none!important}";if(c)document.write("<style>"+c+"</style>");if(/novid=1/.test(q))addEventListener("DOMContentLoaded",function(){document.querySelectorAll("video").forEach(function(v){v.removeAttribute("src");v.querySelectorAll("source").forEach(function(x){x.remove()});v.load&&v.load();v.play=function(){return Promise.resolve()}})});})();</script>
+<script>/* mòbil: efectes iguals que al tòtem (sense capes will-change, que només gasten memòria). ?nofx=1 = sense efectes */(function(){var q=location.search;var c="";if(/[?&]noglass=1/.test(q))c+="*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}";if(/[?&]noblur=1/.test(q))c+="*,*::before,*::after{filter:none!important}";if(/[?&]nofx=1/.test(q))c+="*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;will-change:auto!important}";else if(!/[?&]fx=1/.test(q)){c+="*,*::before,*::after{will-change:auto!important}";window.__lite=1;}if(/novid=1/.test(q))c+="video{display:none!important}";if(c)document.write("<style>"+c+"</style>");if(/novid=1/.test(q))addEventListener("DOMContentLoaded",function(){document.querySelectorAll("video").forEach(function(v){v.removeAttribute("src");v.querySelectorAll("source").forEach(function(x){x.remove()});v.load&&v.load();v.play=function(){return Promise.resolve()}})});})();</script>
 <title>Manusa Nexus</title>
 <style>
 @font-face{font-family:'FS Emeric';font-style:normal;font-weight:200;font-display:swap;src:url(../assets/fsemeric-200.woff2) format('woff2')}
@@ -3014,11 +3014,11 @@ html body.mob #stage #mdots button,html body.mob #stage #isdots button{position:
 html body.mob #stage #mdots button::after,html body.mob #stage #isdots button::after{content:"";position:absolute;left:-14px;right:-14px;top:-10px;bottom:-10px}
 html body.mob.mscroll,html body.mob.mscroll #holder,html body.mob.mscroll .holder{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}
 html body.mob #stage .bcta{bottom:auto!important;left:auto!important;top:70px;right:80px;translate:none!important;height:96px!important;padding:0 36px 0 30px!important}
-html body.mob #stage #p-inst .is.isapp{grid-template-columns:582px 1fr!important;column-gap:28px!important}
-html body.mob #stage #p-inst .isapp .apphone2{width:520px!important;height:1116px!important;scale:1.12;margin:0 62px 134px 0!important}
+html body.mob #stage #p-inst .is.isapp{grid-template-columns:489px 1fr!important;column-gap:28px!important}
+html body.mob #stage #p-inst .isapp .apphone2{width:520px!important;height:1116px!important;scale:.94;margin:0 -31px -67px 0!important}
 html body.mob #stage #p-inst .isapp .aplist2{justify-self:end!important;max-width:380px!important;width:100%!important}
-html body.mob.short #stage #p-inst .isapp .apphone2{scale:.68!important;margin:0 -166px -357px 0!important}
-html body.mob.short #stage #p-inst .is.isapp{grid-template-columns:354px 1fr!important}
+html body.mob.short #stage #p-inst .isapp .apphone2{scale:.6!important;margin:0 -208px -446px 0!important}
+html body.mob.short #stage #p-inst .is.isapp{grid-template-columns:312px 1fr!important}
 </style>
 </head>
 <body>
@@ -3787,6 +3787,12 @@ function run(){ if(!document.body.classList.contains('mob'))return; const K=st.g
 let raf=0; const kick=()=>{ if(!raf) raf=requestAnimationFrame(()=>{raf=0;run();}); };
 new MutationObserver(kick).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});
 addEventListener('resize',kick); setInterval(run,500); run();
+})();</script>
+<script>/* mòbil lleuger: el vidre esmerilat (backdrop-filter) sobre un escenari de 1080×1920 escalat és el que fa petar Safari/Chrome a iPhone. El substituïm per un fons sòlid semitransparent amb el mateix to. ?fx=1 = efectes complets */
+(function(){ if(!window.__lite) return;
+ const done=new WeakSet();
+ function fix(){ document.querySelectorAll('#stage *').forEach(e=>{ if(done.has(e)) return; const cs=getComputedStyle(e); const bf=cs.backdropFilter||cs.webkitBackdropFilter; if(bf&&bf!=='none'){ done.add(e); const m=/rgba?\(([^)]+)\)/.exec(cs.backgroundColor); let a=1; if(m){ const p=m[1].split(','); a=p.length>3?parseFloat(p[3]):1; } e.style.setProperty('backdrop-filter','none','important'); e.style.setProperty('-webkit-backdrop-filter','none','important'); if(a<.75){ e.style.setProperty('background-color','rgba(10,14,34,.86)','important'); } } }); }
+ addEventListener('load',()=>{ fix(); let t=null; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(fix,120); }).observe(document.getElementById('stage')||document.body,{subtree:true,attributes:true,attributeFilter:['class'],childList:true}); });
 })();</script>
 </body>
 </html>
