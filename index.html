@@ -3479,7 +3479,7 @@ function ivFade(t,tok,cb){ const v=ivV(), c=document.getElementById("ivcap"); tr
 function ivStep(p,i){ if(p===i) return; const tok=++ivTok; clearTimeout(ivLoopT); const s=$("#p-inst"), v=ivV(); if(!v) return;
   const hidden=s.classList.contains("ivh"); s.classList.remove("appv","ivdk");
   const toApp=()=>{ if(tok===ivTok) s.classList.add("ivh","appv"); };
-  if(i===3){ if(p>=0&&p<3){ s.classList.remove("ivh"); ivPlay(8,tok,toApp); const r=(v.playbackRate||1); setTimeout(()=>{ if(tok===ivTok) s.classList.add("ivdk"); }, Math.max(0,(8-2-(v.currentTime||0))*1000/r)); } else toApp(); return; }   // el vel fosc arrenca 2 s abans d'acabar (deixa veure com es posa la tapa) i el mòbil entra amb el fons ja fosc      // d: fins al final i fos al mòbil
+  if(i===3){ if(p>=0&&p<3){ s.classList.remove("ivh"); ivPlay(8,tok,toApp); const r=(v.playbackRate||1); setTimeout(()=>{ if(tok===ivTok) s.classList.add("ivdk"); }, Math.max(0,(8-2-(v.currentTime||0))*1000/r)); setTimeout(()=>{ if(tok===ivTok) s.classList.add("appv"); }, Math.max(0,(8-1-(v.currentTime||0))*1000/r)); }   /* el mòbil entra 1 s abans del final */ else toApp(); return; }   // el vel fosc arrenca 2 s abans d'acabar (deixa veure com es posa la tapa) i el mòbil entra amb el fons ja fosc      // d: fins al final i fos al mòbil
   if(i===4){ if(hidden){ v.pause(); try{ v.currentTime=0; }catch(e){} s.classList.remove("ivh"); } else ivFade(0,tok); return; }   // e: frame 0 congelat
   const t=ISTOP[i], after=()=>{ if(i===2) ivLoop(tok); };
   if(p<0){ try{ v.currentTime=0; }catch(e){} s.classList.remove("ivh"); ivPlay(t,tok,after); return; }
