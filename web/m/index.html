@@ -3034,7 +3034,7 @@ html body.mob #stage .bcta{bottom:auto!important;left:auto!important;top:70px;ri
 
   <!-- ===== HOME ===== -->
   <section class="page on" id="p-home" aria-label="Home">
-  <div class="lnd-hdr" data-hdr="home" aria-hidden="true"><video id="hdrv-home" muted playsinline preload="auto" src="a/2e069a109a5a.mp4"></video></div>
+  <div class="lnd-hdr" data-hdr="home" aria-hidden="true"><video id="hdrv-home" muted playsinline preload="auto" src="a/home_v03.mp4"></video></div>
     <div class="hm-door" aria-hidden="true"><img alt="" src="a/53b7c3905e83.jpg"><video class="door-vid" id="doorv" muted playsinline preload="auto"><source src="a/452457cced07.mp4" type="video/mp4"></video><span class="door-light"></span><span class="door-floor"></span></div>
     <div class="hm-eye" aria-hidden="true" style="display:none"><div class="hm-eyeglow"></div><video id="hm-eyev" muted playsinline preload="none"><source src='a/57ef75ccb016.mp4' type='video/mp4'></video></div>
     <div class="hm-head">
@@ -3696,7 +3696,7 @@ let playT=[];
 function openVid(){ const h=$("#p-home"); if(h.classList.contains("play")) return; homeT.forEach(clearTimeout); homeT=[];
   h.classList.add("play"); const hv=$("#hdrv-home");
   const startNexus=()=>{ if(!h.classList.contains("play")||$("#vidov").classList.contains("on")) return; $("#vidov").classList.add("on"); const v=$("#vidov video"); if(v){ try{v.currentTime=0;}catch(e){} v.play().catch(()=>{}); } };
-  if(hv){ hv.onended=startNexus; try{hv.currentTime=0;}catch(e){} hv.play().catch(()=>startNexus()); playT.push(setTimeout(startNexus,(hv.duration||3.04)*1000+600)); }   // per si l'ended no arriba
+  if(hv){ hv.onended=startNexus; try{hv.currentTime=0;}catch(e){} hv.play().catch(()=>startNexus()); playT.push(setTimeout(startNexus,(hv.duration||5.04)*1000+600)); }   // per si l'ended no arriba
   else startNexus();
   arm(); }
 function closeVid(){ playT.forEach(clearTimeout); playT=[]; const ov=$("#vidov"), v=$("#vidov video"); if(v){ try{v.pause();}catch(e){} }
