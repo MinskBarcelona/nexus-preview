@@ -3019,6 +3019,9 @@ html body.mob #stage #p-inst .isapp .apphone2{width:520px!important;height:1116p
 html body.mob #stage #p-inst .isapp .aplist2{justify-self:end!important;max-width:380px!important;width:100%!important}
 html body.mob.short #stage #p-inst .isapp .apphone2{scale:.6!important;margin:0 -208px -446px 0!important}
 html body.mob.short #stage #p-inst .is.isapp{grid-template-columns:312px 1fr!important}
+html body #p-home .lnd-hdr{background:url(a/home_v03_poster.jpg) 50% 50%/cover no-repeat}
+html body #hdrv-home{opacity:0}
+html body #hdrv-home.vok{opacity:1}
 </style>
 </head>
 <body>
@@ -3802,5 +3805,6 @@ addEventListener('resize',kick); setInterval(run,500); run();
  function fix(){ document.querySelectorAll('#stage *').forEach(e=>{ if(done.has(e)) return; const cs=getComputedStyle(e); const bf=cs.backdropFilter||cs.webkitBackdropFilter; if(bf&&bf!=='none'){ done.add(e); const m=/rgba?\(([^)]+)\)/.exec(cs.backgroundColor); let a=1; if(m){ const p=m[1].split(','); a=p.length>3?parseFloat(p[3]):1; } e.style.setProperty('backdrop-filter','none','important'); e.style.setProperty('-webkit-backdrop-filter','none','important'); if(a<.75){ e.style.setProperty('background-color','rgba(10,14,34,.86)','important'); } } }); }
  addEventListener('load',()=>{ fix(); let t=null; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(fix,120); }).observe(document.getElementById('stage')||document.body,{subtree:true,attributes:true,attributeFilter:['class'],childList:true}); });
 })();</script>
+<script>(function(){const v=document.getElementById('hdrv-home');if(v)v.addEventListener('playing',()=>v.classList.add('vok'));})();</script>
 </body>
 </html>
