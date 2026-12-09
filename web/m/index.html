@@ -3031,13 +3031,36 @@ html body.mob #stage #p-mod .lnd-hdr,html body.mob #stage #p-mod .mfx{translate:
 html body.mob #p-mod{background:#00003b}
 html body.mob #p-inst .lnd-hdr>video,html body.mob #p-inst .lnd-hdr>canvas{translate:0 150px}
 html body.mob #p-mod,html body.mob #p-inst{touch-action:pan-y!important}
+#mft{display:none}
+html body.mob #stage #mft{display:flex;flex-direction:column;gap:44px;position:absolute;left:calc(-1*var(--sx,0px));right:calc(-1*var(--sx,0px));bottom:0;z-index:40;box-sizing:border-box;padding:90px 80px 110px;background:#04050d;border-top:2px solid rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-family:inherit}
+#mft .mfl{height:52px;width:auto;align-self:flex-start}
+#mft .mfc b{display:block;font-size:30px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:500;margin-bottom:14px}
+#mft .mfc p{margin:0;font-size:38px;line-height:1.6}
+#mft a{color:inherit;text-decoration:none}
+#mft .mfc a{display:inline-block;min-height:60px;line-height:60px}
+#mft .mfk{display:inline-flex;align-items:center;justify-content:center;gap:18px;height:128px;border-radius:999px;background:#4256F9;color:#fff;font-size:40px;font-weight:600}
+#mft .mfk svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.7}
+#mft .mfsoc{display:flex;gap:28px}
+#mft .mfsoc a{display:flex;align-items:center;justify-content:center;width:124px;height:124px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
+#mft .mfsoc svg{width:44px;height:44px;fill:currentColor}
+#mft .mfln{display:flex;flex-wrap:wrap;gap:12px 56px}
+#mft .mfln a{font-size:36px;min-height:124px;display:inline-flex;align-items:center;color:rgba(255,255,255,.75)}
+#mft .mfcp{font-size:32px;color:rgba(255,255,255,.5)}
 </style>
 </head>
 <body>
 <!-- Vista única: la UI del tótem a pantalla, sobre gris oscuro -->
 <div id="presenter"><div class="mode on" id="m-ui"><div class="holder" data-mode="ui"></div></div></div>
 <!-- ===================== UI DEL TÓTEM (extraíble) ===================== -->
-<div id="stage" class="intro">
+<div id="stage" class="intro"><div id="mft" role="contentinfo" aria-label="Legal information">
+ <img class="mfl" src="../assets/logo.png" alt="Manusa">
+ <div class="mfc"><b>Manusa Gest, S.L.</b><p>CIF B62456389<br>Avda. Via Augusta, 85-87, 6th floor<br>08174 Sant Cugat del Vallès (Barcelona), Spain</p></div>
+ <div class="mfc"><b>Contact</b><p><a href="tel:+34935915700">+34 935 915 700</a><br><a href="mailto:manusa@manusa.com">manusa@manusa.com</a><br><a href="https://www.manusa.com/en" target="_blank" rel="noopener">manusa.com</a></p></div>
+ <a class="mfk" href="https://www.manusa.com/en/contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Contact our team</a>
+ <div class="mfsoc"><a class="fts" href="https://www.linkedin.com/company/manusa/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3A1.97 1.97 0 1 0 5.25 7a1.97 1.97 0 0 0 0-3.94zM20.44 13.4c0-3.06-1.63-4.48-3.8-4.48a3.28 3.28 0 0 0-2.97 1.63V8.5h-3.38V20h3.38v-5.7c0-1.5.28-2.95 2.14-2.95 1.83 0 1.85 1.72 1.85 3.05V20h3.38z"/></svg></a><a class="fts" href="https://www.instagram.com/manusa_co/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.9" cy="7.1" r="1.1"/></svg></a><a class="fts" href="https://www.youtube.com/user/Manusaautomaticdoors" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.27 5 12 5 12 5s-6.27 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.73 19 12 19 12 19s6.27 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a class="fts" href="https://x.com/Manusa_co" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 3.5h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3-5.6 6.3H2.2l7.2-8.2L1.7 3.5H8l4.4 5.8zm-1.1 16.2h1.7L7.4 5.2H5.6z"/></svg></a></div>
+ <nav class="mfln"><a href="https://www.manusa.com/en/legal" target="_blank" rel="noopener">Legal notice</a><a href="https://www.manusa.com/en/gdpr" target="_blank" rel="noopener">Privacy</a><a href="https://www.manusa.com/en/cookie-policy" target="_blank" rel="noopener">Cookies</a></nav>
+ <span class="mfcp">© 2026 Manusa Gest, S.L.</span>
+</div>
 
   <div class="top">
     <img class="logo" alt="Manusa" src="a/335129e4dee2.png">
@@ -3735,7 +3758,7 @@ paint();
 (()=>{ // coloca y escala la UI (1080×1920) dentro de la ventana
   const stage=document.getElementById("stage"), holder=document.querySelector("#m-ui .holder");
   holder.appendChild(stage);
-  const place=()=>{ document.body.classList.toggle("mob",innerWidth<760); const w=holder.clientWidth||innerWidth, h=holder.clientHeight||innerHeight, mb=innerWidth<760, k=mb?w/1080:Math.min(w/1080,h/1920), H=Math.max(1920,Math.round(h/k)); document.body.classList.toggle("mscroll",mb&&h/k<1919); stage.style.setProperty("--vh",(h/k)+"px"); stage.style.height=(H+(+stage.dataset.ext||0))+"px"; stage.dataset.baseH=H; stage.style.left=Math.max(0,(w-1080*k)/2)+"px"; document.body.classList.toggle("short",H-1920<200); stage.style.setProperty("--sx",Math.max(0,(w/k-1080)/2)+"px"); stage.style.setProperty("--ex",(H-1920)+"px"); stage.style.transform=`scale(${k})`; };
+  const place=()=>{ document.body.classList.toggle("mob",innerWidth<760); const w=holder.clientWidth||innerWidth, h=holder.clientHeight||innerHeight, mb=innerWidth<760, k=mb?w/1080:Math.min(w/1080,h/1920), H=Math.max(1920,Math.round(h/k)); document.body.classList.toggle("mscroll",mb&&h/k<1919); stage.style.setProperty("--vh",(h/k)+"px"); stage.style.height=(H+(+stage.dataset.ext||0)+(+stage.dataset.ft||0))+"px"; stage.dataset.baseH=H; stage.style.left=Math.max(0,(w-1080*k)/2)+"px"; document.body.classList.toggle("short",H-1920<200); stage.style.setProperty("--sx",Math.max(0,(w/k-1080)/2)+"px"); stage.style.setProperty("--ex",(H-1920)+"px"); stage.style.transform=`scale(${k})`; };
   addEventListener("resize",place); new ResizeObserver(place).observe(document.body); place();
 })();
 document.addEventListener("selectstart",e=>e.preventDefault()); { const st=document.getElementById("stage"); if(st) st.addEventListener("scroll",()=>{ if(st.scrollTop||st.scrollLeft){ st.scrollTop=0; st.scrollLeft=0; } }); document.querySelectorAll(".page").forEach(p=>p.addEventListener("scroll",()=>{ if(p.scrollTop||p.scrollLeft){ p.scrollTop=0; p.scrollLeft=0; } })); } document.addEventListener("dragstart",e=>e.preventDefault());
@@ -3770,7 +3793,7 @@ window.__mState=function(){ let s=0; try{ if(page==="mod") s=Math.max(0,modA); i
 const G1=26,G2=30;
 const conf=[['p-mod','#mcards','#mcards .mc.on','#mdots'],['p-inst','#iswrap','#iswrap .is.on','#isdots'],['p-des','.dcard','.dcard',null]];
 function run(){ if(!document.body.classList.contains('mob'))return; const K=st.getBoundingClientRect().width/1080; if(!K)return;
-  let NEED=0; const BASE=+st.dataset.baseH||1920, EXT=+st.dataset.ext||0; const cta=st.querySelector('.bcta'); if(!cta)return; const ctaTop=st.offsetHeight-12;
+  let NEED=0; const BASE=+st.dataset.baseH||1920, EXT=+st.dataset.ext||0; const cta=st.querySelector('.bcta'); if(!cta)return; const FTE=document.getElementById('mft'); const FT=FTE&&FTE.offsetHeight?FTE.offsetHeight:0; const ctaTop=st.offsetHeight-FT-12;
   { const tp=[...document.querySelectorAll('.top')].find(e=>e.offsetHeight); if(tp&&tp.offsetHeight){ const sr0=st.getBoundingClientRect(), r=tp.getBoundingClientRect(); const cy=((r.top+r.bottom)/2-sr0.top)/K, rt=(sr0.right-r.right)/K; cta.style.setProperty('top',Math.round(cy-cta.offsetHeight/2)+'px','important'); cta.style.setProperty('right',Math.max(40,Math.round(rt))+'px','important'); } }
   (()=>{ const v=document.getElementById('hdrv-home'), hv=st.querySelector('#p-home .hm-vid'), pl=document.getElementById('hm-play'); if(!v||!hv||!pl||!v.offsetHeight) return; const sr=st.getBoundingClientRect(); const vr=v.getBoundingClientRect(); const cur=parseFloat(hv.dataset.ty||0); const pr=pl.getBoundingClientRect(); const want=(vr.top+vr.height*0.523-sr.top)/K, now=((pr.top+pr.bottom)/2-sr.top)/K-cur; const ty=Math.round(want-now); if(Math.abs(ty-cur)>1){ hv.dataset.ty=ty; hv.style.setProperty('margin-top',ty+'px','important'); } })();
   (()=>{ const P=document.getElementById('p-inst'), w=P&&P.querySelector('.wgt'), sub=P&&P.querySelector('.head .sub,.head p'), c=P&&P.querySelector('#iswrap .is.on'); if(!w||!sub||!c||!c.offsetHeight) return; const ps=[...w.querySelectorAll('path,rect,circle,line,polyline,text')].map(e=>e.getBoundingClientRect()).filter(r=>r.width||r.height); if(!ps.length) return; const sr=st.getBoundingClientRect(); const t=Math.min(...ps.map(r=>r.top)), b=Math.max(...ps.map(r=>r.bottom)); const cur=parseFloat(w.dataset.ty||0); const mid=((t+b)/2-sr.top)/K-cur; const lo=(sub.getBoundingClientRect().bottom-sr.top)/K, hi=(c.getBoundingClientRect().top-sr.top)/K; const want=lo+(b-t)/2/K+50; const ty=Math.round(want-mid); if(Math.abs(ty-cur)>1){ w.dataset.ty=ty; w.style.setProperty('margin-top',ty+'px','important'); w.style.setProperty('translate','150px 0','important'); } })();
@@ -3799,7 +3822,7 @@ function run(){ if(!document.body.classList.contains('mob'))return; const K=st.g
     const bottom=(r.bottom-sr.top)/K - cur; const ty=Math.round(limit-bottom);
     if(Math.abs(ty-cur)>1){ wrap.dataset.ty=ty; wrap.style.setProperty('translate','0 '+ty+'px','important'); }
     if(P.classList.contains('on')){ const hd=P.querySelector('.head h1'); if(hd){ const hb=(hd.getBoundingClientRect().bottom-sr.top)/K; const ct=(r.top-sr.top)/K-cur+ty; const def=(hb+50)-ct; NEED=Math.max(NEED,Math.round(EXT+def)); } } });
-  NEED=Math.max(0,NEED); if(Math.abs(NEED-EXT)>4){ st.dataset.ext=NEED; st.style.height=(BASE+NEED)+'px'; } }
+  NEED=Math.max(0,NEED); if(Math.abs(NEED-EXT)>4||(+st.dataset.ft||0)!==FT){ st.dataset.ext=NEED; st.dataset.ft=FT; st.style.height=(BASE+NEED+FT)+'px'; } }
 let raf=0; const kick=()=>{ if(!raf) raf=requestAnimationFrame(()=>{raf=0;run();}); };
 new MutationObserver(kick).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});
 addEventListener('resize',kick); setInterval(run,500); run();
