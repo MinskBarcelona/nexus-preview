@@ -3668,7 +3668,7 @@ function ivFade(t,tok,cb){ const v=ivV(), c=document.getElementById("ivcap"); tr
 function ivStep(p,i){ if(p===i) return; const tok=++ivTok; clearTimeout(ivLoopT); const s=$("#p-inst"), v=ivV(); if(!v) return;
   const hidden=s.classList.contains("ivh"); s.classList.remove("appv");
   const toApp=()=>{ if(tok===ivTok) s.classList.add("ivh","appv"); };
-  if(i===3){ if(p>=0&&p<3){ s.classList.remove("ivh"); ivPlay(8,tok,toApp); } else toApp(); return; }      // d: fins al final i fos al mòbil
+  if(i===3){ if(p>=0&&p<3){ s.classList.remove("ivh"); ivPlay(8,tok,toApp); setTimeout(()=>{ if(tok===ivTok) s.classList.add("ivh"); },1600); } else toApp(); return; }      // d: fins al final i fos al mòbil
   if(i===4){ if(hidden){ v.pause(); try{ v.currentTime=0; }catch(e){} s.classList.remove("ivh"); } else ivFade(0,tok); return; }   // e: frame 0 congelat
   const t=ISTOP[i], after=()=>{ if(i===2) ivLoop(tok); };
   if(p<0){ try{ v.currentTime=0; }catch(e){} s.classList.remove("ivh"); ivPlay(t,tok,after); return; }
