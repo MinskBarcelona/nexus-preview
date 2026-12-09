@@ -3562,6 +3562,13 @@ const APPS=["\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003chead>\n\u003cm
 /* More moving power: taula de configuracions (NX90 / NXHD) sota el text */
 const SPECS={power:{"en": "<p class=\"sp-h\">Nexus supports configurations of up to:</p><dl class=\"sp\"><dt>NX90 · 1 motor</dt><dd><span>1 × 120 kg at 1.0 m/s</span><i>&amp;</i><span>2 × 90 kg at 1.5 m/s</span></dd><dt>NX90 · 2 motors</dt><dd><span>1 × 200 kg at 1.0 m/s</span><i>&amp;</i><span>2 × 160 kg at 1.5 m/s</span></dd><p class=\"sp-h\">Need more? <b>Nexus HD</b></p><dt>NXHD · 2 HD motors</dt><dd><span>1 × 400 kg at 1.0 m/s</span><i>&amp;</i><span>2 × 320 kg at 1.5 m/s</span></dd></dl>", "de": "<p class=\"sp-h\">Nexus ermöglicht Konfigurationen bis zu:</p><dl class=\"sp\"><dt>NX90 · 1 Motor</dt><dd><span>1 × 120 kg bei 1,0 m/s</span><i>&amp;</i><span>2 × 90 kg bei 1,5 m/s</span></dd><dt>NX90 · 2 Motoren</dt><dd><span>1 × 200 kg bei 1,0 m/s</span><i>&amp;</i><span>2 × 160 kg bei 1,5 m/s</span></dd><p class=\"sp-h\">Brauchen Sie mehr? <b>Nexus HD</b></p><dt>NXHD · 2 HD-Motoren</dt><dd><span>1 × 400 kg bei 1,0 m/s</span><i>&amp;</i><span>2 × 320 kg bei 1,5 m/s</span></dd></dl>"}};
 { const _fill=fill; fill=function(k){ _fill(k); const e=document.getElementById("d-spec"); if(!e) return; const h=SPECS[k]&&SPECS[k][lang==="de"?"de":"en"]; e.innerHTML=h||""; e.hidden=!h; }; }
+/* Sliders de Modular system i Installation: també amb scroll horitzontal (trackpad o Maj+roda). Un gest = un pas; s'espera que acabi la inèrcia abans d'acceptar-ne un altre */
+function wheelSlide(sel,step){ const el=document.querySelector(sel); if(!el) return; let acc=0, lock=false, t=null, until=0;
+  el.addEventListener("wheel",e=>{ const dx=e.deltaX||(e.shiftKey?e.deltaY:0); if(Math.abs(dx)<=Math.abs(e.shiftKey?0:e.deltaY)) return;
+    e.preventDefault(); clearTimeout(t); t=setTimeout(()=>{ acc=0; lock=false; },300);
+    if(lock||performance.now()<until) return; acc+=dx; if(Math.abs(acc)>50){ lock=true; until=performance.now()+800; step(acc>0?1:-1); arm(); } },{passive:false}); }
+setTimeout(()=>{ wheelSlide("#p-mod",d=>{ modShow((modA+(d>0?1:3))%4,true); modAuto(); });
+  wheelSlide("#p-inst",d=>{ instShow((instA+(d>0?1:4))%5,true); instAuto(); }); },0);
 function appsL(){ return lang==="de"?APPS_DE:APPS; }   // pantalles de l'app segons l'idioma
 { const _p=paint; let L0=null; paint=function(){ _p(); if(L0!==null&&lang!==L0){ if(appA>=0){ const a=appA; appA=-1; appShow(a,true); } const P=document.getElementById("p-ai"); if(P&&P.classList.contains("ph")) aiPh(true); } L0=lang; }; }; let appA=-1;
 const dec=b=>b;
