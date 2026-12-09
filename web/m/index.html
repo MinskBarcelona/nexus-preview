@@ -3710,7 +3710,7 @@ function closeVid(){ playT.forEach(clearTimeout); playT=[]; const ov=$("#vidov")
   $("#fadeblk").classList.add("snap"); $("#fadeblk").classList.remove("on"); void ov.offsetWidth; $("#fadeblk").classList.remove("snap");
   ov.classList.remove("on"); }
 { const v=document.getElementById("nexv"); if(v){ const q=new URLSearchParams(location.search).get("video");
-    v.dataset.src=(q==="alta"?"nexus_alta.mp4":q==="mitjana"?"nexus_mitjana.mp4":"nexus.mp4");
+    v.dataset.src=(q==="alta"?"nexus_alta.mp4":q==="mitjana"?"nexus_mitjana.mp4":"nexus_en.mp4");
     v.addEventListener("ended",()=>{ closeVid(); arm(); }); } }   // en acabar, torna a la home
 $("#hm-vid").addEventListener("click",openVid);
 $("#vclose").addEventListener("click",()=>{ closeVid(); arm(); });
