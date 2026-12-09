@@ -1583,7 +1583,8 @@ body>.book{right:var(--m,32px)!important}
 @media (min-width:560px) and (min-aspect-ratio:21/20){
   #mod#mod#mod .mcon .dot,#mod#mod#mod .mcon .ping{left:40.3%!important;top:47.8%!important}
   #mod#mod#mod .mcon .ln{left:40.3%!important;top:47.8%!important}
-  #mod#mod#mod .mcon .lb{left:64.7%!important;top:43.4%!important}
+  #mod#mod#mod .mcon .lb{left:54.4%!important;top:45.3%!important}
+  #mod#mod#mod .mcon .ln{width:14%!important}
 }
 /* 3-XII Modular 01: el pla queda desplaçat a la dreta dins el vídeo; la fosa esquerra es mou amb ell perquè no es vegi el tall */
 @media (min-width:560px) and (min-aspect-ratio:21/20){
@@ -1650,9 +1651,43 @@ body>.book{right:var(--m,32px)!important}
 .spec dl{margin:0 0 1em;display:grid;grid-template-columns:max-content 1fr;column-gap:.9em;row-gap:.35em;line-height:1.45}
 .spec dt{color:#6AABE4;font-weight:500;white-space:nowrap}
 .spec dd{margin:0;color:rgba(255,255,255,.9);font-weight:300;white-space:nowrap;min-width:0}
-.tdet:has(.spec){width:max(560px,min(640px,92vw))!important;max-width:92vw!important}
+.tdet:has(.spec){width:max(560px,min(585px,92vw))!important;max-width:92vw!important}
 .spec dd i{font-style:normal;color:rgba(255,255,255,.45);margin:0 .6em}
-</style>
+
+/* feix del sensor (estil Modular) sobre el feix del vídeo, passos 01 i 04 */
+#ai .aiw .aibeam{opacity:0;transition:opacity 1.2s cubic-bezier(.4,0,.2,1);position:absolute;left:0;top:-27.778%;width:100%;height:172.222%;overflow:visible;pointer-events:none;z-index:2}
+#ai .aiw .aibeam .bcone,#ai .aiw .aibeam .bspot{mix-blend-mode:screen}
+#ai .aiw .aibeam .bsen{filter:drop-shadow(0 0 6px #8C9BFF)}
+
+/* Technology: vídeo amb alfa (sense fons granulat) sobre el fons CSS com Modular */
+@media (min-width:560px) and (min-aspect-ratio:21/20){
+  #tech#tech .pin{background:
+    radial-gradient(ellipse 46% 40% at 50% 48%,rgba(66,86,249,.22),rgba(20,36,87,.28) 45%,transparent 78%),
+    radial-gradient(ellipse 70% 30% at 0% 0%,rgba(66,86,249,.12),transparent 70%),
+    radial-gradient(ellipse 70% 30% at 100% 100%,rgba(66,86,249,.10),transparent 70%),
+    linear-gradient(90deg,#000 0%,#010520 16%,#020946 38%,#020946 62%,#010520 84%,#000 100%)!important}
+  #tech#tech .pin::before{display:none!important}
+  #tech#tech .edgefill{display:none!important}
+  #tech#tech .m9.w169 img{display:none!important}
+  #tech#tech .frame .m9,#tech#tech .m9.w169 video,#tech#tech .m9.w169 img{-webkit-mask-image:none!important;mask-image:none!important}
+}
+
+/* gràfic Daily usage: entra només per fosa, sense desplaçament */
+#ai#ai .aida,#ai#ai.da .aida{transform:none!important;translate:none!important}
+#ai.aiw-on:not(.ph):not(.da) .aiw:not(.aiw1) .aibeam,#ai.aiw1-on:not(.ph):not(.da):not(.xs) .aiw1 .aibeam{opacity:1}
+
+/* entrada a una secció: les targetes ja apareixen amb la mida final (sense estirar-se mentre la secció entra) */
+.sec.ent .stack .card,.sec.ent .stack .card *{transition-property:opacity!important}
+/* AI: moviments de càmera (escala i posició del quadre) amb arrencada i frenada suaus, iguals per al vídeo i els gràfics */
+#ai#ai .frame,#ai#ai .ovf{transition:translate 1.3s cubic-bezier(.45,0,.2,1),scale 1.3s cubic-bezier(.45,0,.2,1),opacity .7s ease!important}
+/* les targetes no llisquen lateralment en entrar (sumat al zoom de la secció feia un rebot): només es fonen */
+.sec .side{translate:none!important}
+.sec.vh .m9 video,.sec.vh .m9 img{opacity:0!important;transition:none!important}
+/* el gràfic apareix quan les targetes ja tenen la mida final (així no es reajusta un cop visible) */
+#ai#ai.da .aida{transition:opacity .6s ease .9s!important}
+
+@media (min-width:1700px){body #ai#ai .pin .aiph{translate:-50% -34px!important;scale:calc(var(--aiS,.75) * .955)!important}}
+@media (min-width:900px){#mod#mod .m9.w169 video,#mod#mod .m9.w169 img,#mod#mod .m9.w169 canvas{-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 18%,#000 84%,transparent 99%)!important;mask-image:linear-gradient(90deg,transparent 2%,#000 18%,#000 84%,transparent 99%)!important}}</style>
 </head>
 <body>
 <header class="top">
@@ -1693,8 +1728,8 @@ body>.book{right:var(--m,32px)!important}
   <div class="pin"><canvas class="edgefill"></canvas>
     <div class="guide"></div>
     <div class="frame" style="--oy:.54;--oym:.69"><div class="fy"><div class="m9 w169">
-      <img src="assets/tech169d-poster.jpg" alt="" width="1280" height="720" loading="lazy">
-      <video id="v-tech" muted playsinline preload="none" data-lazy><source data-src="assets/tech169d.webm" type="video/webm"><source data-src="assets/tech169d.mp4" type="video/mp4"></video>
+      <img src="assets/tech171a-poster.webp" alt="" width="1280" height="720" loading="lazy">
+      <video id="v-tech" poster="assets/tech171a-poster.webp" muted playsinline preload="none" data-lazy><source data-src="assets/tech171a.webm" type="video/webm"><source data-src="assets/tech171a.mp4" type="video/mp4"></video>
     </div></div><div class="size"></div></div>
     <div class="head">
       <p class="kicker">Nexus <b>Technology</b></p>
@@ -1726,16 +1761,16 @@ body>.book{right:var(--m,32px)!important}
   <div class="pin">
     <div class="guide"></div>
     <div class="frame"><div class="fy"><div class="m9 w169">
-      <img src="assets/mod193a-poster.webp" alt="" width="1280" height="720" loading="lazy">
-      <video id="v-mod" muted playsinline preload="none" data-lazy><source data-src="assets/mod193a.webm" type="video/webm"><source data-src="assets/mod193a.mp4" type="video/mp4"></video>
-      <video id="r-mod" class="rv" muted playsinline preload="none" data-lazy><source data-src="assets/mod193a-rev.webm" type="video/webm"><source data-src="assets/mod193a-rev.mp4" type="video/mp4"></video>
+      <img src="assets/mod217a-poster.webp" alt="" width="1280" height="720" loading="lazy">
+      <video id="v-mod" muted playsinline preload="none" data-lazy><source data-src="assets/mod217a.webm" type="video/webm"><source data-src="assets/mod217a.mp4" type="video/mp4"></video>
+      <video id="r-mod" class="rv" muted playsinline preload="none" data-lazy><source data-src="assets/mod217a-rev.webm" type="video/webm"><source data-src="assets/mod217a-rev.mp4" type="video/mp4"></video>
       <script>(function(){var u=navigator.userAgent;if(/Safari/.test(u)&&!/Chrome|Chromium|CriOS|FxiOS|Edg|Android/.test(u)){document.querySelectorAll('#v-mod source[type="video/webm"],#r-mod source[type="video/webm"]').forEach(function(e){e.remove();});}})();</script>
       <canvas width="1920" height="1080"></canvas>
       
       
     </div></div><div class="size"></div></div>
     <div class="ovf" style="--oy:0.46;--oym:.45;--ox:-5cqw" aria-hidden="true"><div class="m9"><svg class="ov" viewBox="0 0 1080 1920" aria-hidden="true">
-        <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#A0B2FF" stop-opacity=".75"/><stop offset=".75" stop-color="#4256F9" stop-opacity=".35"/><stop offset="1" stop-color="#4256F9" stop-opacity=".12"/></linearGradient></defs>
+        <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#A0B2FF" stop-opacity=".75"/><stop offset=".75" stop-color="#4256F9" stop-opacity=".35"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></linearGradient></defs>
         <g class="msen" transform="translate(0,-31)"><polygon class="scn" points="540,820 720,1210 360,1210" fill="url(#beam)" style="mix-blend-mode:screen"/><rect x="518" y="815" width="44" height="7" rx="3" fill="#AEB8FF"/></g>
       </svg><div class="mcon" aria-hidden="true"><span class="ping"></span><span class="ln"></span><span class="dot"></span><span class="lb">connectivity <br>module</span></div></div></div>
     <div class="head">
@@ -1832,7 +1867,7 @@ body>.book{right:var(--m,32px)!important}
       <img src="assets/ai-poster.jpg" alt="" width="1080" height="1920" loading="lazy">
       <video id="v-ai" muted playsinline loop preload="none" data-lazy><source data-src="assets/ai.webm" type="video/webm"><source data-src="assets/ai.mp4" type="video/mp4"></video>
       <video id="v-aic" class="alt" muted playsinline loop preload="none" data-lazy><source data-src="assets/aic.webm" type="video/webm"><source data-src="assets/aic.mp4" type="video/mp4"></video>
-    </div><div class="m9 w169 aiw" aria-hidden="true"><img src="assets/ai169x-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw" muted playsinline loop preload="none" data-lazy><source data-src="assets/ai169x.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas></div><div class="m9 w169 aiw aiw1" aria-hidden="true"><img src="assets/ai30x-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw1" muted playsinline loop preload="none" data-lazy><source data-src="assets/ai30y.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas></div></div><div class="size"></div></div>
+    </div><div class="m9 w169 aiw" aria-hidden="true"><img src="assets/ai169x-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw" muted playsinline loop preload="none" data-lazy><source data-src="assets/ai169v.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas><svg class="aibeam" viewBox="0 -200 1280 1240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aibA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".95"/><stop offset=".45" stop-color="#6C7DFF" stop-opacity=".55"/><stop offset="1" stop-color="#4256F9" stop-opacity=".22"/></linearGradient><radialGradient id="aibAs"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".8"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></radialGradient></defs><g class="bg0" opacity="0"><polygon class="bcone" points="0,0 0,0 0,0" fill="url(#aibA)"/><ellipse class="bspot" cx="0" cy="0" rx="0" ry="0" fill="url(#aibAs)"/><rect class="bsen" x="0" y="0" width="44" height="7" rx="3" fill="#AEB8FF"/></g></svg></div><div class="m9 w169 aiw aiw1" aria-hidden="true"><img src="assets/ai30x-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw1" muted playsinline loop preload="none" data-lazy><source data-src="assets/ai30v.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas><svg class="aibeam" viewBox="0 -200 1280 1240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aibB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".95"/><stop offset=".45" stop-color="#6C7DFF" stop-opacity=".55"/><stop offset="1" stop-color="#4256F9" stop-opacity=".22"/></linearGradient><radialGradient id="aibBs"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".8"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></radialGradient></defs><g class="bg0" opacity="0"><polygon class="bcone" points="0,0 0,0 0,0" fill="url(#aibB)"/><ellipse class="bspot" cx="0" cy="0" rx="0" ry="0" fill="url(#aibBs)"/><rect class="bsen" x="0" y="0" width="44" height="7" rx="3" fill="#AEB8FF"/></g></svg></div></div><div class="size"></div></div>
     <div class="ovf" style="--oy:0.48;--oym:.5" aria-hidden="true"><div class="m9"><svg class="aisx" viewBox="0 0 1080 1920" aria-hidden="true">
 <defs><linearGradient id="sxB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A0B2FF" stop-opacity=".8"/><stop offset=".7" stop-color="#4256F9" stop-opacity=".35"/><stop offset="1" stop-color="#4256F9" stop-opacity=".1"/></linearGradient>
 <linearGradient id="sxS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A0B2FF" stop-opacity=".5"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></linearGradient>
@@ -1956,7 +1991,7 @@ function setActive(i,nb){ if(i===curI) return; const prev=curI; curI=i; const fw
   secs.forEach((s,n)=>{
     if(n===i){ const pn=s.querySelector(".pin"); s.classList.remove("gone","leave");
       if(FP&&!fwd&&prev>=0){ pn.style.transition="none"; s.classList.add("back"); void pn.offsetWidth; pn.style.transition=""; s.classList.remove("back"); s.classList.add("fb"); setTimeout(()=>s.classList.remove("fb"),800); }
-      s.classList.add("act","in"); }
+      s.classList.add("act","in","ent"); clearTimeout(s.__entT); s.__entT=setTimeout(()=>s.classList.remove("ent"),1600); }
     else if(n===prev){ s.classList.remove("act","in");
       if(FP&&fwd){ s.classList.add("gone"); setTimeout(()=>{ if(curI!==n) s.classList.remove("gone"); },1500); }
       else if(FP&&!fwd){ s.classList.add("leave"); const c=ctl[s.id]; if(c&&c.reset) c.reset();
@@ -1973,7 +2008,7 @@ function setActive(i,nb){ if(i===curI) return; const prev=curI; curI=i; const fw
 /* ---------- passos (Modular, Installation): el vídeo va a la parada; endavant reprodueix, enrere fon ---------- */
 /* targetes de sota: en canviar de pas, cada targeta passa de la mida vella a la nova amb animació (sense salts) */
 const cardMorph=(sec,fn)=>{ if(window.__NM){ fn(); return; } sec.classList.add("mor"); clearTimeout(sec.__mrT); sec.__mrT=setTimeout(()=>sec.classList.remove("mor"),260); const cs=[...sec.querySelectorAll(".stack .card")];
-  if(!document.documentElement.classList.contains("fp")||!cs.length||!sec.classList.contains("act")){ fn(); return; }
+  if(!document.documentElement.classList.contains("fp")||!cs.length||!sec.classList.contains("act")||sec.classList.contains("ent")){ cs.forEach(c=>{ ["transition","width","height","flex","max-width","min-width","box-sizing"].forEach(p=>c.style.removeProperty(p)); }); fn(); return; }
   clearTimeout(sec.__mT);
   cs.forEach(c=>{ c.style.setProperty("transition","none","important"); ["width","height","flex","max-width","min-width","box-sizing"].forEach(p=>c.style.removeProperty(p)); });
   const a=cs.map(c=>c.getBoundingClientRect());
@@ -2011,14 +2046,14 @@ function stepper(id, STOP, onSettle){
         fadeTo(st,k,()=>{ if(k!==tok) return; if(id==="inst"&&i===2) setTimeout(()=>{ if(k===tok) playTo(t,k); },1500); else playTo(t,k); }); } }); }
   /* entrar a la secció: endavant comença des del principi; enrere apareix directament a l'últim pas, ja aturat */
   function enter(i,fwd){ sec.dataset.go=i; const k=++tok; load(v); v.ontimeupdate=null; if(cap) cap.classList.remove("on","fo");
-    if(true){ /* sempre es torna a reproduir des del principi, també en tornar enrere */ cur=-1; mark(i); whenReady(v,()=>{ if(k!==tok) return; v.pause(); try{ v.currentTime=0; }catch(e){} cur=-1; go(i); }); return; }
+    if(fwd!==false||id!=="inst"){ /* sempre es torna a reproduir des del principi (Installation: en tornar enrere des de la secció següent apareix directament a l'últim pas, sense salts) */ cur=-1; mark(i); whenReady(v,()=>{ if(k!==tok) return; v.pause(); try{ v.currentTime=0; }catch(e){} cur=-1; go(i); }); return; }
     cur=i; mark(i); if(onSettle) onSettle(sec,-1);
-    whenReady(v,()=>{ if(k!==tok) return; v.pause(); try{ v.currentTime=STOP[i]; }catch(e){} settle(k); }); }
+    sec.classList.add("vh"); whenReady(v,()=>{ if(k!==tok) return; v.pause(); const sh=()=>{ sec.classList.remove("vh"); settle(k); }; v.addEventListener("seeked",sh,{once:true}); setTimeout(sh,900); try{ v.currentTime=STOP[i]; }catch(e){ sh(); } }); }
   cards[0].classList.add("on"); dots[0].classList.add("on");
   return {go,enter,n:STOP.length,reset:()=>{ tok++; cur=-1; delete sec.dataset.go; sec.classList.remove("zm"); v.ontimeupdate=null; if(onSettle) onSettle(sec,-1); }};
 }
 /* (definit més avall) */
-ctl.mod=stepper("mod",[5.4,7.8,7.8,10.85],(s,i)=>{ if(i>=0) s.classList.toggle("ms0",i===0); s.classList.toggle("ms2",i===2); s.classList.toggle("ms3",i===3); });
+ctl.mod=stepper("mod",[6.2,7.85,7.85,10.8],(s,i)=>{ if(i>=0) s.classList.toggle("ms0",i===0); s.classList.toggle("ms2",i===2); s.classList.toggle("ms3",i===3); });
 const APPS=["assets/esat/01-demo.html?clean&paused","assets/esat/03-rendiment.html?clean&paused","assets/esat/04-nova-installacio.html?clean&paused","assets/esat/02-diagnostic.html?clean&paused"];
 let ivLoopT=0, ivTok=0, appA=-1;
 const APF=$$(".appwrap iframe");
@@ -2101,6 +2136,7 @@ function secRun(on){ const P=$("#ai"), s=P&&P.querySelector(".aisx"), V=null; if
     cycle(3200);
 }
 const AITR=[];
+const AIBEAM={"ai169x":{"a":[698,80],"f":[[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[593.0,215.0,508.0,0.0],[583.0,215.0,546.0,0.0],[573.0,215.0,587.0,0.0],[563.0,215.0,628.0,0.0],[553.0,215.0,669.0,0.0],[543.0,215.0,710.0,0.0],[542.0,215.0,712.0,0.0],[542.0,215.0,712.0,0.0],[542.0,215.0,712.0,0.0],[542.0,215.0,712.0,0.0],[542.0,215.0,712.0,0.0],[471.0,215.0,712.0,0.0],[402.0,215.0,712.0,0.0],[283.2,215.0,717.1,0.13],[289.6,215.0,717.0,0.37],[296.9,215.0,716.8,0.64],[304.9,215.0,716.7,0.89],[313.8,215.0,716.5,1.0],[323.6,215.0,716.3,1.0],[334.4,215.0,716.1,1.0],[346.1,215.0,715.9,1.0],[358.6,215.0,715.7,1.0],[372.0,215.0,715.6,1.0],[386.0,215.0,715.4,1.0],[400.7,215.0,715.3,1.0],[415.8,215.0,715.3,1.0],[431.2,217.8,715.3,1.0],[446.7,223.2,715.4,1.0],[462.2,228.8,715.6,1.0],[477.7,234.5,715.8,1.0],[492.9,239.8,716.0,1.0],[507.7,244.3,716.3,1.0],[522.0,247.7,716.7,1.0],[535.9,249.7,717.0,1.0],[549.3,250.0,717.4,1.0],[562.3,248.5,717.7,1.0],[574.7,245.4,718.0,1.0],[586.7,240.7,718.3,1.0],[598.3,234.9,718.5,1.0],[609.4,228.3,718.7,1.0],[620.0,221.4,718.8,1.0],[630.2,215.0,718.9,1.0],[639.9,215.0,718.9,1.0],[649.2,215.0,718.8,1.0],[658.1,215.0,718.8,1.0],[666.6,215.0,718.6,1.0],[674.7,215.0,718.4,1.0],[682.6,215.0,718.2,1.0],[690.3,215.0,717.9,1.0],[697.9,215.0,717.6,1.0],[705.4,215.0,717.2,1.0],[713.0,215.0,716.9,1.0],[720.7,215.0,716.5,1.0],[728.3,215.0,716.1,1.0],[735.9,215.0,715.7,1.0],[743.4,215.0,715.4,1.0],[750.7,215.0,715.1,1.0],[757.5,215.0,714.8,1.0],[763.9,215.0,714.6,1.0],[769.7,215.0,714.5,1.0],[774.8,215.0,714.3,1.0],[779.3,215.0,714.2,1.0],[783.0,215.0,714.1,1.0],[786.0,215.0,714.1,1.0],[788.4,215.0,714.1,1.0],[790.1,215.0,714.0,1.0],[791.3,215.0,714.0,1.0],[792.0,215.0,714.0,1.0],[792.3,215.0,714.0,1.0],[792.3,215.0,714.0,1.0],[791.9,215.0,714.0,1.0],[791.3,215.0,714.0,1.0],[790.4,215.0,714.0,1.0],[789.4,215.0,714.1,1.0],[788.3,215.0,714.1,1.0],[787.1,215.0,714.1,1.0],[785.9,215.0,714.1,1.0],[784.7,215.0,714.2,1.0],[783.6,215.0,714.2,1.0],[782.5,215.0,714.2,1.0],[781.7,215.0,714.3,1.0],[780.9,215.0,714.3,1.0],[780.3,215.0,714.3,1.0],[779.8,215.0,714.3,1.0],[779.4,215.0,714.3,1.0],[779.2,215.0,714.3,1.0],[779.0,215.0,714.3,1.0],[778.8,215.0,714.2,1.0],[778.7,215.0,714.2,1.0],[778.7,215.0,714.2,1.0],[778.6,215.0,714.1,1.0],[778.5,215.0,714.1,1.0],[778.5,215.0,714.1,1.0],[778.4,215.0,714.1,1.0],[778.2,215.0,714.0,1.0],[778.1,215.0,714.0,1.0],[777.9,215.0,714.0,1.0],[777.7,215.0,714.0,1.0],[777.4,215.0,714.0,1.0],[777.1,215.0,714.0,1.0],[776.8,215.0,714.0,1.0],[776.3,215.0,714.0,1.0],[775.8,215.0,714.0,1.0],[775.3,215.0,714.0,1.0],[774.6,215.0,714.0,1.0],[773.8,215.0,714.0,1.0],[772.8,215.0,714.0,1.0],[771.6,215.0,714.0,1.0],[770.0,215.0,714.0,1.0],[768.1,215.0,714.0,1.0],[765.6,215.0,714.0,1.0],[762.5,215.0,713.9,1.0],[758.7,215.0,713.9,1.0],[754.1,215.0,713.9,1.0],[748.6,215.0,713.8,1.0],[742.2,215.0,713.8,1.0],[734.8,215.0,713.7,1.0],[726.5,215.0,713.6,1.0],[717.4,216.2,713.5,1.0],[707.6,227.5,713.3,1.0],[697.1,239.7,713.1,1.0],[686.2,252.2,712.9,1.0],[674.8,264.2,712.6,1.0],[663.1,275.0,712.3,1.0],[651.3,283.9,712.0,1.0],[639.2,290.6,711.6,1.0],[626.9,294.7,711.3,1.0],[614.3,296.1,710.8,1.0],[601.4,295.1,710.4,1.0],[588.1,292.3,710.0,1.0],[574.4,287.9,709.7,1.0],[560.1,282.8,709.3,1.0],[545.4,277.9,709.0,1.0],[530.1,273.4,708.8,1.0],[514.3,269.9,708.6,1.0],[498.2,267.7,708.5,1.0],[481.7,266.6,708.5,1.0],[465.0,266.5,708.5,1.0],[448.2,267.0,708.6,1.0],[431.4,267.4,708.8,1.0],[414.7,267.5,708.9,1.0],[398.2,266.9,709.1,1.0],[381.8,265.2,709.2,1.0],[365.6,262.4,709.4,1.0],[349.5,258.5,709.5,1.0],[333.5,253.7,709.6,1.0],[317.5,248.4,709.6,1.0],[301.5,242.7,709.6,1.0],[285.5,236.9,709.6,1.0],[269.4,231.3,709.6,1.0],[253.5,226.2,709.5,1.0],[237.7,221.3,709.5,1.0],[222.0,216.8,709.5,1.0],[206.7,215.0,709.5,1.0],[191.9,215.0,709.5,1.0],[177.7,215.0,709.6,1.0],[164.2,215.0,709.6,1.0],[151.6,215.0,709.7,1.0],[140.0,215.0,709.7,1.0],[129.3,215.0,709.8,1.0],[119.6,215.0,709.8,1.0],[110.8,215.0,709.8,1.0],[103.0,215.0,709.8,0.73],[96.0,215.0,709.8,0.45],[89.8,215.0,709.8,0.18],[354.0,215.0,703.0,0.0],[465.0,215.0,663.0,0.0],[564.0,215.0,624.0,0.0],[576.0,215.0,586.0,0.0],[585.0,215.0,548.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0],[593.0,215.0,512.0,0.0]]},"ai30y":{"a":[691,82],"f":[[608.0,215.0,526.0,0.0],[609.0,215.0,535.0,0.0],[611.0,215.0,542.0,0.0],[635.0,215.0,551.0,0.0],[664.0,215.0,562.0,0.0],[694.0,215.0,571.0,0.0],[721.0,215.0,574.0,0.0],[745.0,215.0,580.0,0.0],[743.0,215.0,584.0,0.0],[732.0,215.0,586.0,0.0],[719.0,215.0,585.0,0.0],[706.0,215.0,584.0,0.0],[693.0,215.0,583.0,0.0],[684.0,215.0,582.0,0.0],[670.0,215.0,582.0,0.0],[650.0,215.0,582.0,0.0],[717.0,215.0,584.0,0.0],[787.0,215.0,586.0,0.0],[1126.8,215.0,833.3,0.03],[1121.7,215.0,833.6,0.34],[1115.9,215.0,834.0,0.53],[1109.5,215.0,834.4,0.7],[1102.3,215.0,834.9,0.79],[1094.3,215.0,835.6,0.89],[1085.5,215.0,836.3,0.99],[1076.0,215.0,837.2,1.0],[1065.7,215.0,838.2,1.0],[1054.9,215.0,839.5,1.0],[1043.6,215.0,840.9,1.0],[1031.9,215.0,842.5,1.0],[1019.8,215.0,844.3,1.0],[1007.5,215.0,846.3,1.0],[995.1,215.0,848.4,1.0],[982.4,215.0,850.6,1.0],[969.4,215.0,852.9,1.0],[956.1,215.0,855.4,1.0],[942.6,215.0,857.9,1.0],[928.8,215.0,860.5,1.0],[914.6,215.0,863.2,1.0],[900.1,215.0,865.9,1.0],[885.3,215.0,868.7,1.0],[870.3,215.0,871.4,1.0],[855.1,215.0,874.2,1.0],[839.7,215.0,877.0,1.0],[824.3,215.0,879.6,1.0],[808.9,215.0,882.2,1.0],[793.5,215.0,884.7,1.0],[778.0,215.2,887.0,1.0],[762.4,215.8,889.3,1.0],[746.7,217.3,891.5,1.0],[730.8,219.8,893.7,1.0],[714.7,223.7,895.9,1.0],[698.4,228.9,898.1,1.0],[681.8,235.3,900.5,1.0],[664.9,242.2,902.9,1.0],[647.9,249.3,905.6,1.0],[630.8,255.9,908.3,1.0],[613.5,261.4,911.2,1.0],[596.1,265.5,914.3,1.0],[578.5,268.2,917.5,1.0],[560.8,269.4,920.8,1.0],[542.8,269.5,924.2,1.0],[524.4,269.0,927.8,1.0],[505.5,268.1,931.4,1.0],[486.2,267.4,935.2,1.0],[466.5,267.1,939.1,1.0],[446.3,267.3,943.0,1.0],[425.8,267.7,947.0,1.0],[405.1,268.3,950.9,1.0],[384.3,268.6,954.7,1.0],[363.6,268.3,958.4,1.0],[343.1,267.1,961.9,1.0],[322.8,264.7,965.1,1.0],[302.7,261.1,968.1,1.0],[283.0,256.7,970.7,1.0],[263.6,251.7,973.1,1.0],[244.5,246.3,975.2,1.0],[225.7,241.0,977.2,1.0],[207.2,236.1,979.1,1.0],[189.2,231.7,980.9,1.0],[171.9,227.9,982.6,1.0],[155.4,224.8,984.3,1.0],[139.9,222.4,986.0,1.0],[125.5,220.6,987.7,1.0],[112.3,219.0,989.3,0.9],[100.4,217.7,990.9,0.71],[89.7,216.6,992.4,0.47],[80.2,215.6,993.8,0.26],[71.7,215.0,995.1,0.08],[523.0,215.0,542.0,0.0],[567.0,215.0,528.0,0.0],[608.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[609.0,215.0,524.0,0.0],[608.0,215.0,526.0,0.0],[607.0,215.0,527.0,0.0],[606.0,215.0,529.0,0.0],[605.0,215.0,530.0,0.0],[604.0,215.0,532.0,0.0],[604.0,215.0,532.0,0.0],[604.0,215.0,532.0,0.0],[604.0,215.0,532.0,0.0],[604.0,215.0,532.0,0.0],[604.0,215.0,532.0,0.0],[604.0,215.0,532.0,0.0],[604.0,215.0,532.0,0.0],[604.0,215.0,532.0,0.0],[604.0,215.0,532.0,0.0],[603.0,215.0,538.0,0.0],[604.0,215.0,545.0,0.0],[672.0,215.0,552.0,0.0],[747.0,215.0,559.0,0.0],[826.0,215.0,566.0,0.0],[904.0,215.0,567.0,0.0],[1166.7,215.0,915.6,0.08],[1163.4,215.0,913.8,0.32],[1159.7,215.0,911.8,0.47],[1155.7,215.0,909.5,0.54],[1151.2,215.0,907.0,0.59],[1146.2,215.0,904.1,0.63],[1140.7,215.0,900.9,0.67],[1134.7,215.0,897.4,0.7],[1128.1,215.0,893.5,0.73],[1121.1,215.0,889.2,0.74],[1113.6,215.0,884.6,0.77],[1105.7,215.0,879.7,0.79],[1097.5,215.0,874.6,0.83],[1089.1,215.0,869.3,0.87],[1080.5,215.0,863.9,0.94],[1071.8,215.0,858.6,1.0],[1063.0,215.0,853.2,1.0],[1054.2,215.0,847.8,1.0],[1045.5,215.0,842.6,1.0],[1036.9,215.0,837.6,1.0],[1028.4,215.0,832.6,1.0],[1019.9,215.0,827.6,1.0],[1011.5,215.0,822.7,1.0],[1003.2,215.0,817.8,1.0],[994.9,215.0,812.8,1.0],[986.7,215.0,807.8,1.0],[978.4,215.0,802.7,1.0],[970.2,215.0,797.7,1.0],[962.0,215.0,792.6,1.0],[953.9,215.0,787.7,1.0],[945.8,215.0,782.8,1.0],[937.9,215.0,778.1,1.0],[930.2,215.0,773.5,1.0],[922.6,215.0,769.2,1.0],[915.3,215.0,765.0,1.0],[908.3,215.0,761.0,1.0],[901.5,215.0,757.0,1.0],[894.9,215.0,753.1,1.0],[888.5,215.0,749.2,1.0],[882.3,215.0,745.2,1.0],[876.1,215.0,741.2,1.0],[869.9,215.0,737.0,1.0],[863.8,215.0,732.8,1.0],[857.5,215.0,728.5,1.0],[851.2,215.0,724.1,1.0],[844.8,215.0,719.7,1.0],[838.4,215.0,715.4,1.0],[831.9,215.0,711.2,1.0],[825.3,215.0,707.1,1.0],[818.8,215.0,703.1,1.0],[812.2,215.0,699.2,1.0],[805.7,215.0,695.5,1.0],[799.3,215.0,691.8,1.0],[792.9,215.0,688.2,1.0],[786.6,215.0,684.7,1.0],[780.4,215.0,681.2,1.0],[774.2,215.0,677.7,1.0],[768.0,215.0,674.3,1.0],[761.9,215.0,670.9,1.0],[755.9,215.0,667.6,1.0],[749.9,215.0,664.5,1.0],[744.1,215.0,661.4,1.0],[738.4,215.0,658.6,1.0],[733.0,215.0,655.9,1.0],[727.8,215.0,653.4,1.0],[722.9,215.0,651.2,1.0],[718.4,215.0,649.1,1.0],[714.3,215.0,647.1,1.0],[710.6,215.0,645.4,1.0],[707.3,215.0,643.8,1.0],[704.4,215.0,642.4,1.0],[701.9,215.0,641.0,1.0],[699.6,215.0,639.8,1.0],[697.7,215.0,638.7,0.87],[1060.0,215.0,634.0,0.0],[886.0,215.0,629.0,0.0],[694.0,215.0,625.0,0.0],[509.0,215.0,620.0,0.0],[266.0,215.0,617.0,0.0],[332.0,215.0,614.0,0.0],[575.0,215.0,612.0,0.0],[833.0,215.0,610.0,0.0],[1072.0,215.0,609.0,0.0],[1315.0,215.0,606.0,0.0],[1094.0,215.0,602.0,0.0],[835.0,215.0,598.0,0.0],[562.0,215.0,595.0,0.0],[322.0,215.0,592.0,0.0],[62.0,215.0,590.0,0.0],[40.0,215.0,589.0,0.0],[47.0,215.0,586.0,0.0],[69.0,215.0,582.0,0.0],[75.0,215.0,578.0,0.0],[84.0,215.0,574.0,0.0],[88.0,215.0,571.0,0.0],[92.0,215.0,568.0,0.0],[101.0,215.0,566.0,0.0],[97.0,215.0,564.0,0.0],[98.0,215.0,561.0,0.0],[110.0,215.0,557.0,0.0],[116.0,215.0,554.0,0.0],[116.0,215.0,549.0,0.0],[117.0,215.0,546.0,0.0],[123.0,215.0,543.0,0.0],[117.0,215.0,545.0,0.0],[121.0,215.0,540.0,0.0],[113.0,215.0,543.0,0.0],[121.0,215.0,540.0,0.0],[122.0,215.0,539.0,0.0],[130.0,215.0,534.0,0.0],[133.0,215.0,536.0,0.0],[147.0,215.0,531.0,0.0],[144.0,215.0,532.0,0.0],[155.0,215.0,532.0,0.0],[291.0,215.0,533.0,0.0],[303.0,215.0,533.0,0.0],[313.0,215.0,533.0,0.0],[326.0,215.0,533.0,0.0],[327.0,215.0,533.0,0.0],[204.0,215.0,532.0,0.0],[208.0,215.0,532.0,0.0],[203.0,215.0,532.0,0.0],[203.0,215.0,532.0,0.0],[213.0,215.0,532.0,0.0],[212.0,215.0,532.0,0.0],[213.0,215.0,532.0,0.0],[224.0,215.0,532.0,0.0],[226.0,215.0,532.0,0.0],[220.0,215.0,532.0,0.0],[235.0,215.0,532.0,0.0],[253.0,215.0,532.0,0.0],[265.0,215.0,532.0,0.0],[290.0,215.0,532.0,0.0],[307.0,215.0,532.0,0.0],[339.0,215.0,532.0,0.0],[394.0,215.0,532.0,0.0],[452.0,215.0,532.0,0.0],[507.0,215.0,532.0,0.0],[568.0,215.0,532.0,0.0],[600.0,215.0,532.0,0.0],[602.0,215.0,532.0,0.0],[602.0,215.0,531.0,0.0],[602.0,215.0,530.0,0.0],[602.0,215.0,530.0,0.0],[601.0,215.0,529.0,0.0],[600.0,215.0,528.0,0.0],[599.0,215.0,529.0,0.0],[597.0,215.0,530.0,0.0],[596.0,215.0,530.0,0.0],[598.0,215.0,531.0,0.0],[599.0,215.0,532.0,0.0],[600.0,215.0,532.0,0.0],[601.0,215.0,534.0,0.0],[602.0,215.0,534.0,0.0],[601.0,215.0,534.0,0.0],[599.0,215.0,534.0,0.0],[598.0,215.0,534.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0],[599.0,215.0,532.0,0.0]]}};
 ctl.ai=(()=>{ const S=$("#ai"), a=$("#v-ai"), b=$("#v-aic"), cards=$$("#ai .stack .card"), dots=$$("#ai .dots div"); let on=false, cur=0, ph=false, xs=false;
   const run=()=>{ const alt=cur===3;
     S.classList.toggle("da",on&&cur===2); S.classList.toggle("xs",on&&cur===3);
@@ -2143,19 +2179,25 @@ ctl.ai=(()=>{ const S=$("#ai"), a=$("#v-ai"), b=$("#v-aic"), cards=$$("#ai .stac
       [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
       gl.clearColor(0,0,0,0); }
-    const draw=()=>{ if(v.readyState<2) return;
-      try{ bx.drawImage(v,0,0,1280,720,0,0,bg.width,bg.height); }catch(e){}
+    const bm=box.querySelector(".aibeam"), BT=AIBEAM[cfg.bm], bG=bm&&bm.querySelector(".bg0"), bC=bm&&bm.querySelector(".bcone"), bS=bm&&bm.querySelector(".bspot"), bR=bm&&bm.querySelector(".bsen");
+    const beam=()=>{ if(!bG||!BT) return; const F=BT.f, tt=Math.min(F.length-1,Math.max(0,v.currentTime*25)), k0=Math.floor(tt), k1=Math.min(F.length-1,k0+1), u=tt-k0, A0=F[k0], A1=F[k1], f=(A0[3]>0&&A1[3]>0)?A0.map((x,i)=>x+(A1[i]-x)*u):F[Math.round(tt)], ax=BT.a[0], ay=BT.a[1];
+      bG.setAttribute("opacity",f[3]); bC.setAttribute("points",`${ax},${ay} ${f[0]+f[1]},${f[2]} ${f[0]-f[1]},${f[2]}`);
+      bS.setAttribute("cx",f[0]); bS.setAttribute("cy",f[2]); bS.setAttribute("rx",f[1]*1.05); bS.setAttribute("ry",f[1]*.16); bR.setAttribute("x",ax-22); bR.setAttribute("y",ay-4); };
+    let bv=null; if(cfg.bgv){ bg.width=1920; bg.height=1080; bv=document.createElement("video"); bv.muted=true; bv.playsInline=true; bv.preload="auto"; bv.setAttribute("playsinline",""); bv.src=cfg.bgv; }
+    const syncBg=()=>{ if(!bv) return; const d=Math.abs(bv.currentTime-v.currentTime); if(d>0.08&&bv.readyState>=1){ try{ bv.currentTime=v.currentTime; }catch(e){} } if(v.paused){ if(!bv.paused) bv.pause(); } else if(bv.paused) bv.play().catch(()=>{}); };
+    const draw=()=>{ if(v.readyState<2) return; beam(); syncBg();
+      try{ if(bv&&bv.readyState>=2&&Math.abs(bv.currentTime-v.currentTime)<0.15) bx.drawImage(bv,0,0,bg.width,bg.height); else bx.drawImage(v,0,0,1280,720,0,0,bg.width,bg.height); }catch(e){}
       if(gl){ try{ gl.viewport(0,0,pc.width,pc.height); gl.clear(gl.COLOR_BUFFER_BIT); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }catch(e){} } };
     const tick=()=>{ raf=0; if(!on) return; if(v.paused&&v.readyState>=2) v.play().catch(()=>{}); draw(); raf=requestAnimationFrame(tick); };
     const upd=()=>{ const want=MQ.matches&&S.classList.contains("act")&&cfg.when();
       if(want===on) return; on=want; S.classList.toggle(cfg.cls,on);
-      if(on){ load(v); try{ if(v.readyState>=1) v.currentTime=0; }catch(e){} whenReady(v,()=>{ draw(); if(on) v.play().catch(()=>{}); }); if(!raf) raf=requestAnimationFrame(tick); }
-      else { try{ v.pause(); }catch(e){} cancelAnimationFrame(raf); raf=0; } };
+      if(on){ load(v); { const g=box.querySelector('.aibeam .bg0'); if(g) g.setAttribute('opacity',0); } try{ if(v.readyState>=1) v.currentTime=0; }catch(e){} whenReady(v,()=>{ draw(); if(on) v.play().catch(()=>{}); }); if(!raf) raf=requestAnimationFrame(tick); }
+      else { try{ v.pause(); if(bv) bv.pause(); }catch(e){} cancelAnimationFrame(raf); raf=0; const g=box.querySelector('.aibeam .bg0'); if(g) setTimeout(()=>{ if(!on) g.setAttribute('opacity',0); },700); } };
     new MutationObserver(upd).observe(S,{attributes:true,attributeFilter:["class"]});
     MQ.addEventListener("change",upd); v.addEventListener("seeked",draw); upd(); };
   if(S){
-    stage({vid:"#v-aiw", pc:".aiwp:not(.aiwp1)", H:2340, ph:810, cls:"aiw-on", when:()=>S.classList.contains("xs")&&S.classList.contains("sxgo")});
-    stage({vid:"#v-aiw1", pc:".aiwp1", H:1920, ph:600, cls:"aiw1-on", when:()=>!S.classList.contains("xs")&&!S.classList.contains("ph")&&!S.classList.contains("da")});
+    stage({vid:"#v-aiw", bm:"ai169x", pc:".aiwp:not(.aiwp1)", H:2340, ph:810, cls:"aiw-on", when:()=>S.classList.contains("xs")&&S.classList.contains("sxgo")});
+    stage({vid:"#v-aiw1", bm:"ai30y", pc:".aiwp1", H:1920, ph:600, cls:"aiw1-on", when:()=>!S.classList.contains("xs")&&!S.classList.contains("ph")&&!S.classList.contains("da")});
   } }
 
 /* ---------- parades: llista ordenada de (secció, pas) ---------- */
@@ -2233,7 +2275,7 @@ function homeClosed(){ home.classList.add("nz"); home.classList.remove("zm"); ho
 function homeRun(){ load(hv); homeZoom(); armed=true; try{ hv.currentTime=0; }catch(e){} whenReady(hv,playDoor); }
 
 { const ov=$("#nxov"), v=$("#nxv"); document.body.appendChild(ov);
-  const open=()=>{ autoGo=false; if(!v.src) v.src="m/nexus.mp4"; ov.classList.add("on"); window.__nxOpen=true; try{ v.currentTime=0; }catch(e){} v.play().catch(()=>{}); };
+  const open=()=>{ autoGo=false; if(!v.dataset.ok){ v.dataset.ok=1; const q=innerWidth<900?"720":"1080"; v.poster="assets/NEXUS_poster.webp"; v.innerHTML=`<source src="assets/NEXUS_EN_web_${q}.webm" type="video/webm"><source src="assets/NEXUS_EN_web_${q}.mp4" type="video/mp4">`; v.load(); } ov.classList.add("on"); window.__nxOpen=true; try{ v.currentTime=0; }catch(e){} v.play().catch(()=>{}); };
   const close=()=>{ if(!window.__nxOpen) return; ov.classList.remove("on"); window.__nxOpen=false; try{ v.pause(); }catch(e){}
     if(FP){ const t=stopOf("tech"); if(t>=0&&secs[curI]&&secs[curI].id==="home"){ window.__inst=true; goStop(t); window.__inst=false; lockUntil=performance.now()+900; } } else { const t=$("#tech"); if(t) glide(t,1300); } };
   ov.addEventListener("click",e=>{ if(e.target===ov) close(); });
@@ -2400,10 +2442,10 @@ if(FP){ addEventListener("scroll",()=>{ if(scrollX||scrollY) scrollTo(0,0); }); 
 /* 1-XII: el gràfic d'Intelligent data mai per sota de la card activa (pantalles grans / molt amples) */
 { const A=document.getElementById("ai"), MQ=matchMedia("(min-width:560px) and (min-aspect-ratio:21/20)");
   const fix=()=>{ if(!A||!MQ.matches||!A.classList.contains("da")) return; const el=A.querySelector(".aida"), on=A.querySelector(".stack .card.on"), pin=A.querySelector(".pin"); if(!el||!on||!pin) return;
-    if(parseFloat(getComputedStyle(el).opacity)<.9) return; const r=el.getBoundingClientRect(), c=on.getBoundingClientRect(), pr=pin.getBoundingClientRect(); if(r.height<40) return;
+    if(on.style.width&&on.style.transition) return; const r=el.getBoundingClientRect(), c=on.getBoundingClientRect(), pr=pin.getBoundingClientRect(); if(r.height<40) return;
     const lim=c.top-28; if(r.bottom<=lim+2) return; const z0=parseFloat(el.style.zoom)||1, z1=Math.max(.3,z0*(lim-r.top)/r.height);
     const cx=(r.left+r.right)/2-pr.left, cy=(r.top+lim)/2-pr.top; el.style.zoom=z1.toFixed(3); el.style.setProperty("top",(cy/z1).toFixed(1)+"px","important"); el.style.setProperty("left",(cx/z1).toFixed(1)+"px","important"); };
-  setInterval(fix,300); }
+  setInterval(fix,100); }
 
 /* 1-XII: el cercle de pictos (AI 04) mai sota el menú/"Book a meeting" ni fora de pantalla; la línia es redibuixa des del sensor */
 { const A=document.getElementById("ai"), MQ=matchMedia("(min-width:560px) and (min-aspect-ratio:21/20)");
