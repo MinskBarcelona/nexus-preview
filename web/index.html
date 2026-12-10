@@ -1686,8 +1686,40 @@ body>.book{right:var(--m,32px)!important}
 /* el gràfic apareix quan les targetes ja tenen la mida final (així no es reajusta un cop visible) */
 #ai#ai.da .aida{transition:opacity .6s ease .9s!important}
 
-@media (min-width:1700px){body #ai#ai .pin .aiph{translate:-50% -34px!important;scale:calc(var(--aiS,.75) * .955)!important}}
-@media (min-width:900px){#mod#mod .m9.w169 video,#mod#mod .m9.w169 img,#mod#mod .m9.w169 canvas{-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 18%,#000 84%,transparent 99%)!important;mask-image:linear-gradient(90deg,transparent 2%,#000 18%,#000 84%,transparent 99%)!important}}</style>
+
+@media (min-width:900px){#mod#mod .m9.w169 video,#mod#mod .m9.w169 img,#mod#mod .m9.w169 canvas{-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 18%,#000 84%,transparent 99%)!important;mask-image:linear-gradient(90deg,transparent 2%,#000 18%,#000 84%,transparent 99%)!important}}
+/* ===== 9-XII · animacions finals (WEB_modular / WEB_installation 1920×1080 amb el fons integrat, com la Home).
+   Sense alfa ni moviment de càmera per CSS: el quadre és sempre el mateix (com la Home) i les vores es fonen amb màscara + edgefill.
+   Gràfics HTML recol·locats sobre els fotogrames de les parades (web/_parades). ===== */
+@media (min-width:560px) and (min-aspect-ratio:21/20){
+  #mod#mod#mod#mod .pin,#inst#inst#inst#inst .pin{--FH:max(100svh,600px)!important;--FW:calc(var(--FH) * 16 / 9)!important;--fcy:50%!important}
+  #mod#mod#mod#mod .frame,#mod#mod#mod#mod .ovf,#inst#inst#inst#inst .frame,#inst#inst#inst#inst .ovf,#mod#mod#mod#mod.ms0 .frame,#mod#mod#mod#mod.ms2 .frame,#mod#mod#mod#mod.ms3 .frame,#mod#mod#mod#mod.ms0 .ovf,#mod#mod#mod#mod.ms2 .ovf,#mod#mod#mod#mod.ms3 .ovf,
+  #inst#inst#inst#inst.s0 .frame,#inst#inst#inst#inst.s1 .frame,#inst#inst#inst#inst.s2 .frame,#inst#inst#inst#inst.s3 .frame,#inst#inst#inst#inst.s4 .frame,#inst#inst#inst#inst.s0 .ovf,#inst#inst#inst#inst.s1 .ovf,#inst#inst#inst#inst.s2 .ovf,#inst#inst#inst#inst.s3 .ovf,#inst#inst#inst#inst.s4 .ovf,
+  #inst#inst#inst#inst.sl .frame,#inst#inst#inst#inst.sl .ovf,#inst#inst#inst#inst.cy .frame,#inst#inst#inst#inst.cy .ovf,#inst#inst#inst#inst.appv .frame,#inst#inst#inst#inst.appv .ovf{translate:-50% -50%!important;scale:1!important;margin-left:0!important;--ox:0cqw!important}
+  #mod#mod#mod#mod .frame .m9.w169,#inst#inst#inst#inst .frame .m9.w169{left:0!important;top:0!important;width:100cqw!important;height:100cqh!important;transition:none!important}
+  #mod#mod#mod#mod .edgefill,#inst#inst#inst#inst .edgefill{display:block!important;filter:blur(14px);transform:scale(1.08)}
+  #inst#inst#inst#inst.appv .edgefill{opacity:0!important}
+  #mod#mod#mod#mod .frame .m9,#inst#inst#inst#inst .frame .m9{-webkit-mask-image:none!important;mask-image:none!important}
+  #mod#mod#mod#mod .m9.w169 video,#mod#mod#mod#mod .m9.w169 img,#mod#mod#mod#mod .m9.w169 canvas,#inst#inst#inst#inst .m9.w169 video,#inst#inst#inst#inst .m9.w169 img,#inst#inst#inst#inst .m9.w169 canvas,#inst#inst#inst#inst.appv .frame .m9 video,#inst#inst#inst#inst.appv .frame .m9 img,#inst#inst#inst#inst.appv .frame .m9 canvas{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)!important;-webkit-mask-composite:source-over!important;mask-composite:add!important}
+  /* Modular 04 (6 s): feix del sensor sobre el sensor real (centre ≈ 945,293 del 1920×1080; 1 u del dibuix 1080×1920 = 1,08 px) */
+  #mod#mod#mod#mod .ovf .m9,#mod#mod#mod#mod.ms3 .ovf .m9,#mod#mod#mod#mod.ms0 .ovf .m9{left:18.85cqw!important;width:60.75cqw!important;top:-51.27cqh!important;height:192cqh!important;transition:none!important}
+  /* Modular 02/03 (4 s): mòdul de connectivitat, entre el motor i el controlador (≈ 825,585; com a la v66) assenyalat amb punt, línia i text */
+  #mod#mod#mod#mod.ms2 .ovf .m9{left:0!important;width:100cqw!important;top:0!important;height:100cqh!important}
+  #mod#mod#mod#mod .mcon .dot,#mod#mod#mod#mod .mcon .ping{left:43%!important;top:54.2%!important;width:1.3cqw!important}
+  #mod#mod#mod#mod .mcon .ln{left:43%!important;top:54.2%!important;width:8%!important;height:.13cqw!important;rotate:-90deg!important;transform-origin:0 50%!important}
+  #mod#mod#mod#mod .mcon .lb{left:43%!important;top:40%!important;translate:-50% -115%!important;font:400 1.3cqw/1.2 "FS Emeric",Raleway,sans-serif!important;text-align:center!important}
+  /* Installation: gràfics sobre el quadre 16:9 sencer */
+  #inst#inst#inst#inst .ovf .m9,#inst#inst#inst#inst.s0 .ovf .m9,#inst#inst#inst#inst.s1 .ovf .m9,#inst#inst#inst#inst.s2 .ovf .m9,#inst#inst#inst#inst.s3 .ovf .m9,#inst#inst#inst#inst.s4 .ovf .m9{left:0!important;width:100cqw!important;top:0!important;height:100cqh!important;transition:none!important}
+  /* e · Cybersecurity (0 s): escut al centre de la porta (≈ 970,645) */
+  #inst#inst#inst#inst .ig.shd{left:20.95%!important;width:59.3%!important;top:26.8%!important;height:46.8%!important;translate:none!important;margin:0!important}
+  /* a · A lighter door (2 s): pictograma KG a la dreta de la porta de cantell (≈ 1320,560) */
+  #inst#inst#inst#inst .ig.wgt{left:31.5%!important;width:63.7%!important;top:17.8%!important;height:50.3%!important;translate:none!important;margin:0!important}
+}
+
+/* 10-XII: sense efectes de desenfocament afegits per la web (els vídeos ja porten tot l'efecte): fora els laterals difuminats (edgefill) */
+@media (min-width:560px){ .edgefill,#home#home#home#home .edgefill,#tech#tech#tech#tech .edgefill,#mod#mod#mod#mod .edgefill,#inst#inst#inst#inst .edgefill,#ai#ai#ai#ai .edgefill,#des#des#des#des .edgefill{display:none!important} }
+</style>
 </head>
 <body>
 <header class="top">
@@ -1706,8 +1738,8 @@ body>.book{right:var(--m,32px)!important}
   <div class="pin"><canvas class="edgefill"></canvas>
     <div class="guide"></div>
     <div class="frame" style="--oy:.4;--oym:.36"><div class="fy"><div class="m9 w169">
-      <img src="assets/home169-poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
-      <video id="v-home" muted playsinline preload="auto"><source data-src="assets/home169s.mp4" type="video/mp4"><source data-src="assets/home169.webm" type="video/webm"></video>
+      <img src="assets/home910-poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
+      <video id="v-home" muted playsinline preload="auto"><source data-src="assets/home910.mp4" type="video/mp4"></video>
     </div></div><div class="size"></div></div>
     <div class="hvig" aria-hidden="true"></div>
     <div class="head">
@@ -1758,13 +1790,13 @@ body>.book{right:var(--m,32px)!important}
 <section class="sec steps" id="mod" style="--n:4">
   <div class="mark" style="top:0" data-i="0"></div><div class="mark" style="top:70svh" data-i="1"></div>
   <div class="mark" style="top:140svh" data-i="2"></div><div class="mark" style="top:210svh" data-i="3"></div>
-  <div class="pin">
+  <div class="pin"><canvas class="edgefill"></canvas>
     <div class="guide"></div>
     <div class="frame"><div class="fy"><div class="m9 w169">
-      <img src="assets/mod217a-poster.webp" alt="" width="1280" height="720" loading="lazy">
-      <video id="v-mod" muted playsinline preload="none" data-lazy><source data-src="assets/mod217a.webm" type="video/webm"><source data-src="assets/mod217a.mp4" type="video/mp4"></video>
-      <video id="r-mod" class="rv" muted playsinline preload="none" data-lazy><source data-src="assets/mod217a-rev.webm" type="video/webm"><source data-src="assets/mod217a-rev.mp4" type="video/mp4"></video>
-      <script>(function(){var u=navigator.userAgent;if(/Safari/.test(u)&&!/Chrome|Chromium|CriOS|FxiOS|Edg|Android/.test(u)){document.querySelectorAll('#v-mod source[type="video/webm"],#r-mod source[type="video/webm"]').forEach(function(e){e.remove();});}})();</script>
+      <img src="assets/mod1010-poster.jpg" alt="" width="1280" height="720" loading="lazy">
+      <video id="v-mod" muted playsinline preload="none" data-lazy><source data-src="assets/mod1010.mp4" type="video/mp4"></video>
+      <video id="r-mod" class="rv" muted playsinline preload="none" data-lazy><source data-src="assets/mod1010-rev.mp4" type="video/mp4"></video>
+      
       <canvas width="1920" height="1080"></canvas>
       
       
@@ -1825,10 +1857,10 @@ body>.book{right:var(--m,32px)!important}
   <div class="pin"><canvas class="edgefill"></canvas>
     <div class="guide"></div>
     <div class="frame" style="--oy:0.4;--oym:.5"><div class="fy"><div class="m9 w169">
-      <img src="assets/inst184a-poster.webp" alt="" width="1280" height="720" loading="lazy">
-      <video id="v-inst" muted playsinline preload="none" data-lazy><source data-src="assets/inst184a.webm" type="video/webm"><source data-src="assets/inst184a.mp4" type="video/mp4"></video>
-      <video id="r-inst" class="rv" muted playsinline preload="none" data-lazy><source data-src="assets/inst184a-rev.webm" type="video/webm"><source data-src="assets/inst184a-rev.mp4" type="video/mp4"></video>
-      <script>/* Safari no pinta l'alfa del VP9: fa servir l'mp4 amb fons */(function(){var u=navigator.userAgent;if(/Safari/.test(u)&&!/Chrome|Chromium|CriOS|FxiOS|Edg|Android/.test(u)){document.querySelectorAll('#v-inst source[type="video/webm"],#r-inst source[type="video/webm"]').forEach(function(e){e.remove();});}})();</script>
+      <img src="assets/inst1010-poster.jpg" alt="" width="1280" height="720" loading="lazy">
+      <video id="v-inst" muted playsinline preload="none" data-lazy><source data-src="assets/inst1010.mp4" type="video/mp4"></video>
+      <video id="r-inst" class="rv" muted playsinline preload="none" data-lazy><source data-src="assets/inst1010-rev.mp4" type="video/mp4"></video>
+      
       <canvas width="1920" height="1080"></canvas>
       
       
@@ -1867,7 +1899,7 @@ body>.book{right:var(--m,32px)!important}
       <img src="assets/ai-poster.jpg" alt="" width="1080" height="1920" loading="lazy">
       <video id="v-ai" muted playsinline loop preload="none" data-lazy><source data-src="assets/ai.webm" type="video/webm"><source data-src="assets/ai.mp4" type="video/mp4"></video>
       <video id="v-aic" class="alt" muted playsinline loop preload="none" data-lazy><source data-src="assets/aic.webm" type="video/webm"><source data-src="assets/aic.mp4" type="video/mp4"></video>
-    </div><div class="m9 w169 aiw" aria-hidden="true"><img src="assets/ai169x-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw" muted playsinline loop preload="none" data-lazy><source data-src="assets/ai169v.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas><svg class="aibeam" viewBox="0 -200 1280 1240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aibA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".95"/><stop offset=".45" stop-color="#6C7DFF" stop-opacity=".55"/><stop offset="1" stop-color="#4256F9" stop-opacity=".22"/></linearGradient><radialGradient id="aibAs"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".8"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></radialGradient></defs><g class="bg0" opacity="0"><polygon class="bcone" points="0,0 0,0 0,0" fill="url(#aibA)"/><ellipse class="bspot" cx="0" cy="0" rx="0" ry="0" fill="url(#aibAs)"/><rect class="bsen" x="0" y="0" width="44" height="7" rx="3" fill="#AEB8FF"/></g></svg></div><div class="m9 w169 aiw aiw1" aria-hidden="true"><img src="assets/ai30x-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw1" muted playsinline loop preload="none" data-lazy><source data-src="assets/ai30v.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas><svg class="aibeam" viewBox="0 -200 1280 1240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aibB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".95"/><stop offset=".45" stop-color="#6C7DFF" stop-opacity=".55"/><stop offset="1" stop-color="#4256F9" stop-opacity=".22"/></linearGradient><radialGradient id="aibBs"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".8"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></radialGradient></defs><g class="bg0" opacity="0"><polygon class="bcone" points="0,0 0,0 0,0" fill="url(#aibB)"/><ellipse class="bspot" cx="0" cy="0" rx="0" ry="0" fill="url(#aibBs)"/><rect class="bsen" x="0" y="0" width="44" height="7" rx="3" fill="#AEB8FF"/></g></svg></div></div><div class="size"></div></div>
+    </div><div class="m9 w169 aiw" aria-hidden="true"><img src="assets/ai169w-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw" muted playsinline loop preload="none" data-lazy><source data-src="assets/ai169w.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas><svg class="aibeam" viewBox="0 -200 1280 1240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aibA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".95"/><stop offset=".45" stop-color="#6C7DFF" stop-opacity=".55"/><stop offset="1" stop-color="#4256F9" stop-opacity=".22"/></linearGradient><radialGradient id="aibAs"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".8"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></radialGradient></defs><g class="bg0" opacity="0"><polygon class="bcone" points="0,0 0,0 0,0" fill="url(#aibA)"/><ellipse class="bspot" cx="0" cy="0" rx="0" ry="0" fill="url(#aibAs)"/><rect class="bsen" x="0" y="0" width="44" height="7" rx="3" fill="#AEB8FF"/></g></svg></div><div class="m9 w169 aiw aiw1" aria-hidden="true"><img src="assets/ai30w-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw1" muted playsinline loop preload="none" data-lazy><source data-src="assets/ai30w.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas><svg class="aibeam" viewBox="0 -200 1280 1240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aibB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".95"/><stop offset=".45" stop-color="#6C7DFF" stop-opacity=".55"/><stop offset="1" stop-color="#4256F9" stop-opacity=".22"/></linearGradient><radialGradient id="aibBs"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".8"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></radialGradient></defs><g class="bg0" opacity="0"><polygon class="bcone" points="0,0 0,0 0,0" fill="url(#aibB)"/><ellipse class="bspot" cx="0" cy="0" rx="0" ry="0" fill="url(#aibBs)"/><rect class="bsen" x="0" y="0" width="44" height="7" rx="3" fill="#AEB8FF"/></g></svg></div></div><div class="size"></div></div>
     <div class="ovf" style="--oy:0.48;--oym:.5" aria-hidden="true"><div class="m9"><svg class="aisx" viewBox="0 0 1080 1920" aria-hidden="true">
 <defs><linearGradient id="sxB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A0B2FF" stop-opacity=".8"/><stop offset=".7" stop-color="#4256F9" stop-opacity=".35"/><stop offset="1" stop-color="#4256F9" stop-opacity=".1"/></linearGradient>
 <linearGradient id="sxS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A0B2FF" stop-opacity=".5"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></linearGradient>
@@ -2019,7 +2051,7 @@ const cardMorph=(sec,fn)=>{ if(window.__NM){ fn(); return; } sec.classList.add("
   void sec.offsetWidth; const EZ="cubic-bezier(.45,0,.2,1)";
   cs.forEach((c,i)=>{ c.style.setProperty("transition",`width .7s ${EZ},height .7s ${EZ},padding .7s ${EZ},border-radius .7s ${EZ},opacity .45s ease,border-color .45s ease,background .45s ease`,"important"); c.style.setProperty("width",b[i].width+"px","important"); c.style.setProperty("height",b[i].height+"px","important"); });
   sec.__mT=setTimeout(()=>{ cs.forEach(c=>{ c.style.setProperty("transition","none","important"); ["width","height","flex","max-width","min-width","box-sizing"].forEach(p=>c.style.removeProperty(p)); }); void sec.offsetWidth; requestAnimationFrame(()=>cs.forEach(c=>c.style.removeProperty("transition"))); },760); };
-function stepper(id, STOP, onSettle){
+function stepper(id, STOP, onSettle, START){
   const sec=$("#"+id), v=$("#v-"+id), cap=sec.querySelector("canvas"), cards=$$("#"+id+" .stack .card"), dots=$$("#"+id+" .dots div");
   let cur=-1, tok=0;
   const settle=k=>{ if(k===tok && onSettle) onSettle(sec,cur); };
@@ -2037,12 +2069,12 @@ function stepper(id, STOP, onSettle){
   /* endavant (pas següent i temps posterior): es reprodueix fins a la parada; enrere o salt: fos curt al frame de la parada (com al tòtem) */
   function go(i){ if(i===cur) return; const prev=cur, first=cur<0; cur=i; const k=++tok; load(v); mark(i); try{ v.playbackRate=1; }catch(e){} sec.dataset.go=i;
     if(onSettle) onSettle(sec,-1);
-    whenReady(v,()=>{ if(k!==tok) return; const t=STOP[i]; if(first){ /* entrar directament a un pas: només es reprodueix el tram d'aquell pas */ let st=0; for(let j=0;j<i;j++) if(STOP[j]<t-0.05) st=Math.max(st,STOP[j]); try{ v.currentTime=st; }catch(e){} }
+    whenReady(v,()=>{ if(k!==tok) return; const t=STOP[i]; if(first){ /* entrar directament a un pas: només es reprodueix el tram d'aquell pas */ let st=0; if(START) st=START[i]; else for(let j=0;j<i;j++) if(STOP[j]<t-0.05) st=Math.max(st,STOP[j]); try{ v.currentTime=st; }catch(e){} }
       if(!first&&Math.abs(t-v.currentTime)<0.05){ v.pause(); settle(k); return; }
       
       if((first||i>prev) && t>=v.currentTime-0.02){ if(id==="inst"&&i===2&&!first){ v.pause(); setTimeout(()=>{ if(k===tok) playTo(t,k); },500); } else playTo(t,k); }
       else { /* clicar un altre apartat (enrere o salt): es torna a reproduir l'animació d'aquell pas des del seu inici */
-        const st=i===0?0:STOP[i-1]; if(Math.abs(st-t)<0.05){ fadeTo(t,k); return; }
+        const st=START?START[i]:(i===0?0:STOP[i-1]); if(Math.abs(st-t)<0.05){ fadeTo(t,k); return; }
         fadeTo(st,k,()=>{ if(k!==tok) return; if(id==="inst"&&i===2) setTimeout(()=>{ if(k===tok) playTo(t,k); },1500); else playTo(t,k); }); } }); }
   /* entrar a la secció: endavant comença des del principi; enrere apareix directament a l'últim pas, ja aturat */
   function enter(i,fwd){ sec.dataset.go=i; const k=++tok; load(v); v.ontimeupdate=null; if(cap) cap.classList.remove("on","fo");
@@ -2053,7 +2085,8 @@ function stepper(id, STOP, onSettle){
   return {go,enter,n:STOP.length,reset:()=>{ tok++; cur=-1; delete sec.dataset.go; sec.classList.remove("zm"); v.ontimeupdate=null; if(onSettle) onSettle(sec,-1); }};
 }
 /* (definit més avall) */
-ctl.mod=stepper("mod",[6.2,7.85,7.85,10.8],(s,i)=>{ if(i>=0) s.classList.toggle("ms0",i===0); s.classList.toggle("ms2",i===2); s.classList.toggle("ms3",i===3); });
+/* 9-XII (WEB_modular 6,04 s, parades com el mòbil): 0 frontal · 2 motor · 4 operador obert (02/03) · 6 frontal ≈ 0 (04) */
+ctl.mod=stepper("mod",[2,4,4,6],(s,i)=>{ if(i>=0) s.classList.toggle("ms0",i===0); s.classList.toggle("ms2",i===2); s.classList.toggle("ms3",i===3); });
 const APPS=["assets/esat/01-demo.html?clean&paused","assets/esat/03-rendiment.html?clean&paused","assets/esat/04-nova-installacio.html?clean&paused","assets/esat/02-diagnostic.html?clean&paused"];
 let ivLoopT=0, ivTok=0, appA=-1;
 const APF=$$(".appwrap iframe");
@@ -2065,15 +2098,16 @@ function appShow(a){ appPreload(); $$(".apb").forEach((b,n)=>b.classList.toggle(
   APF.forEach((f,n)=>{ f.classList.toggle("on",n===a); if(n===a){ if(f.dataset.rdy) appCtl(f,"restart"); } else appCtl(f,"pause"); }); }
 function appOff(){ appA=-1; APF.forEach(f=>{ f.classList.remove("on"); appCtl(f,"pause"); }); }
 $$(".apb").forEach((b,n)=>b.addEventListener("click",e=>{ e.stopPropagation(); if(FP){ lockUntil=0; goStop(stopOf("inst",3+n)); } else appShow(n); }));
-ctl.inst=stepper("inst",[2,5.2,6.1,9.3,9.3],(s,i)=>{
+/* 9-XII (WEB_installation 8 s, parades com el mòbil): a 0→2 · b 2→4 · c bucle 4/5/6 · d 6→8 · e = frame 0 (≈ 7,96) */
+ctl.inst=stepper("inst",[2,4,5,7.96,0],(s,i)=>{
   const pg=i<0?+s.dataset.go:-9, pre=pg>=1&&pg<=3; ["s0","s1","s2","s3","s4"].forEach((c,n)=>s.classList.toggle(c,n===i||(pre&&n===pg)));
   clearTimeout(ivLoopT); const tok=++ivTok, v=$("#v-inst");
   if(i===3){ if(appA<0) appShow(0); }
   if(i===2&&!RM){ /* c · Replace parts: les peces ja hi són (5 s); bucle: surten (5→6), salt invisible a 4 (sense peces, igual que 6) i tornen a entrar (4→5) */
-    const run=(t,after)=>{ v.play().catch(()=>{}); const chk=()=>{ if(tok!==ivTok) return; if(v.currentTime>=t-0.04){ v.pause(); try{ v.currentTime=t; }catch(e){} ivLoopT=setTimeout(after,t===6.1?1800:500); } else requestAnimationFrame(chk); }; requestAnimationFrame(chk); };
-    const out=()=>{ if(tok!==ivTok) return; run(7,inn); }, inn=()=>{ if(tok!==ivTok) return; try{ v.currentTime=5.2; }catch(e){} run(6.1,out); };
+    const run=(t,after)=>{ v.play().catch(()=>{}); const chk=()=>{ if(tok!==ivTok) return; if(v.currentTime>=t-0.04){ v.pause(); try{ v.currentTime=t; }catch(e){} ivLoopT=setTimeout(after,t===5?1800:500); } else requestAnimationFrame(chk); }; requestAnimationFrame(chk); };
+    const out=()=>{ if(tok!==ivTok) return; run(6,inn); }, inn=()=>{ if(tok!==ivTok) return; try{ v.currentTime=4; }catch(e){} run(5,out); };
     ivLoopT=setTimeout(out,1800); }
-});
+},[0,2,4,6,0]);
 /* Installation: a l'escriptori el pas 04 té 4 parades (una per pantalla de l'app) abans de passar a 05 */
 { const I=$("#inst"), base=ctl.inst, map=k=>k<3?[k,-1]:k<7?[3,k-3]:[4,-1];
   let swT=0, want=null; const setAppv=(on,inst)=>{ const cur=want===null?I.classList.contains("appv"):want; if(cur===on&&!inst) return; want=on; clearTimeout(swT);
@@ -2378,7 +2412,7 @@ if(FP){ addEventListener("scroll",()=>{ if(scrollX||scrollY) scrollTo(0,0); }); 
 
 /* allarga la vora del vídeo als costats (home i technology) */
 { const MQ=matchMedia("(min-width:560px) and (min-aspect-ratio:21/20)");
-  ["home","tech","ai","des","inst"].forEach(id=>{ const S=document.getElementById(id), cv=S&&S.querySelector(".edgefill"); if(!cv) return; const cx=cv.getContext("2d");
+  ["home","tech","ai","des","inst","mod"].forEach(id=>{ const S=document.getElementById(id), cv=S&&S.querySelector(".edgefill"); if(!cv) return; const cx=cv.getContext("2d");
     const src=()=>{ if(id==="home"){ const hv0=S.querySelector(".m9.w169 video"); return (hv0&&hv0.readyState>=2&&hv0.currentTime<1.15)?hv0:(hv0&&hv0.currentTime>=1.15?null:S.querySelector(".m9.w169 img")); } if(id==="ai"){ if(S.classList.contains("aiw1-on")) return S.querySelector(".aiw1 canvas"); if(S.classList.contains("aiw-on")) return S.querySelector(".aiw:not(.aiw1) canvas"); return S.querySelector(".m9.w169 img"); } const v=S.querySelector(".m9.w169 video:not(.rv)"); if(v&&v.readyState>=2&&v.currentTime>0.001) return v; const im=S.querySelector(".m9.w169 img"); return (v&&v.readyState>=2&&getComputedStyle(v).opacity!=="0")?v:im; };
     const draw=()=>{ if(!MQ.matches||!S.classList.contains("act")&&!S.classList.contains("leave")&&!S.classList.contains("gone")) return;
       const el=src(); if(!el) return; const pr=cv.getBoundingClientRect(), dpr=Math.min(2,devicePixelRatio||1);

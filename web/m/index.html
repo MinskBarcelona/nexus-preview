@@ -3083,6 +3083,14 @@ html body.mob #stage #mcards,html body.mob #stage #iswrap{transition:translate .
 html body.mob #p-des .dz-motor{display:none!important}
 html body.mob #p-des *{filter:none!important}
 html body.mob #stage .page:not(.on){display:none!important}
+
+/* 10-XII: en entrar a la secció les targetes ja hi són al seu lloc (sense lliscar); la transició només en canviar de targeta */
+html body.mob #stage .page.enter #mcards,html body.mob #stage .page.enter #iswrap,html body.mob #stage .page:not(.on) #mcards,html body.mob #stage .page:not(.on) #iswrap{transition:none!important}
+/* 10-XII: canvi de secció sense desenfocament a tota la pàgina. El blur de 1080×1920 escalat (dues pàgines alhora) és molt car en memòria i pot fer tancar Safari a l'iPhone en entrar a Modular */
+html body.mob #stage .page.enter{animation-name:pageInM!important}
+html body.mob #stage .page.leave{animation-name:pageOutM!important}
+@keyframes pageInM{0%{clip-path:inset(0 46% 0 46%);opacity:0;transform:scale(1.025)}35%{opacity:1}100%{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
+@keyframes pageOutM{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(.985)}}
 </style>
 </head>
 <body>
@@ -3829,7 +3837,7 @@ window.__mState=function(){ let s=0; try{ if(page==="mod") s=Math.max(0,modA); i
 <script>/* mòbil: la targeta activa sempre just a sobre dels punts del carrusel, i els punts just a sobre de «Book a meeting» */
 (()=>{const st=document.getElementById('stage');if(!st)return;
 const G1=26,G2=30;
-const conf=[['p-mod','#mcards','#mcards .mc.on','#mdots'],['p-inst','#iswrap','#iswrap .is.on','#isdots'],['p-des','.dcard','.dcard',null]];
+const conf=[['p-mod','#mcards','#mcards .mc.on','#mdots','#mcards .mc'],['p-inst','#iswrap','#iswrap .is.on','#isdots','#iswrap .is'],['p-des','.dcard','.dcard',null,null]];
 function run(){ if(!document.body.classList.contains('mob'))return; const K=st.getBoundingClientRect().width/1080; if(!K)return;
   let NEED=0; const BASE=+st.dataset.baseH||1920, EXT=+st.dataset.ext||0; const cta=st.querySelector('.bcta'); if(!cta)return; const FTE=document.getElementById('mft'); const FT=FTE&&FTE.offsetHeight?FTE.offsetHeight:0; const ctaTop=st.offsetHeight-FT-12;
   { const tp=[...document.querySelectorAll('.top')].find(e=>e.offsetHeight); if(tp&&tp.offsetHeight){ const sr0=st.getBoundingClientRect(), r=tp.getBoundingClientRect(); const cy=((r.top+r.bottom)/2-sr0.top)/K, rt=(sr0.right-r.right)/K; cta.style.setProperty('top',Math.round(cy-cta.offsetHeight/2)+'px','important'); cta.style.setProperty('right',Math.max(40,Math.round(rt))+'px','important'); } }
@@ -3856,12 +3864,14 @@ function run(){ if(!document.body.classList.contains('mob'))return; const K=st.g
     d.style.marginTop='';
     if(g){ const [,db]=Y(d); let gt=0,e=g; while(e&&e!==st){ gt+=e.offsetTop; e=e.offsetParent; } const gh=g.offsetHeight, gw=g.offsetWidth; const top=Math.max(db+40,gt); const hv=document.querySelector('#m-ui .holder'); const vb=hv?(hv.clientHeight/K-30):1800; const sc=Math.min(1.2,Math.max(.35,Math.min(620/(gw||620),(vb-top)/(gh||1)))); g.style.transformOrigin='50% 0'; g.style.scale=String(sc.toFixed(3)); g.style.translate='0 '+Math.round(top-gt)+'px'; if(P.classList.contains('on')) NEED=Math.max(NEED,Math.round(top+gh*sc+120)-BASE); }
   })();
-  conf.forEach(([pid,wrapSel,cardSel,dotSel])=>{ const P=document.getElementById(pid); if(!P)return; const wrap=P.querySelector(wrapSel); if(!wrap)return;
+  conf.forEach(([pid,wrapSel,cardSel,dotSel,firstSel])=>{ const P=document.getElementById(pid); if(!P)return; const wrap=P.querySelector(wrapSel); if(!wrap)return;
     let limit=ctaTop-G2;
     if(dotSel){ const d=P.querySelector(dotSel); if(d){ const dh=d.offsetHeight||130; const dt=ctaTop-G2-dh; d.style.setProperty('top',dt+'px','important'); limit=dt-G1; } }
-    const card=P.querySelector(cardSel); if(!card||card.offsetHeight===0){ wrap.style.translate=''; return; }
-    const cur=parseFloat(wrap.dataset.ty||0); const r=card.getBoundingClientRect(), sr=st.getBoundingClientRect();
-    const bottom=(r.bottom-sr.top)/K - cur; const ty=Math.round(limit-bottom);
+    /* 10-XII: abans que hi hagi targeta activa (entrada a la secció) es col·loca amb la primera, perquè després no llisqui */ const card=P.querySelector(cardSel)||(firstSel&&P.querySelector(firstSel)); if(!card||card.offsetHeight===0){ if(!P.classList.contains('on')&&!P.classList.contains('enter')){ wrap.style.removeProperty('translate'); delete wrap.dataset.ty; } return; }
+    const cur=parseFloat(wrap.dataset.ty||0); const sr=st.getBoundingClientRect();
+    /* 10-XII: posició de maquetació (offsetTop), no la visual: mentre la targeta s'anima (entrada, escala) la mesura visual canviava i la targeta saltava */
+    const relT=el=>{ let y=0,x=el; while(x&&x!==st){ y+=x.offsetTop; x=x.offsetParent; } return y; };
+    const ctop=relT(card), bottom=ctop+card.offsetHeight; const ty=Math.round(limit-bottom); const r={top:sr.top+(ctop+cur)*K};
     if(Math.abs(ty-cur)>1){ wrap.dataset.ty=ty; wrap.style.setProperty('translate','0 '+ty+'px','important'); }
     if(P.classList.contains('on')){ const hd=P.querySelector('.head h1'); if(hd){ const hb=(hd.getBoundingClientRect().bottom-sr.top)/K; const ct=(r.top-sr.top)/K-cur+ty; const def=(hb+50)-ct; NEED=Math.max(NEED,Math.round(EXT+def)); } } });
   NEED=Math.max(0,NEED); if(Math.abs(NEED-EXT)>4||(+st.dataset.ft||0)!==FT){ st.dataset.ext=NEED; st.dataset.ft=FT; st.style.height=(BASE+NEED+FT)+'px'; } }
