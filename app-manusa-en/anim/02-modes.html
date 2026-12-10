@@ -224,6 +224,14 @@ const ORB = (() => {
     auto:   { a0: 120.7, a1: 151, ic: 136,   c: [64, 83, 241],   label: 'AUTOMATIC' }
   };
   const ORDER = ['auto', 'closed', 'open', 'exit'];
+  // ones per mode (mesurades a l'enllaç): nivell, amplitud, velocitat, freqüència, inclinació, balanceig
+  const WV = {
+    open:   { lv: 55, amp: 3.2, sp: .5,  k: .019, tilt: -.025, rock: .02 },
+    closed: { lv: 64, amp: 2.2, sp: .3,  k: .017, tilt: 0,     rock: .012 },
+    exit:   { lv: 59, amp: 4.0, sp: .65, k: .021, tilt: .06,   rock: .02 },
+    auto:   { lv: 60, amp: 5.2, sp: .9,  k: .034, tilt: 0,     rock: .035 }
+  };
+  const lerp = (a, b, u) => a + (b - a) * u;
   const img = {};
   for (const k of ['lock', 'autoarr', 'exitarr', 's_exit', 's_open', 's_closed', 's_auto']) { img[k] = new Image(); img[k].src = ORBIMG[k]; }
   const mix = (a, b, u) => a.map((v, i) => Math.round(v + (b[i] - v) * u));
@@ -284,10 +292,12 @@ const ORB = (() => {
   }
 
   // ones: nivell (y del mar), amplitud, temps
-  function wavePath(level, amp, t, ph, k) {
+  function wavePath(level, amp, t, ph, W, burst) {
     ctx.beginPath(); ctx.moveTo(-R - 2, R + 2);
     for (let x = -R - 2; x <= R + 2; x += 2) {
-      const y = level + amp * (Math.sin(x * k + t * 1.6 + ph) * .65 + Math.sin(x * k * 2.1 - t * 1.1 + ph * 1.7) * .35);
+      const y = level + (W.tilt + W.rock * Math.sin(t * 1.25 + ph * .8)) * x
+        + amp * (Math.sin(x * W.k + t * W.sp + ph) * .6 + Math.sin(x * W.k * 2.3 - t * W.sp * .7 + ph * 1.7) * .4)
+        - burst * Math.pow(.5 + .5 * Math.sin(x * .045 + t * 6 + ph * 2.3), 2.2);   // pics alts i estrets en canviar de mode
       ctx.lineTo(x, y);
     }
     ctx.lineTo(R + 2, R + 2); ctx.closePath();
@@ -334,15 +344,17 @@ const ORB = (() => {
     sg.addColorStop(0, '#fff'); sg.addColorStop(.62, rgba(mix(C, WHITE, .965))); sg.addColorStop(.86, rgba(mix(C, WHITE, .84))); sg.addColorStop(1, rgba(mix(C, WHITE, .62)));
     ctx.fillStyle = sg; ctx.fillRect(-R, -R, 2 * R, 2 * R);
     // ones: onada de canvi (puja i es reassenta) + moviment continu
-    const surge = i > 0 ? (dt < .16 ? -46 * eout(dt / .16) : -46 * Math.exp(-(dt - .16) / .32) * Math.cos((dt - .16) * 5.2)) : 0;
-    const amp = 4.2 * (1 + 2.2 * (i > 0 ? Math.exp(-dt / .45) : 0));
-    const lv = 62 + surge;
+    // paràmetres d'ona del mode (fosa cap al nou) + esclat de pics en canviar
+    const wu = i > 0 ? ease(dt / .7) : 1, W0 = WV[prev.m], W1 = WV[cur.m];
+    const W = {}; for (const key in W1) W[key] = lerp(W0[key], W1[key], wu);
+    const burst = i > 0 ? 26 * eout(dt / .12) * Math.exp(-Math.max(0, dt - .12) / .28) : 0;
+    const amp = W.amp, lv = W.lv;
     const bk = ctx.createLinearGradient(0, lv - 12, 0, R);
     bk.addColorStop(0, rgba(mix(C, WHITE, .72), .75)); bk.addColorStop(1, rgba(mix(C, WHITE, .5), .8));
-    wavePath(lv - 7, amp * 1.1, t * 1.15, 2.1, .028); ctx.fillStyle = bk; ctx.fill();
+    wavePath(lv - 7, amp * 1.2, t, 2.4, W, burst * .8); ctx.fillStyle = bk; ctx.fill();
     const fr = ctx.createLinearGradient(0, lv - 6, 0, R);
     fr.addColorStop(0, rgba(mix(C, WHITE, .5), .85)); fr.addColorStop(1, rgba(mix(C, WHITE, .12), .95));
-    wavePath(lv, amp, t, 0, .034); ctx.fillStyle = fr; ctx.fill();
+    wavePath(lv, amp, t, 0, W, burst); ctx.fillStyle = fr; ctx.fill();
     ctx.restore();
     // vora de l'esfera
     const rg = ctx.createLinearGradient(0, -R, 0, R);
