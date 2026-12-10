@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(()=>{ const PH=()=>innerWidth<560||(innerHeight<500&&matchMedia("(pointer:coarse)").matches)||innerWidth<innerHeight*1.05; if(/[?&](m|embed)=1/.test(location.search)) return; const go=()=>{ if(!PH()){ let p=""; try{ p=(typeof page!=="undefined"&&page)||location.hash.slice(1); if(p==="mod"&&typeof modA!=="undefined"&&modA>0) p+="-"+modA; if(p==="inst"&&typeof instA!=="undefined"&&instA>0) p+="-"+instA; if((p==="ai"||p==="tech")&&typeof open==="string"&&open) p+=":"+open; }catch(e){} location.replace("../index.html"+location.search+(p&&p!=="home"?"#"+p:"")); } }; go(); addEventListener("resize",go); })();</script>
@@ -3095,6 +3095,9 @@ html body.mob #stage .page.leave{animation-name:pageOutM!important}
 /* 10-XII: footer obert com a full que puja des de la barra, sense moure la pàgina */
 #mft.open .mfp{animation:mfpUp .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes mfpUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+/* 10-XII: la card del mòbil (Smarter maintenance) entra sense lliscar */
+html body.mob #stage #p-inst .is.isapp{transform:none!important;transition:opacity .35s ease!important}
 </style>
 </head>
 <body>
@@ -3745,7 +3748,7 @@ function ivLights(){ clearInterval(ivL); const ps=[...document.querySelectorAll(
     ps[k].classList.add("off"); setTimeout(()=>ps[k].classList.remove("off"),1700); };
   step(); ivL=setInterval(step,2800); }
 function instAuto(){ clearInterval(instI); const c=document.querySelector('#iswrap .is[data-i="'+instA+'"]'); const w=c?c.textContent.trim().split(/\s+/).length:30; const dur=instA===3?900000:Math.max(10000,3000+w*260); instI=setTimeout(()=>{ if(page==="inst"){ instShow((instA+1)%5); instAuto(); } },dur); }
-function instIntro(){ appOff(); $("#p-inst").classList.remove("s0","s1","s2","s3","s4"); instT.forEach(clearTimeout); instT=[]; instA=-1; const s=$("#p-inst"); s.classList.remove("f1");
+function instIntro(){ appOff(); appPre(); $("#p-inst").classList.remove("s0","s1","s2","s3","s4"); instT.forEach(clearTimeout); instT=[]; instA=-1; const s=$("#p-inst"); s.classList.remove("f1");
   document.querySelectorAll("#iswrap .is").forEach(c=>c.classList.remove("on","prev")); document.querySelectorAll("#isdots button").forEach(d=>d.classList.remove("on"));
   instT.push(setTimeout(()=>{ instShow(0); instAuto(); },700)); $("#swhint2").classList.remove("on"); instT.push(setTimeout(()=>$("#swhint2").classList.add("on"),1700)); }
 document.querySelectorAll("#isdots button").forEach((d,n)=>d.addEventListener("click",()=>{ instShow(n,true); instAuto(); arm(); }));
@@ -3772,12 +3775,16 @@ function appsL(){ return lang==="de"?APPS_DE:APPS; }   // pantalles de l'app seg
 { const _p=paint; let L0=null; paint=function(){ _p(); if(L0!==null&&lang!==L0){ if(appA>=0){ const a=appA; appA=-1; appShow(a,true); } const P=document.getElementById("p-ai"); if(P&&P.classList.contains("ph")) aiPh(true); } L0=lang; }; }; let appA=-1;
 const dec=b=>b;
 const APPCSS="<style>*{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body{background:transparent!important}.stage{padding:0 14px}<\/style>";
-function appShow(n,auto){ if(n===appA) return; appA=n; appLastT=0; $("#appf2").srcdoc=dec(appsL()[n]).replace("</head>",APPCSS+"</head>").replace("window.__D = D;","window.__D = D; try{ window.__state = () => ({ t, playing }); }catch(e){}"); document.querySelectorAll(".apb").forEach((b,k)=>b.classList.toggle("on",k===n)); appWatch(); if(!auto) arm(); }
+function appSrc(n,pre){ return dec(appsL()[n]).replace("</head>",(pre?"<script>window.__PRE=1<\/script>":"")+APPCSS+"</head>").replace("playing = !params.has('paused')","playing = !params.has('paused') && !window.__PRE").replace("window.__D = D;","window.__D = D; try{ window.__state = () => ({ t, playing }); window.__go = () => { t = 0; playing = true; last = performance.now(); render(t); ui(); }; }catch(e){}"); }
+function appPre(){ const f=$("#appf2"); if(!f||appA>=0||(f.dataset.pre==="1"&&f.dataset.lang===lang)) return; f.dataset.pre="1"; f.dataset.lang=lang; f.srcdoc=appSrc(0,true); }
+function appShow(n,auto){ if(n===appA) return; appA=n; appLastT=0; const f=$("#appf2"); let w=null; try{ w=f.contentWindow; }catch(e){}
+  if(n===0&&f.dataset.pre==="1"&&f.dataset.lang===lang&&w&&w.__go){ f.dataset.pre=""; w.__go(); } else { f.dataset.pre=""; f.srcdoc=appSrc(n,false); } document.querySelectorAll(".apb").forEach((b,k)=>b.classList.toggle("on",k===n)); appWatch(); if(!auto) arm(); }
 let appPoll=null, appLastT=0;
 function appWatch(){ clearInterval(appPoll); appPoll=setInterval(()=>{ if(page!=="inst"||instA!==3||appA<0){ clearInterval(appPoll); return; }
   let st=null; try{ const w=$("#appf2").contentWindow; st=w&&w.__state?w.__state():null; }catch(e){}
   if(!st) return; if(st.t+0.05<appLastT){ appLastT=0; if(appA<3) appShow(appA+1,true); else { instShow(4); instAuto(); } } else appLastT=st.t; },200); }
-function appOff(){ clearInterval(appPoll); appA=-1; $("#appf2").srcdoc=""; document.querySelectorAll(".apb").forEach(b=>b.classList.remove("on")); }
+function appOff(){ clearInterval(appPoll); appA=-1; const f=$("#appf2"); if(f.dataset.pre!=="1"){ f.srcdoc=""; } setTimeout(appPre,50); document.querySelectorAll(".apb").forEach(b=>b.classList.remove("on")); }
+setTimeout(()=>{ try{ appPre(); }catch(e){} },4000);
 function openApp(){ closeNow(); appA=-1; $("#appov").classList.add("on"); appShow(0); arm(); }
 function closeApp(){ const o=$("#appov"); if(!o.classList.contains("on")) return; o.classList.remove("on"); setTimeout(()=>{ if(!o.classList.contains("on")){ $("#appf").srcdoc=""; appA=-1; } },600); }
 document.querySelectorAll(".apb").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); appShow(+b.dataset.a); instAuto(); }));
