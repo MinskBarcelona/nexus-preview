@@ -212,168 +212,177 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 
 <script>
 const ORBIMG = {"lock": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAABCCAYAAAACPxW5AAACJklEQVR4Xu2aYU4DIRCFWeNl2gN4BBO9jP3hMTSpl6mJB1Fvg3mmm2wIy76BGQobvqSxqbswb97AAu3kvXd75m7P4sAQ2DvDwd4ZDvbOcLB3hoO9c19BwPHax9uir6/re/z9No0Bi22j19F7f/EcJ6MYnJU4BCzFRORksF26OOeeVsru8/p56v/PqiWrXBox51CmKNewL3wWu17VSU2BucHG7jtoJV5TYIjEiVAkXFeJTaWRSKlJxM0xhDNurKzF8VqtZObnnITX4OJHyc1raAkMT65yHt7hPU0JPC8yOD8Kcii5N4qWgxasPStFtCxQhd0LzNlNnJxLTgAPzv0v13LAvUvCdjA7L8f7JtK1aGqdWRNswX6YDiUlCudUBr4C72wbEgdb+5aGcpF18MBmrCIT0xcrsEWoiupZ4HAQDAcbZvdjkIItUSpbBNgOqW+JUrACqRkrAUShDRwJ4oX3WBmZwwoscRBCYmedHzXcZJdqWMnkHEOALfdzk6e6VMsNghlvzDUxqJjYEt1y4RZQMbECqWxFYLZXzDXmDpaQ2t2/FDSs6mAJcCgmBMJFxw8BVFXVmEWXbH19JoGaRdlDJypbBLnjrekxaEUzY9AKqqrYxwSVrcpQMbECqWxVhoqJFdgiqg62yO4d/GWyzpYoGstd9VtAb5bZlQwo2RNqgkTTPxZiHQT4Nmc+ariFm+hz7XRgFYmDXSJxsEuGwN4ZDvbOcLB3/gAwmX6gjlKvjwAAAABJRU5ErkJggg==", "autoarr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAADBklEQVR4Xu2bAW7UMBBFZxGXKdwD6GlauEdVuEwLPQgcZ9EvseSuEs/Y4/F6zDxptbuN0ySvf+LEcU/n85mCdt61rxqAEKgkBCoJgUpCoJIQqCQEKgmBSkKgkvfK9SV8IKKHreGv7f27ZEUPWAu8J6LHTMSX7PMSEi1L+FJeDqRiuXusBJbkJZaQaCFQIm8Zib0F1shbQmJPgS3y3EvsJVAjz7XEHgJ7yHMrUSuwpzyXEjUCLeS5k9gq0FKeK4ktAkfIcyOxVmCNvK/MfRq33IXEU8Vz4Rp5GIEBvwsSJW1yIHy6AQhpAnGw+ahKiY9E9IeITsVW/0C7JJID27/hGo1GKvCTcMcgI6VOOuWhRuJ0SAWmgdASkAcZLUglfm755ZZIBXJo5CUkEt2eA3Fwe73mz+0c1pq8S0oSpb32UGp6YYCTOMoIr29MyaIt1wuXxOcj1jiF9PojdaVWYA1agS7odQ78bwmBSkKgEuvnwqPJOzl0POadz0oCjx7i97hGPWSlEj66Vy9dSqlZRSA3yMAtb2YVgVcjBCoJgUquKXDKe9taLAVCEEZr9phyZKUFS4EAIzaXEvF9unG9VqwvpJHC24tnGUuUbsJaYGIpaTnWJbw8IVBJCFQys8A7Inoien2+jHd8twD3yc/bdrCtuv8ewNSOCV93533w8739vTlon8DyvfXuD9Z7ljqZUR4nY08it86ewCN5nPQ3zmYsYW72AS7CteUsmSjF7ccrMwqUTCPRSIR86UQpHmmtD24nJZWztIS5ss0RHfOMCQTSKW81SaxJnrwnHpysmu0d9cR7PDGR5ZbnIKXi/bSc2tEDpGbkyA2S96Nmx2ct4QQORl5OOjBGWSUPjBqN0ZAOyjKJ1clLzJ7AEUlsSl7CQwJziaBnEpuT5y2BFklUJc9jAnsmUZ08rwnskcQuyfOcQE0SuyXPewJbkthdHvByGVNCcrFtIm8VgaAk0UwemP1euIU02PqyrWz6THpFgUNZ4Rx4VUKgkhCoJAQqCYFKQqCSEKgkBCr5C6H8prPhDMw/AAAAAElFTkSuQmCC", "exitarr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA2CAYAAACSjFpuAAABwElEQVR4Xu2a7U0DMQyGfYhlCnuwDmUTWIayCDBO0CsRKVzb80fslJz8SP1DA/HTN75LriylFNozd3uWAyk4O5ng7GSCs3M/UOCBiJ6a+V6HzI0bffDrUEo5lXPwM7wXOv8SvJNBap9MUo9E9BWVZuRF5iCQA/gAMDaEKEEUrEkFY5G2OxGCWrlKSJLegkhBk9wa9yQ9BaU9x+GapJegdVlewy1JD0FvOdee7BWMkqt0J9kjGC3nkqRVcJRcm6RpM2ARHC3XJakV1Mp9cPcEInoRjLFLKnbz2PlrOP6eFjhQA8ZqEJ9CNIKXjjzXQMH425IPpdagkUQtotpFg4SFVqqc9PfaGp4VMYpS1PYgB/qp56T+puxJFk/BXrkKPqAjWznRt2CMeIliGW31YLss2yWn6cF1u2z15LX5zlpO2oN13LpH3pnnKj2CmPNST4ovMLgQWZ7JtDsKbplI7puLYKlp5vyD5bEhJxWBeU7Pi8y/JAVnJxOcnUxwdjLB2ckEZ8ey2dbC/a+YZLNtZsQSPW1UJznYdjEiwa0jU2h6YESCOOrge8OaFhLFK+Qb3TUjErwpIxK8KSk4O5ng7Ow+wR+2ArKdmgdfHgAAAABJRU5ErkJggg==", "s_exit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAACtUlEQVR4Xu2ayU0DQRBFC0QygEgDcuBGBCxpIAEZIG5EAIIwEMuBO2kM+pYbFZZn7OlaD/UlZBm5e6qfflf1MjvDMFBpXLsFZ1oFqADJVA4qB8lUDioHyVQOKgfJVA4qB8lUDioHyVQOKgfJVA4qB8mUyUGHsqHYKAugSyJ6J1p85hLOpIP/Lof/wvfomP6eHx1Ig4PPQ8YpDaRIQBxOi+OAQbrI4KQoQOvgtFhSOSkK0PMwTE4jDinUSTuJLw5R9lHZIFS3u4jy5lnmr2cO8IPob210S0QXM9vryCkRPiyT73XH80KnmwegBue+A054dbMG9Lh0jgTOuurmlrgtk/QDER0Q0TcRneokhEV/yE1+iVtg+6m2GtNqrH/XnGQByBJOi3ffa8VtMcVeiOiHiM6UptWYXNZJFoA8tU9En5Y5SWuheORJhenLejGpAQjbgDcWqLfgIFQ3SH3FvSccDeDcENEVK79z9DTy49eZey84CZAAC5Agnb2boMxPHVls0y8We1Papo/V36hXt54g0EYKB32sAnpanipindMbF9qpHrr1BKIBZx0gSGsLwZ10LgEuSdLHc5LNhJ7ZbYZWkj1hz0M+61cn3eYiTIvePtoUa33wKSdxEu8HTuqNb9FO0rhBwvFpTz9tT8Vh8MH15CJVOFJAPI/0OgkDQlLlgPG/nv7U4WgA4hWt10k97lttYwJHC5CGkySQzOBoAoqCZApHG5A3JHM4FoC8ILnAsQJkDckNjiUgK0iucKwBaUNyh+MBSAtSCBwvQFJIYXA8AfVCCoXjDWgupHA4EYC2hZQCThSgTZDSwIkENAYpFZxoQKuQ0sEBoAxXz3i1rt1lQbjfwj1XCkkO7bWEC772/mEqOFAGBzXhRYQ0zmnKBCilMkyx1CpAG1SACpBM5aBykEzloA36Bc0m1MUDsXuxAAAAAElFTkSuQmCC", "s_open": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAACv0lEQVR4Xu2bDU7bQBSEX6oeJm3PUaA9DaL0Fi3HCbT3gHIbowkeaZXG9jpv3iYrvU9aIZnYa0/mzf4YNsMwWDLNhxRnnhQoBfKRDkoH+UgHpYN8pIPSQT7SQekgH+mgdJCPdFA6yEc6KB3ko3cHffY9/jI9CvTFzB7H9jz+DGPTyZ70rZldm9nNhBKbKIV6EYhvFp7M7O/Y6B6IBle9RIjUi0DImmMC4DiEChOolwxacsfvCPeAXhw0x87MvuFZIkSKchAsz9EG+YFRJwoKg/7kfBReEXlAq5ejDYL1j7CfQ36Mo9vXMY+kqEqMYUkgyr3Z3j1L+aGALv2uuFiJSiCAMoJzQrJggbAcisigkCxYAHMjIF96KAVCFgBkQWso0C91x0qBmDVYErQmLOeUApU5dA6QgZgPSctMLVBYFlSAUVNOlEDyLKiAC1pp32qBwrKggn/jVANlJkMtEHNIngUr+bTy85NECPRTdXMnwKmGjAiBQrKgEpQZkG1/RAiEHIpcvS/B4V5ChEAEOSTLghOQ9B0lEOck51i4MockZRYl0CXkkATldschYVsQFcj6jnJQiSQLVnI3fn678rz/iBSIOXSO1T2z7+GSBeKy48p7kyfA+ZCbSAcB6ZxkJezbVeLRAvFthjsLKkE/aAhp4vqHuGiBuD/kzoIZ4BAIgobSQuOKHi5yzcWU78WOIcuCAjgEuYY3KIdbGxCEI9jrnKq1RAtU5hC+6VMEw3koE7jwmCAoYzSJIIdEThQJvnEIgwetfQicw7IsReEiGC6pvZaLFg4q5yRTbz6nBKEDpWWzCvyFWYO2G95hX9th2DceL8Ex/r7Fvc320cJBJVwjlTQvmzW0yCDAHGLJgGY54qGVQBQJNAlXFS0F6pLomXT3pEALpEApkI90UDrIRzooHeQjHZQO8pEOSgf5SAct8AZy2We29Gqt2AAAAABJRU5ErkJggg==", "s_closed": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAADfElEQVR4Xu2aPY7UQBCF3wAJEgkRFyBgF25Azl9CSkyCiHaJOACEICCBM3CB5ecMpPxkpBCRkRo9yyV6m/F0tau71ovqk6yZ9Xh6xs+vXpd7djMMA4J5zoQ4uwmBQiAb4aBwkI1wUDjIRjgoHGQjHBQOshEOCgfZCAeFg2yEg8JBNsJBK3PQfukLrQ1vB90AwEVwbofTtmo2zov2c78QvAfwAcDLtanl6SApr0cANgCuAeNzinMLwItMnPsALp20YJ4CsbxSPk+OuT0JdjV7/SmAHwC+A3gN4C6A896CeQokzJXRl+TkzwJ4AODNtO8hgMcAfgP4BOAJgOseYnlmEPPnHYA7C06MpfYKGC8oHXdhGuMegLfTc5ZwKnITzjUZpYzkz8fyoVv5CYxiCByPQh8l+1jCLFvmGmkS+F4C5fljhU6Zc4uEvTyaBPMqMV5pCWMP2GORdGbkzFmNl0CW/LEivdcigTxmMbmaS/PHQtp7LcJDIOEkBDJnn0eJmSxuhG0Fu/RF5UW8HCQzSQ0sTYa7ZQWA4lCkxfQWSPKnFulvWJYsk7Tf0dIk+7z6oJqmTRyTv2dpp2zKvt4Oyu/Qd0EBmFfPAFw2lhaRgDbdfvR00N6khrbMKAxhQ0l420AkQ35V3mtxnCXZd4yeAt2cPkk7g4gwObKfjxeV91jai1KkZ4mJxTX5I24rUdvXcJXSBpdcO23kSDn24Xj0X/g3vxffn7KvHE8wn1svB12ZLpv2CubOmFu7ntufIm405w/pJZDkj3aKzfOHZUkx0v0M66+KepHPbkJvgTQnlM5ULdFkXxllTdceV5M/MvbeMIxbnjtCTf5os694Xj2m+YPK/BHEbbJmzSx5noylafgkf7TZV6SHQII2f+agYLUL/LW9V5Eeyx0nubzRfGm3V0g362Qr4axnWt7IaV1ikj/pDMLfszxYmn07ae0ghqO4hyJJP0Pr8wTkJHpizb5j9Mgggd20hGbek7AMKCa3b43U6pJ9PQXKEcEoWt45i+ss5Sj/c2QZ4186NYqacQ+GYdy2Ia9pxuExMg4fte9RHefpoBLbAp5IOZI5d/C9LGPt2pOaNQmUsqsct+VXl/whaxWoJr8oGDONOdY2f06RQDnbyjEE2gEFa+6e0+wgN1p30v8dIVCBECgEshEOCgfZCAeFg2yEg8JBNsJB4SAbfwDDEksbKSoVGAAAAABJRU5ErkJggg==", "s_auto": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAADDklEQVR4Xu2abU7cQAyGvRWn6AUqoFwD1F4C9QSFcxTR3gDxo1JPABLcomrLcbZ6V7FqppkkY3s+fviVVpDdZOI8ee35SHb7/Z5Ceb0JOMsKQAHIpnBQOMimcFA4yKZwUDjIpnBQOMimcFA4yKZwUDjIpnBQOMimkR10ars0H40K6JqIfhEd/vYV1qQH+1zvXwvb3WI86nt7/hMcczt9+56IzsX21x6xjgToKoHzm+jwgRhae0g97SvOLdPqdCYm/r15uo0A6EqUnDk4HCPgPLa+obvODw6RVpw2qDmcUsOoZzdvhfOlCcXWlp3OtzWtcvHdTGl5Xzv+HoAknBPDBd61gNQakNU5abwM6YcB9CKDlkVa1hzMs/441ZDvRPRuKvCXTm3+Uy3ySbvezsk5yb0mtQDkVXPWYq1Sk2pPNdKufC2t5t7meiSiZzFeyunT9MNb1zSrmGIa5zwkM3kW2qoZa7btWgNFbUH+SEQ7x3WgM6ubagDSwmHJ45FeWqGn/GmG7WxdTVrJGOTx+J+3tSlmXgXwBCQv7lgBHqPqtOZYAeH6TJC8AFnhII4cDBTupWWQLdeghrSl8bV9Pos7r3HOWvtev6sgeRTpJ1FFL7QVtYGwvl0uRa2YOwbOYcFRXu2iHcuMn+PASiRUvGTreSESkrbXQb2Rx3JdwvfaWNVwDquthhN7O4l7MYaRdvmaWHlkXuwc5qI56doxWidJQJ5wtG6u4iCGp6lJchxknYOxc0xwaqSYdFepk1JAPP4pHQO5wakNCCcogST3TbW1J3OFA0C114NeiOhkWl7l51/fMoMR7Itn83PjFczw1/RARB+mNnLnKJdzL5ZrT1OTSmJzd07NXmwLJHPxFDe2GpwWNSiF5e2kqnB6ACot3EtpVh1OL0ApJM3crQmcnoAsTmoGpzcgDaSmcEYAVAKpOZxRAG2pSV3gjARoyUnd4IwGaM5JXeEAUMvXX7bqOHk1BvMzv7lVoTwW7b3FE1wIT1m7wYFGdNBQGtFBQykArSgABSCbwkHhIJvCQeEgm/4CozwFAc1X9HMAAAAASUVORK5CYII="};
-/* ================= Selector de modes (rèplica del selector de manusa-orb, paleta «Colors») =================
-   Unitats: px del selector original (centre a 0,0). S = escala cap a coordenades del #dial (601×601, centre 300.5). */
+/* ================= Selector de modes · port 1:1 del selector de manusa-orb (Flutter, paleta «Colors», tema clar) =================
+   Unitats del codi original: llenç 460×400, centre (230,162), esfera r=136. U = escala cap a px del #dial (601×601, centre 300.5). */
 const ORB = (() => {
-  const S = 1.204, R = 108, RI = 127.5, RO = 177.5;
-  const NAVY = [27, 37, 89], WHITE = [255, 255, 255];
-  const MODES = {
-    exit:   { a0: 29,  a1: 59.5,  ic: 44,    c: [105, 105, 156], label: 'NUR AUSGANG' },
-    open:   { a0: 59.5, a1: 90.3, ic: 75,    c: [0, 209, 209],   label: 'OFFEN' },
-    closed: { a0: 90.3, a1: 120.7, ic: 105.5, c: [211, 101, 42],  label: 'GESCHLOSSEN' },
-    auto:   { a0: 120.7, a1: 151, ic: 136,   c: [64, 83, 241],   label: 'AUTOMATIK' }
-  };
+  const U = 1.204 * 108 / 136, CX = 230, CY = 162;
+  const NAVY = [27, 37, 89], WHITE = [255, 255, 255], BLACK = [0, 0, 0];
   const ORDER = ['auto', 'closed', 'open', 'exit'];
-  // ones per mode (mesurades a l'enllaç): nivell, amplitud, velocitat, freqüència, inclinació, balanceig
-  const WV = {
-    open:   { lv: 55, amp: 3.2, sp: .5,  k: .019, tilt: -.025, rock: .02 },
-    closed: { lv: 64, amp: 2.2, sp: .3,  k: .017, tilt: 0,     rock: .012 },
-    exit:   { lv: 59, amp: 4.0, sp: .65, k: .021, tilt: .06,   rock: .02 },
-    auto:   { lv: 60, amp: 5.2, sp: .9,  k: .034, tilt: 0,     rock: .035 }
+  const MODES = {
+    auto:   { c: 135, col: [66, 86, 249],   w: { a: .18, b: .008, c: .5,  d: 0,  e: 0 },   g: [1, 1, 0, 0], label: 'AUTOMATIK' },
+    closed: { c: 105, col: [216, 103, 43],  w: { a: .16, b: .007, c: .45, d: 0,  e: 0 },   g: [1, 0, 1, 0], label: 'GESCHLOSSEN' },
+    open:   { c: 75,  col: [0, 215, 215],   w: { a: .2,  b: .009, c: .55, d: .2, e: 0 },   g: [0, 0, 0, 0], label: 'OFFEN' },
+    exit:   { c: 45,  col: [108, 108, 161], w: { a: .18, b: .01,  c: .6,  d: .4, e: .01 }, g: [1, 0, 0, 1], label: 'NUR AUSGANG' }
   };
-  const lerp = (a, b, u) => a + (b - a) * u;
-  const img = {};
-  for (const k of ['lock', 'autoarr', 'exitarr', 's_exit', 's_open', 's_closed', 's_auto']) { img[k] = new Image(); img[k].src = ORBIMG[k]; }
-  const mix = (a, b, u) => a.map((v, i) => Math.round(v + (b[i] - v) * u));
-  const rgba = (c, al = 1) => `rgba(${c[0]},${c[1]},${c[2]},${al})`;
+  const COMPS = [{ n: 1.15, s: 1, w: 1 }, { n: 2.3, s: 1.63, w: .35 }];
+  const LAYERS = [0, 1].map(a => ({ ph: a * 2.4, sg: a % 2 === 0 ? 1 : -1, off: .034 * (1 - a), amp: 1 - .15 * a }));
+
+  const mix = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
+  const rgba = (c, al = 1) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${al})`;
   const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const ease = u => .5 - .5 * Math.cos(Math.PI * cl(u));
-  const eout = u => 1 - Math.pow(1 - cl(u), 3);
+  const ou = (a, b, c) => { const s = cl((c - a) / (b - a)); return s * s * (3 - 2 * s); };
   const rad = d => d * Math.PI / 180;
-  const iconPos = m => { const a = rad(MODES[m].ic); return { x: 300.5 + S * 152 * Math.cos(a), y: 300.5 + S * 152 * Math.sin(a) }; };
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const cub = (x1, y1, x2, y2) => t => {
+    let lo = 0, hi = 1, m = 0; for (let k = 0; k < 30; k++) { m = (lo + hi) / 2; const x = 3 * (1 - m) * (1 - m) * m * x1 + 3 * (1 - m) * m * m * x2 + m * m * m; if (x < t) lo = m; else hi = m; }
+    return 3 * (1 - m) * (1 - m) * m * y1 + 3 * (1 - m) * m * m * y2 + m * m * m;
+  };
+  const cJR = cub(0, 0, .58, 1), cXG = cub(.2, .8, .2, 1);
+  const iconPos = m => { const a = rad(MODES[m].c); return { x: 300.5 + U * 192.5 * Math.cos(a), y: 300.5 + U * 192.5 * Math.sin(a) }; };
 
-  let cv, ctx, tint;
-  function init(canvas) {
-    cv = canvas; cv.width = 1202; cv.height = 1202; ctx = cv.getContext('2d');
-    tint = document.createElement('canvas');
+  // ---------- simulació (pas fix, determinista) ----------
+  const spring = x => ({ a: x, b: 0 });
+  const ka = (sp, target, k, c, dt) => { sp.b += (k * (target - sp.a) - c * sp.b) * dt; sp.a += sp.b * dt; };
+  function newState(m) {
+    const M = MODES[m];
+    return { r: m, s: { ...M.w }, CW: 0, cx: 0, cy: 10, db: 0, C8: spring(M.w.a), ax: spring(M.w.e), oV: spring(M.c), m8: spring(M.c),
+      dy: M.col.slice(), dx: 0, mx: M.g.slice(), mv: [0, 0, 0, 0], t: 0 };
   }
-  // glif emmascarat (blanc amb alfa) pintat amb un color
-  function glyph(key, cx, cy, w, h, col, al, rot = 0, sc = 1) {
-    const im = img[key]; if (!im.complete || !im.naturalWidth || al <= 0) return;
-    tint.width = im.naturalWidth; tint.height = im.naturalHeight;
-    const g = tint.getContext('2d'); g.clearRect(0, 0, tint.width, tint.height);
-    g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = rgba(col); g.fillRect(0, 0, tint.width, tint.height);
-    g.globalCompositeOperation = 'source-over';
-    ctx.save(); ctx.globalAlpha = al; ctx.translate(cx, cy); ctx.rotate(rad(rot)); ctx.scale(sc, sc);
-    ctx.drawImage(tint, -w / 2, -h / 2, w, h); ctx.restore();
+  function change(S, m) { S.ax.b += Math.sign(MODES[S.r].c - MODES[m].c) * .14; S.db = 1; S.r = m; S.cy = 0; }
+  function step(S, j) {
+    const T = MODES[S.r], s = S.s, o = 1 - Math.exp(-j * 2);
+    for (const k of 'abcde') s[k] += (T.w[k] - s[k]) * o;
+    S.CW += j * s.c * 1.5 * (1 + 1.6 * S.db); S.cx += j; S.cy += j; S.db *= Math.exp(-j * 1.1);
+    ka(S.C8, s.a, 14, 4, j); ka(S.ax, s.e, 10, 3, j); ka(S.oV, T.c, 170, 26.1, j); ka(S.m8, T.c, 26, 8.5, j);
+    for (let p = 0; p < 4; p++) { S.mv[p] += (230 * (T.g[p] - S.mx[p]) - 22 * S.mv[p]) * j; S.mx[p] += S.mv[p] * j; }
+    S.dy = mix(S.dy, T.col, 1 - Math.exp(-j * 3.5));
+    S.dx = 4 * (s.b * (1 + .35 * Math.sin(S.cx * 2 * Math.PI / 4.5)) + .022 * S.db);
   }
-  function ann(a0, a1, r0, r1) { ctx.beginPath(); ctx.arc(0, 0, r1, rad(a0), rad(a1)); ctx.arc(0, 0, r0, rad(a1), rad(a0), true); ctx.closePath(); }
-
-  // icona gran (marc + glif) · u = fase d'entrada 0..1, tt = temps en mode
-  function bigIcon(m, al, u, tt) {
-    if (al <= 0) return;
-    const sc = .9 + .1 * eout(u);
-    ctx.save(); ctx.globalAlpha = al; ctx.translate(0, -20); ctx.scale(sc, sc); ctx.translate(0, 20);
-    const x0 = -30.25, y0 = -50, w = 60.5, lw = 3;
-    ctx.strokeStyle = rgba(NAVY); ctx.lineWidth = lw; ctx.lineCap = 'butt';
-    ctx.beginPath();
-    ctx.moveTo(x0 + lw / 2, y0); ctx.lineTo(x0 + lw / 2, y0 + w - lw / 2); ctx.lineTo(x0 + w - lw / 2, y0 + w - lw / 2); ctx.lineTo(x0 + w - lw / 2, y0); ctx.stroke();
-    // vora superior: obert = només cantonades · la resta = 3 traços
-    let gap = 0;
-    if (m === 'exit') { const c = (tt % 3.2); gap = c > 2.1 && c < 2.9 ? Math.sin(Math.PI * (c - 2.1) / .8) : 0; }
-    const seg = m === 'open' ? [[0, .24], [.76, 1]] : [[0, .24], [.355, .5 - .07 * gap], [.5 + .07 * gap, .645], [.76, 1]];
-    ctx.beginPath();
-    for (const [a, b] of seg) { if (b - a > .005) { ctx.moveTo(x0 + a * w, y0 + lw / 2); ctx.lineTo(x0 + b * w, y0 + lw / 2); } }
-    ctx.stroke();
-    if (m === 'closed') glyph('lock', 0, -20.5, 28, 33, NAVY, 1);
-    if (m === 'auto') {
-      const b = Math.sin(tt * 2.2) * .8;
-      glyph('autoarr', 0, -18.5 + b * 0, 40, 40, NAVY, 1);
+  let SIM = null, SIMKEY = '';
+  function stateAt(t, tl) {
+    const key = JSON.stringify(tl), DT = 1 / 240;
+    if (!SIM || SIMKEY !== key || t < SIM.t) { SIM = newState(tl[0].m); SIMKEY = key; SIM.ev = 1; }
+    while (SIM.t < t - 1e-9) {
+      while (SIM.ev < tl.length && tl[SIM.ev].t <= SIM.t) { change(SIM, tl[SIM.ev].m); SIM.ev++; }
+      const j = Math.min(DT, t - SIM.t); step(SIM, j); SIM.t += j;
     }
-    if (m === 'exit') {
-      // la fletxa reposa, surt cap amunt per l'obertura i torna a entrar per sota
-      const c = tt % 3.2; let dy = 0, a = 1;
-      if (c > 2.1 && c < 2.6) { const k = (c - 2.1) / .5; dy = -26 * ease(k); a = 1 - cl(k * 1.3); }
-      else if (c >= 2.6 && c < 3.2) { const k = (c - 2.6) / .6; dy = 10 * (1 - eout(k)); a = eout(k); }
-      ctx.save(); ctx.beginPath(); ctx.rect(x0 - 10, y0 - 30, w + 20, w + 30); ctx.clip();
-      glyph('exitarr', 0, -19.5 + dy, 27, 28, NAVY, a); ctx.restore();
-    }
-    ctx.restore();
+    return SIM;
   }
 
-  // ones: nivell (y del mar), amplitud, temps
-  function wavePath(level, amp, t, ph, W, burst) {
-    ctx.beginPath(); ctx.moveTo(-R - 2, R + 2);
-    for (let x = -R - 2; x <= R + 2; x += 2) {
-      const y = level + (W.tilt + W.rock * Math.sin(t * 1.25 + ph * .8)) * x
-        + amp * (Math.sin(x * W.k + t * W.sp + ph) * .6 + Math.sin(x * W.k * 2.3 - t * W.sp * .7 + ph * 1.7) * .4)
-        - burst * Math.pow(.5 + .5 * Math.sin(x * .045 + t * 6 + ph * 2.3), 2.2);   // pics alts i estrets en canviar de mode
-      ctx.lineTo(x, y);
-    }
-    ctx.lineTo(R + 2, R + 2); ctx.closePath();
+  // ---------- dibuix ----------
+  let cv, ctx;
+  function init(canvas) { cv = canvas; cv.width = 1202; cv.height = 1202; ctx = cv.getContext('2d'); }
+  const PX = 2 * U;
+  const blur = sg => { ctx.filter = `blur(${sg * PX}px)`; };
+  function sweep(a, b, c) {
+    const g = ctx.createConicGradient(rad(a), CX, CY), st = [0, .16, .34, .5, .66, .84, 1], cs = [b, c, c, b, c, c, b];
+    st.forEach((s, i) => g.addColorStop(s, cs[i])); return g;
+  }
+  function radial(r, cols, stops) { const g = ctx.createRadialGradient(CX, CY, 0, CX, CY, r); cols.forEach((c, i) => g.addColorStop(stops[i], c)); return g; }
+  function annulus(a0, a1, r0, r1) { ctx.beginPath(); ctx.arc(CX, CY, r1, rad(a0), rad(a1)); ctx.arc(CX, CY, r0, rad(a1), rad(a0), true); ctx.closePath(); }
+  const ring = (r, w) => { ctx.lineWidth = w; ctx.beginPath(); ctx.arc(CX, CY, r, 0, 2 * Math.PI); ctx.stroke(); };
+
+  const P = s => new Path2D(s.replace(/-?\d*\.?\d+/g, v => (parseFloat(v) - 16).toFixed(4)));
+  const UPA = P('M13.1588 16.6433V13.5939L12.0593 14.6807C11.9303 14.8011 11.7822 14.8591 11.6149 14.8549C11.4477 14.8507 11.3045 14.789 11.1852 14.6697C11.0552 14.5397 10.9936 14.3897 11.0005 14.2197C11.0075 14.0498 11.0684 13.9072 11.1834 13.7921L13.2562 11.7321C13.4065 11.5819 13.5842 11.5067 13.7894 11.5067C13.9944 11.5067 14.1714 11.5819 14.3206 11.7321L16.3808 13.7921C16.5012 13.9125 16.5614 14.0585 16.5614 14.2301C16.5614 14.4016 16.5017 14.5469 16.3825 14.6662C16.2524 14.7963 16.1024 14.86 15.9325 14.8573C15.7625 14.8547 15.62 14.7958 15.5049 14.6807L14.4054 13.5939V16.6433C14.4054 16.8199 14.3457 16.968 14.2263 17.0875C14.107 17.2069 13.959 17.2666 13.7823 17.2666C13.6057 17.2666 13.4576 17.2069 13.3381 17.0875C13.2186 16.968 13.1588 16.8199 13.1588 16.6433Z');
+  const DNA = P('M16.4951 18.1903L17.5946 19.2771V16.2278C17.5946 16.0512 17.6543 15.9031 17.7737 15.7836C17.893 15.6642 18.041 15.6045 18.2177 15.6045C18.3943 15.6045 18.5424 15.6642 18.6619 15.7836C18.7814 15.9031 18.8412 16.0512 18.8412 16.2278V19.2771L19.9407 18.1903C20.0697 18.07 20.2178 18.0119 20.3851 18.0162C20.5523 18.0204 20.6955 18.0821 20.8148 18.2013C20.9448 18.3314 21.0064 18.4814 20.9995 18.6513C20.9925 18.8213 20.9316 18.9638 20.8166 19.0789L18.7564 21.1518C18.6063 21.302 18.4287 21.377 18.2235 21.377C18.0184 21.377 17.8412 21.302 17.6921 21.1518L15.6192 19.0789C15.4988 18.9586 15.4386 18.8126 15.4386 18.641C15.4386 18.4695 15.4983 18.3241 15.6175 18.2049C15.7476 18.0748 15.8976 18.0111 16.0675 18.0137C16.2375 18.0163 16.38 18.0752 16.4951 18.1903Z');
+  const EXA = P('M15.3166 18.6521V15.2282L14.1264 16.4185C14.0037 16.5431 13.8476 16.6054 13.6581 16.6054C13.4686 16.6054 13.3115 16.5431 13.1869 16.4185C13.0623 16.294 13 16.1389 13 15.9531C13 15.7675 13.0623 15.6124 13.1869 15.4878L15.4309 13.2438C15.5934 13.0813 15.7831 13 15.9999 13C16.2169 13 16.4066 13.0813 16.5691 13.2438L18.8131 15.4792C18.9377 15.6019 19 15.758 19 15.9475C19 16.137 18.9377 16.294 18.8131 16.4185C18.6885 16.5431 18.532 16.6068 18.3435 16.6096C18.1549 16.6126 17.9982 16.5518 17.8736 16.4272L16.6746 15.2282V18.6435C16.6746 18.8371 16.6087 18.9994 16.4767 19.1304C16.3446 19.2613 16.1829 19.3268 15.9916 19.3268C15.8004 19.3268 15.6401 19.2622 15.5107 19.1329C15.3813 19.0035 15.3166 18.8432 15.3166 18.6521Z');
+  const LOCK = (() => { const p = new Path2D(); p.roundRect(-3, -1.4, 6, 5.2, .72); p.arc(0, 1.2, .7, 0, 2 * Math.PI); return p; })();
+
+  function acd(f) {
+    const p = f - .8; let r = 0, q = 0;
+    if (p > 0 && p < 4) { const s = (p / 2) % 1, fn = (a, b) => s < a || s > b ? 0 : Math.pow(Math.sin(Math.PI * (s - a) / (b - a)), 2); r = fn(0, .5); q = fn(.5, 1); }
+    return { a: ou(0, .35, r), b: q, c: r };
+  }
+  function acn(a) {
+    if (a >= 2.6) { const s = ou(0, .16, (a - 2.6) / 2.6); return { a: s, b: 0, c: 2.5 * (1 - s) }; }
+    const r = a / 2.6, q = ou(0, .16, r), p = ou(.46, .82, r);
+    return { a: q * (1 - ou(.66, .82, r)), b: ou(.38, .52, r) * (1 - ou(.8, .94, r)), c: 2.5 * (1 - q) - 12 * p * p };
+  }
+  function withAlpha(b, col, fn) {
+    const q = cl(b); if (q < .02) return;
+    ctx.save(); ctx.scale(.6 + .4 * b, .6 + .4 * b); ctx.fillStyle = rgba(col, q); ctx.strokeStyle = rgba(col, q); fn(); ctx.restore();
+  }
+  function glyph(g, c, col, e, f) {
+    const s = 10 - c / 2;
+    ctx.strokeStyle = rgba(col); ctx.lineWidth = c; ctx.lineJoin = 'miter'; ctx.lineCap = 'butt';
+    ctx.beginPath(); ctx.moveTo(5, -s); ctx.lineTo(s, -s); ctx.lineTo(s, s); ctx.lineTo(-s, s); ctx.lineTo(-s, -s); ctx.lineTo(-5, -s); ctx.stroke();
+    const o = Math.max(cl(g[3]) * e * acn(f).b, cl(g[1]) * e * acd(f).a), n = 1 - cl(g[0]), m = 3 * (1 - n) * (1 - o);
+    if (m > .06) { const l = 3 + 2 * n; ctx.fillStyle = rgba(col); ctx.fillRect(l - m, -10, m, c); ctx.fillRect(-l, -10, m, c); }
+    const A = acd(f);
+    withAlpha(g[1], col, () => { ctx.save(); ctx.translate(0, -1.1 * A.c * e); ctx.fill(UPA); ctx.restore(); ctx.save(); ctx.translate(0, 1.1 * A.b * e); ctx.fill(DNA); ctx.restore(); });
+    withAlpha(g[2], col, () => {
+      ctx.fill(LOCK, 'evenodd');
+      const sh = 2.6 * (1 - g[2]), r = -3.4 - sh + 1.5;
+      ctx.lineWidth = .6; ctx.beginPath(); ctx.moveTo(-1.5, -1.2 - Math.max(0, sh - .3)); ctx.lineTo(-1.5, r); ctx.arc(0, r, 1.5, Math.PI, 0); ctx.lineTo(1.5, -1.2); ctx.stroke();
+    });
+    const N = acn(e ? f : 99), rr = g[3], q = 1 - rr * (1 - N.a);
+    if (q >= .01) withAlpha(rr, col, () => { ctx.save(); ctx.translate(0, rr * N.c * e); ctx.globalAlpha *= q; ctx.fill(EXA); ctx.restore(); });
   }
 
-  /* timeline: [{t, m}] ordenat · el primer és l'estat inicial */
+  function waveY(S, x, li) {
+    const L = LAYERS[li], i0 = S.s.d, h = Math.abs(i0), g = 1 - h, r = (i0 === 0 ? 1 : Math.sign(i0)) * L.sg;
+    let q = 0;
+    for (const o of COMPS) { const m = o.n * Math.PI * 2 * x + L.ph * o.n, l = o.s * S.CW * L.sg; q += o.w * (g * Math.sin(m) * Math.cos(l) + h * Math.sin(m - r * l)); }
+    const v = S.C8.a + L.off + S.dx * L.amp * q + S.ax.a * (x - .5) + .005 * Math.sin(S.cx * 2 * Math.PI / 4.5);
+    return CY - 136 + 272 * (1 - v);
+  }
+
   function draw(t, timeline) {
-    let i = 0; while (i + 1 < timeline.length && t >= timeline[i + 1].t) i++;
-    const cur = timeline[i], prev = timeline[Math.max(0, i - 1)];
-    const dt = i > 0 ? t - cur.t : 99;
-    const cu = ease(dt / .5);                         // fosa de color
-    const C = mix(MODES[prev.m].c, MODES[cur.m].c, i > 0 ? cu : 1);
-    ctx.setTransform(2 * S, 0, 0, 2 * S, 601, 601);
-    ctx.clearRect(-260, -260, 520, 520);
+    const S = stateAt(t, timeline), dy = S.dy, n3 = S.m8.a + 7 * Math.sin(S.cx * .5);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.clearRect(0, 0, 1202, 1202);
+    ctx.setTransform(PX, 0, 0, PX, 601 - PX * CX, 601 - PX * CY);
 
-    // resplendor exterior
-    const gl = ctx.createRadialGradient(0, -14, R * .95, 0, -14, R * 1.22);
-    gl.addColorStop(0, rgba(C, .32)); gl.addColorStop(.35, rgba(mix(C, WHITE, .3), .12)); gl.addColorStop(1, rgba(C, 0));
-    /* halo com a Figma: vora lluminosa difuminada + dispersió exterior molt suau */
-    ctx.save(); ctx.globalAlpha = .65; ctx.shadowColor = rgba(C, .9); ctx.shadowBlur = 14 * 2 * S;
-    ctx.shadowOffsetX = 4000; ctx.strokeStyle = rgba(C); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(-4000 / (2 * S), 0, R + 6, 0, 7); ctx.stroke(); ctx.restore();
+    ctx.save(); annulus(29, 151, 161, 224);
+    ctx.fillStyle = radial(224, [rgba(mix(dy, WHITE, .86)), rgba(mix(dy, WHITE, .92))], [.72, 1]); ctx.fill(); ctx.clip();
+    const m = S.oV.a, vel = S.oV.b, l = Math.min(9, Math.abs(vel) * .02), k = Math.sign(vel) * l * .5;
+    annulus(m - 16 - l / 2 + k, m + 16 + l / 2 + k, 161, 224);
+    ctx.fillStyle = radial(224, [rgba(mix(dy, BLACK, .06)), rgba(dy)], [.72, 1]); ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(CX, CY, 160, 0, 2 * Math.PI); ctx.fill();
+    ctx.save(); blur(12); ctx.strokeStyle = sweep(n3, rgba(dy, .8), rgba(dy, .28)); ring(140, 14); ctx.restore();
 
-    // pista de l'arc i segment seleccionat (llisca d'un segment a l'altre)
-    ann(29, 151, RI, RO); ctx.fillStyle = rgba(mix(C, WHITE, .88)); ctx.fill();
-    const A = MODES[cur.m], P = MODES[prev.m], su = i > 0 ? ease(dt / .45) : 1;
-    const a0 = P.a0 + (A.a0 - P.a0) * su, a1 = P.a1 + (A.a1 - P.a1) * su;
-    ann(a0, a1, RI, RO); ctx.fillStyle = rgba(C); ctx.fill();
-
-    // halo blanc entre l'esfera i l'arc
-    const hw = ctx.createRadialGradient(0, 0, R, 0, 0, RI + 6);
-    hw.addColorStop(0, 'rgba(255,255,255,1)'); hw.addColorStop(.7, 'rgba(255,255,255,.85)'); hw.addColorStop(1, 'rgba(255,255,255,0)');
-    
-    // icones petites
-    for (const m of ORDER) {
-      const a = rad(MODES[m].ic), x = 152 * Math.cos(a), y = 152 * Math.sin(a);
-      const on = m === cur.m ? su : (m === prev.m && i > 0 ? 1 - su : 0);
-      const col = mix(NAVY, WHITE, on);
-      glyph('s_' + m, x, y, 36, 36, col, 1, 0, 1 + .3 * on);
+    for (const id of ORDER) {
+      const M = MODES[id], nn = Math.max(0, 1 - Math.abs(M.c - S.oV.a) / 25.6), a = rad(M.c);
+      ctx.save(); ctx.translate(CX + 192.5 * Math.cos(a), CY + 192.5 * Math.sin(a)); ctx.rotate(rad(M.c - 90));
+      const sc = 1 + .3 * cJR(nn); ctx.scale(sc, sc);
+      glyph(M.g, 1.1 + .25 * nn, mix(NAVY, WHITE, nn), 0, 0); ctx.restore();
     }
 
-    // esfera
-    ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.clip();
-    const sg = ctx.createRadialGradient(0, -12, 0, 0, 0, R);
-    sg.addColorStop(0, '#fff'); sg.addColorStop(.62, rgba(mix(C, WHITE, .965))); sg.addColorStop(.86, rgba(mix(C, WHITE, .84))); sg.addColorStop(1, rgba(mix(C, WHITE, .62)));
-    ctx.fillStyle = sg; ctx.fillRect(-R, -R, 2 * R, 2 * R);
-    // ones: onada de canvi (puja i es reassenta) + moviment continu
-    // paràmetres d'ona del mode (fosa cap al nou) + esclat de pics en canviar
-    const wu = i > 0 ? ease(dt / .7) : 1, W0 = WV[prev.m], W1 = WV[cur.m];
-    const W = {}; for (const key in W1) W[key] = lerp(W0[key], W1[key], wu);
-    const burst = i > 0 ? 26 * eout(dt / .12) * Math.exp(-Math.max(0, dt - .12) / .28) : 0;
-    const amp = W.amp, lv = W.lv;
-    const bk = ctx.createLinearGradient(0, lv - 12, 0, R);
-    bk.addColorStop(0, rgba(mix(C, WHITE, .72), .75)); bk.addColorStop(1, rgba(mix(C, WHITE, .5), .8));
-    wavePath(lv - 7, amp * 1.2, t, 2.4, W, burst * .8); ctx.fillStyle = bk; ctx.fill();
-    const fr = ctx.createLinearGradient(0, lv - 6, 0, R);
-    fr.addColorStop(0, rgba(mix(C, WHITE, .5), .85)); fr.addColorStop(1, rgba(mix(C, WHITE, .12), .95));
-    wavePath(lv, amp, t, 0, W, burst); ctx.fillStyle = fr; ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, 136, 0, 2 * Math.PI); ctx.clip();
+    ctx.fillStyle = radial(136, ['#fff', rgba(mix(dy, WHITE, .95)), rgba(mix(dy, WHITE, .85))], [0, .72, 1]); ctx.fillRect(CX - 136, CY - 136, 272, 272);
+    let last = null;
+    for (let d = 0; d < 2; d++) {
+      const ys = []; for (let b = 0; b <= 120; b++) ys.push(waveY(S, b / 120, d));
+      const top = Math.min(...ys);
+      ctx.beginPath(); ctx.moveTo(CX - 136, CY + 136);
+      for (let b = 0; b <= 120; b++) ctx.lineTo(CX - 136 + b / 120 * 272, ys[b]);
+      ctx.lineTo(CX + 136, CY + 136); ctx.closePath();
+      const gr = ctx.createLinearGradient(0, top, 0, CY + 136);
+      gr.addColorStop(0, rgba(mix(dy, WHITE, lerp(.62, .45, d)), lerp(.55, .8, d)));
+      gr.addColorStop(1, rgba(mix(dy, WHITE, lerp(.4, .25, d)), lerp(.6, .85, d)));
+      ctx.fillStyle = gr; ctx.fill(); last = ys;
+    }
+    ctx.beginPath(); ctx.moveTo(CX - 136, last[0]); for (let b = 1; b <= 120; b++) ctx.lineTo(CX - 136 + b / 120 * 272, last[b]);
+    const cr = ctx.createLinearGradient(CX - 136, 0, CX + 136, 0), lc = mix(dy, WHITE, .6);
+    cr.addColorStop(.1, rgba(lc, 0)); cr.addColorStop(.5, rgba(lc, .35)); cr.addColorStop(.9, rgba(lc, 0));
+    ctx.strokeStyle = cr; ctx.lineWidth = 1; ctx.stroke();
+    ctx.save(); blur(14); ctx.strokeStyle = sweep(n3, rgba(dy, .55), rgba(dy, .14)); ring(136, 34); ctx.restore();
     ctx.restore();
-    // vora de l'esfera
-    const rg = ctx.createLinearGradient(0, -R, 0, R);
-    rg.addColorStop(0, rgba(mix(C, WHITE, .1))); rg.addColorStop(.5, rgba(mix(C, WHITE, .42))); rg.addColorStop(1, rgba(mix(C, WHITE, .3)));
-    ctx.save(); ctx.shadowColor = rgba(C, .85); ctx.shadowBlur = 6 * 2 * S;
-    ctx.strokeStyle = rg; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(0, 0, R - 1.6, 0, 7); ctx.stroke(); ctx.restore();
 
-    // icona gran + textos (fosa creuada, l'entrant puja lleugerament)
-    const outA = i > 0 ? 1 - ease(dt / .25) : 0, inU = i > 0 ? cl((dt - .12) / .35) : 1;
-    if (i > 0) bigIcon(prev.m, outA, 1, t - prev.t);
-    bigIcon(cur.m, ease(inU), inU, Math.max(0, dt));
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = rgba(NAVY);
-    const txt = (m, al, oy) => {
-      if (al <= 0) return; ctx.save(); ctx.globalAlpha = al;
-      ctx.font = `500 ${16 / S}px Raleway`; ctx.fillText('MODUS', 0, 41 + oy);
-      ctx.font = `700 ${20.5 / S}px Raleway`; ctx.fillText(MODES[m].label, 0, 61 + oy); ctx.restore();
+    const f = mix(dy, BLACK, .08), g = mix(dy, WHITE, .45);
+    ctx.strokeStyle = sweep(n3, rgba(f), rgba(g)); ring(136, 3);
+    ctx.save(); blur(4); ctx.strokeStyle = sweep(n3, rgba(f, .75), rgba(f, 0)); ring(136, 5); ctx.restore();
+
+    const ev = timeline.filter(e => e.t <= t), cur = ev[ev.length - 1], prev = ev.length > 1 ? ev[ev.length - 2] : null;
+    const u = prev ? cl((t - cur.t) / .35) : 1, inA = cXG(u), outA = prev ? 1 - cXG(u) : 0;
+    ctx.save(); ctx.translate(CX, CY - 22.6); ctx.scale(122 / 32, 122 / 32); glyph(S.mx, 1, NAVY, 1, S.cy); ctx.restore();
+    const txt = (id, al) => {
+      if (al <= 0) return; const sc = .97 + .03 * al;
+      ctx.save(); ctx.globalAlpha = al; ctx.translate(CX, CY + 63); ctx.scale(sc, sc); ctx.textAlign = 'center'; ctx.fillStyle = rgba(NAVY);
+      ctx.letterSpacing = '.5px'; ctx.font = '400 15px Raleway'; ctx.fillText('MODUS', 0, -12);
+      ctx.font = '600 24px Raleway'; ctx.fillText(MODES[id].label, 0, 14); ctx.restore();
     };
-    if (i > 0) txt(prev.m, outA, -4 * (1 - outA));
-    txt(cur.m, ease(inU), 5 * (1 - eout(inU)));
+    if (prev) txt(prev.m, outA);
+    txt(cur.m, inA);
   }
   return { init, draw, iconPos };
 })();
