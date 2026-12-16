@@ -1802,6 +1802,14 @@ body>.book{right:var(--m,32px)!important}
   #inst#inst.appv .frame .m9,#inst#inst.appv .frame .m9 video,#inst#inst.appv .frame .m9 img,#inst#inst.appv .frame .m9 canvas{-webkit-mask-image:none!important;mask-image:none!important}
   #inst .appwrap,#inst #apside{margin-left:var(--ish,0px)!important;transition:opacity .8s ease .2s,scale 1s var(--door) .2s,visibility 0s,margin-left .9s var(--door)}
 }
+
+/* 16-XII: AI · Predicting (escriptori) — porta ben visible al fons i mòbil més gran a la dreta, sobre la card 03 */
+@media (min-width:560px) and (min-aspect-ratio:21/20){
+  #ai#ai#ai#ai.ph .frame .m9 img,#ai#ai#ai#ai.ph .frame .aiw img{opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important;filter:none!important}
+  #ai#ai#ai#ai.ph .frame,#ai#ai#ai#ai.ph .edgefill{filter:none!important;opacity:1!important}
+  #ai#ai#ai.ph .aiph{translate:var(--phx,0px) var(--phy,0px)!important;scale:var(--phs,1)!important;transform-origin:50% 0!important}
+  #ai#ai .aiph{transition:translate .9s cubic-bezier(.3,0,.2,1),scale .9s cubic-bezier(.3,0,.2,1),opacity .6s ease!important}
+}
 </style>
 </head>
 <body>
@@ -2676,5 +2684,14 @@ function fit(){ if(!MQ.matches){ I.style.removeProperty("--ish"); return; } cons
   const rg=document.createRange(); rg.selectNodeContents(h); const tr=rg.getBoundingClientRect();
   const z=parseFloat(getComputedStyle(a).zoom)||1; const bk=document.querySelector("a.book"); const tgt=bk&&bk.getBoundingClientRect().width?bk.getBoundingClientRect().right:(innerWidth-m); /* alineat amb el botó Contact */ let want=cur+(tgt-ar.right)/z; const minL=cur+(tr.right+40-wr.left)/z; want=Math.max(want,Math.min(minL,want)); want=Math.max(0,Math.round(want));
   if(Math.abs(want-cur)>1) I.style.setProperty("--ish",want+"px"); }
-addEventListener("resize",()=>setTimeout(fit,150)); new MutationObserver(()=>setTimeout(fit,60)).observe(I,{attributes:true,attributeFilter:["class"]}); setInterval(fit,1000); fit();})();</script></body>
+addEventListener("resize",()=>setTimeout(fit,150)); new MutationObserver(()=>setTimeout(fit,60)).observe(I,{attributes:true,attributeFilter:["class"]}); setInterval(fit,1000); fit();})();</script><script>/* 16-XII: AI · Predicting — col·locació del mòbil (escriptori) */
+(()=>{const A=document.getElementById("ai");if(!A)return;const MQ=matchMedia("(min-width:560px) and (min-aspect-ratio:21/20)");
+function fit(){ if(!MQ.matches) return; const ph=A.querySelector(".aiph"), cs=[...A.querySelectorAll(".stack .card")], nav=document.querySelector("header.top"); if(!ph||cs.length<3) return;
+  const cx=+(A.style.getPropertyValue("--phx").replace("px",""))||0, cy=+(A.style.getPropertyValue("--phy").replace("px",""))||0, sc=+A.style.getPropertyValue("--phs")||1;
+  const z=parseFloat(getComputedStyle(ph).zoom)||1; const r=ph.getBoundingClientRect(); if(!r.height) return; const w0=r.width/sc, h0=r.height/sc, l0=r.left+(r.width-w0)/2-cx*z, t0=r.top-cy*z;
+  const c3=cs[2].getBoundingClientRect(), top=(nav?nav.getBoundingClientRect().bottom:80)+18, bot=Math.min(...cs.map(c=>c.getBoundingClientRect().top))-26;
+  /* la card 02 activa és més alta: es fa servir la 03 com a base */ const base=c3.top-26;
+  const s=Math.max(.8,Math.min(1.6,(base-top)/h0)); const nx=(c3.left+c3.width/2)-(l0+w0/2), ny=top-t0;
+  const q=v=>Math.round(v); const vx=nx/z, vy=ny/z; if(Math.abs(vx-cx)>1||Math.abs(vy-cy)>1||Math.abs(s-sc)>.01){ A.style.setProperty("--phx",q(vx)+"px"); A.style.setProperty("--phy",q(vy)+"px"); A.style.setProperty("--phs",s.toFixed(3)); } }
+addEventListener("resize",()=>setTimeout(fit,150)); setInterval(fit,800); fit();})();</script></body>
 </html>
