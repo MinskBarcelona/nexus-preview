@@ -3485,7 +3485,7 @@ function layout(k){ // coloca el panel centrado en la zona del producto
   fill(k); const s=detail.style; s.transition="none"; s.transform="none"; s.left="80px"; s.width="920px"; s.height="auto"; s.top="0px";
   if(page==="tech"&&document.body.classList.contains("mob")){ /* 16-XII: card compacta a baix amb scroll intern; el motor queda visible */
     const sr=stage.getBoundingClientRect(), K=sr.width/1080||1, hv=document.querySelector("#m-ui .holder"), vb=hv?hv.clientHeight/K:1800;
-    const h0=detail.offsetHeight, mx=Math.round(Math.max(430,vb*.29)), hh=Math.min(h0,mx), sc=h0>mx+4; detail.classList.toggle("scr",sc);
+    { const i0=detail.querySelector(".in"); if(i0) i0.style.height=""; } detail.classList.remove("scr"); /* 16-XII: mesura sempre sense l'alçada anterior */ const h0=detail.offsetHeight, mx=Math.round(Math.max(430,vb*.29)), hh=Math.min(h0,mx), sc=h0>mx+4; detail.classList.toggle("scr",sc);
     const inn=detail.querySelector(".in"); if(inn){ const cs=getComputedStyle(detail); inn.style.height=sc?(hh-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))+"px":""; inn.scrollTop=0; }
     const ft=document.getElementById("mft"), fr=ft?ft.getBoundingClientRect():null, fh=fr?Math.max(0,(innerHeight-fr.top)/K):0, top=Math.round(vb-fh-hh-40); /* 16-XII: només resta el peu si és visible */
     const f={x:80,y:Math.max(680,top),w:920,h:hh}; box(f); return f; }
@@ -3945,12 +3945,15 @@ window.__stRun=run; addEventListener('resize',kick); setInterval(run,500); run()
   N.addEventListener("click",e=>{ e.stopPropagation(); const a=c.get(); if(a<c.n-1) c.go(a+1); });
   setInterval(upd,250); window.addEventListener("resize",upd); });
 })();
-</script><script>/* 16-XII: scroll tàctil manual de la card de Technology; en arribar al final continua amb la pàgina */
+</script><script>/* 16-XII: scroll tàctil manual de la card de Technology. Només passa a la pàgina si el gest comença amb la card ja al final (o a l'inici) */
 (()=>{const d=document.getElementById("detail");if(!d)return;const i=d.querySelector(".in");if(!i)return;const H=()=>document.querySelector("#m-ui .holder");
-let y0=null,s0=0,h0=0,v=0,lt=0,ly=0,raf=0,k=1;
-const apply=tot=>{const mx=i.scrollHeight-i.clientHeight,c=Math.max(0,Math.min(mx,tot));i.scrollTop=c;const h=H();if(h)h.scrollTop=h0+(tot-c)*k;};
-i.addEventListener("touchstart",e=>{if(!d.classList.contains("scr"))return;cancelAnimationFrame(raf);y0=e.touches[0].clientY;ly=y0;lt=performance.now();s0=i.scrollTop;const h=H();h0=h?h.scrollTop:0;k=d.getBoundingClientRect().height/d.offsetHeight||1;v=0;},{passive:true});
-i.addEventListener("touchmove",e=>{if(y0===null)return;const y=e.touches[0].clientY,now=performance.now();apply(s0+(y0-y)/k);v=((ly-y)/k)/Math.max(1,now-lt);ly=y;lt=now;e.preventDefault();e.stopPropagation();},{passive:false});
+let y0=null,s0=0,h0=0,v=0,lt=0,ly=0,raf=0,k=1,chain=0;
+const mxOf=()=>Math.max(0,i.scrollHeight-i.clientHeight);
+const apply=tot=>{const mx=mxOf(),c=Math.max(0,Math.min(mx,tot));i.scrollTop=c;const h=H();if(h&&chain&&((chain>0&&tot>mx)||(chain<0&&tot<0)))h.scrollTop=h0+(tot-c)*k;};
+i.addEventListener("touchstart",e=>{if(mxOf()<2)return;cancelAnimationFrame(raf);y0=e.touches[0].clientY;ly=y0;lt=performance.now();s0=i.scrollTop;const h=H();h0=h?h.scrollTop:0;k=d.getBoundingClientRect().height/d.offsetHeight||1;v=0;
+  const mx=mxOf();chain=(s0>=mx-2)?1:(s0<=1?-1:0);},{passive:true});
+i.addEventListener("touchmove",e=>{if(y0===null)return;const y=e.touches[0].clientY,now=performance.now(),dy=(y0-y)/k;
+  if((chain>0&&dy<0)||(chain<0&&dy>0)) chain=0; apply(s0+dy);v=((ly-y)/k)/Math.max(1,now-lt);ly=y;lt=now;e.preventDefault();e.stopPropagation();},{passive:false});
 i.addEventListener("touchend",()=>{if(y0===null)return;let tot=s0+(y0-ly)/k;y0=null;const step=()=>{if(Math.abs(v)<.02)return;tot+=v*16;v*=.94;apply(tot);raf=requestAnimationFrame(step);};step();});
 })();</script></body>
 </html>
