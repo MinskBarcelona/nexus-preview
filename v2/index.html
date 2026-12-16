@@ -1805,10 +1805,17 @@ body>.book{right:var(--m,32px)!important}
 
 /* 16-XII: AI · Predicting (escriptori) — porta ben visible al fons i mòbil més gran a la dreta, sobre la card 03 */
 @media (min-width:560px) and (min-aspect-ratio:21/20){
-  #ai#ai#ai#ai.ph .frame .m9 img,#ai#ai#ai#ai.ph .frame .aiw img{opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important;filter:none!important}
+  #ai#ai#ai#ai.ph .frame .m9 img,#ai#ai#ai#ai.ph .frame .aiw img{opacity:1!important;filter:none!important}
   #ai#ai#ai#ai.ph .frame,#ai#ai#ai#ai.ph .edgefill{filter:none!important;opacity:1!important}
   #ai#ai#ai.ph .aiph{translate:var(--phx,0px) var(--phy,0px)!important;scale:var(--phs,1)!important;transform-origin:50% 0!important}
   #ai#ai .aiph{transition:translate .9s cubic-bezier(.3,0,.2,1),scale .9s cubic-bezier(.3,0,.2,1),opacity .6s ease!important}
+}
+
+@media (min-width:560px) and (min-aspect-ratio:21/20){
+  /* 16-XII: Predicting — la porta del fons igual que a Installation (mateixa mida i posició) */
+  #ai .phdoor{position:absolute;left:50%;top:-3.2svh;width:calc(100svh * 16 / 9);height:100svh;translate:-50% 0;background:url(assets/inst1010-poster.jpg) center/cover no-repeat;opacity:0;pointer-events:none;z-index:0;transition:opacity .8s ease}
+  #ai.ph .phdoor{opacity:1}
+  #ai#ai#ai#ai.ph .frame,#ai#ai#ai#ai.ph .ovf{opacity:0!important;transition:opacity .6s ease}
 }
 </style>
 </head>
@@ -1992,7 +1999,7 @@ body>.book{right:var(--m,32px)!important}
       <img src="../web/assets/ai-poster.jpg" alt="" width="1080" height="1920" loading="lazy">
       <video id="v-ai" muted playsinline loop preload="none" data-lazy><source data-src="../web/assets/ai.webm" type="video/webm"><source data-src="../web/assets/ai.mp4" type="video/mp4"></video>
       <video id="v-aic" class="alt" muted playsinline loop preload="none" data-lazy><source data-src="../web/assets/aic.webm" type="video/webm"><source data-src="../web/assets/aic.mp4" type="video/mp4"></video>
-    </div><div class="m9 w169 aiw" aria-hidden="true"><img src="../web/assets/ai169w-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw" muted playsinline loop preload="none" data-lazy><source data-src="../web/assets/ai169w.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas><svg class="aibeam" viewBox="0 -200 1280 1240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aibA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".95"/><stop offset=".45" stop-color="#6C7DFF" stop-opacity=".55"/><stop offset="1" stop-color="#4256F9" stop-opacity=".22"/></linearGradient><radialGradient id="aibAs"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".8"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></radialGradient></defs><g class="bg0" opacity="0"><polygon class="bcone" points="0,0 0,0 0,0" fill="url(#aibA)"/><ellipse class="bspot" cx="0" cy="0" rx="0" ry="0" fill="url(#aibAs)"/><rect class="bsen" x="0" y="0" width="44" height="7" rx="3" fill="#AEB8FF"/></g></svg></div><div class="m9 w169 aiw aiw1" aria-hidden="true"><img src="../web/assets/ai30w-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw1" muted playsinline loop preload="none" data-lazy><source data-src="../web/assets/ai30w.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas><svg class="aibeam" viewBox="0 -200 1280 1240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aibB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".95"/><stop offset=".45" stop-color="#6C7DFF" stop-opacity=".55"/><stop offset="1" stop-color="#4256F9" stop-opacity=".22"/></linearGradient><radialGradient id="aibBs"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".8"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></radialGradient></defs><g class="bg0" opacity="0"><polygon class="bcone" points="0,0 0,0 0,0" fill="url(#aibB)"/><ellipse class="bspot" cx="0" cy="0" rx="0" ry="0" fill="url(#aibBs)"/><rect class="bsen" x="0" y="0" width="44" height="7" rx="3" fill="#AEB8FF"/></g></svg></div></div><div class="size"></div></div>
+    </div><div class="m9 w169 aiw" aria-hidden="true"><img src="../web/assets/ai169w-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw" muted playsinline loop preload="none" data-lazy><source data-src="../web/assets/ai169w.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas><svg class="aibeam" viewBox="0 -200 1280 1240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aibA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".95"/><stop offset=".45" stop-color="#6C7DFF" stop-opacity=".55"/><stop offset="1" stop-color="#4256F9" stop-opacity=".22"/></linearGradient><radialGradient id="aibAs"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".8"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></radialGradient></defs><g class="bg0" opacity="0"><polygon class="bcone" points="0,0 0,0 0,0" fill="url(#aibA)"/><ellipse class="bspot" cx="0" cy="0" rx="0" ry="0" fill="url(#aibAs)"/><rect class="bsen" x="0" y="0" width="58" height="7" rx="3" fill="#AEB8FF"/></g></svg></div><div class="m9 w169 aiw aiw1" aria-hidden="true"><img src="../web/assets/ai30w-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video id="v-aiw1" muted playsinline loop preload="none" data-lazy><source data-src="../web/assets/ai30w.mp4" type="video/mp4"></video><canvas width="1280" height="720"></canvas><svg class="aibeam" viewBox="0 -200 1280 1240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="aibB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".95"/><stop offset=".45" stop-color="#6C7DFF" stop-opacity=".55"/><stop offset="1" stop-color="#4256F9" stop-opacity=".22"/></linearGradient><radialGradient id="aibBs"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".8"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></radialGradient></defs><g class="bg0" opacity="0"><polygon class="bcone" points="0,0 0,0 0,0" fill="url(#aibB)"/><ellipse class="bspot" cx="0" cy="0" rx="0" ry="0" fill="url(#aibBs)"/><rect class="bsen" x="0" y="0" width="58" height="7" rx="3" fill="#AEB8FF"/></g></svg></div></div><div class="size"></div></div>
     <div class="ovf" style="--oy:0.48;--oym:.5" aria-hidden="true"><div class="m9"><svg class="aisx" viewBox="0 0 1080 1920" aria-hidden="true">
 <defs><linearGradient id="sxB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A0B2FF" stop-opacity=".8"/><stop offset=".7" stop-color="#4256F9" stop-opacity=".35"/><stop offset="1" stop-color="#4256F9" stop-opacity=".1"/></linearGradient>
 <linearGradient id="sxS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A0B2FF" stop-opacity=".5"/><stop offset="1" stop-color="#4256F9" stop-opacity="0"/></linearGradient>
@@ -2255,9 +2262,9 @@ function secRun(on){ const P=$("#ai"), s=P&&P.querySelector(".aisx"), V=null; if
   const cycle=t0=>{
     at(t0,()=>{ part(); s.classList.add("s2b"); });
     at(t0+2600,()=>{ s.classList.add("s3"); const b=$("#v-aic"); if(alive()) b.play().catch(()=>{}); });
-    at(t0+5000,()=>s.classList.add("s4"));
-    at(t0+6200,()=>{ s.classList.add("s6"); appr(); });
-    at(t0+6900,play);
+    at(t0+4300,()=>s.classList.add("s4")); /* 16-XII: menys pausa després dels pictos */
+    at(t0+5000,()=>{ s.classList.add("s6"); appr(); });
+    at(t0+5700,play);
   };
   at(300,()=>s.classList.add("s1"));
     cycle(3200);
@@ -2693,5 +2700,5 @@ function fit(){ if(!MQ.matches) return; const ph=A.querySelector(".aiph"), cs=[.
   /* la card 02 activa és més alta: es fa servir la 03 com a base */ const base=c3.top-26;
   const s=Math.max(.8,Math.min(1.6,(base-top)/h0)); const nx=(c3.left+c3.width/2)-(l0+w0/2), ny=top-t0;
   const q=v=>Math.round(v); const vx=nx/z, vy=ny/z; if(Math.abs(vx-cx)>1||Math.abs(vy-cy)>1||Math.abs(s-sc)>.01){ A.style.setProperty("--phx",q(vx)+"px"); A.style.setProperty("--phy",q(vy)+"px"); A.style.setProperty("--phs",s.toFixed(3)); } }
-addEventListener("resize",()=>setTimeout(fit,150)); setInterval(fit,800); fit();})();</script></body>
+addEventListener("resize",()=>setTimeout(fit,150)); setInterval(fit,800); fit();})();</script><script>(()=>{const p=document.querySelector("#ai .pin");if(p&&!p.querySelector(".phdoor")){const d=document.createElement("div");d.className="phdoor";d.setAttribute("aria-hidden","true");p.insertBefore(d,p.firstChild.nextSibling);}})();</script></body>
 </html>

@@ -3577,12 +3577,12 @@ function secRun(on){ const P=document.getElementById("p-ai"), s=P&&P.querySelect
   const cycle=t0=>{
     at(t0,()=>{ part(); s.classList.add("s2b"); });
     at(t0+2600,()=>s.classList.add("s3"));
-    at(t0+5000,()=>s.classList.add("s4"));
-    at(t0+6200,()=>{ s.classList.add("s6"); appr(); });
-    at(t0+6900,play);
+    at(t0+4000,()=>s.classList.add("s4")); /* 16-XII: menys pausa després dels pictos */
+    at(t0+4700,()=>{ s.classList.add("s6"); appr(); });
+    at(t0+5300,play);
   };
-  at(900,()=>s.classList.add("s1"));
-    cycle(5200);
+  at(700,()=>s.classList.add("s1"));
+    cycle(4000);
 }
 function daCount(){ clearTimeout(window.__daT); document.querySelectorAll(".aida .kn").forEach(e=>e.textContent="0");
   window.__daT=setTimeout(()=>{ const t0=performance.now(), els=[...document.querySelectorAll(".aida .kn")];
