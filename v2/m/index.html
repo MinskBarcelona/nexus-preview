@@ -3510,10 +3510,16 @@ function layout(k){ // coloca el panel centrado en la zona del producto
     const inn=detail.querySelector(".in"); if(inn){ const cs=getComputedStyle(detail); inn.style.height=sc?(hh-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))+"px":""; inn.scrollTop=0; }
     const ft=document.getElementById("mft"), fr=ft?ft.getBoundingClientRect():null, fh=fr?Math.max(0,(innerHeight-fr.top)/K):0, top=Math.round(((hv?Math.min(hv.getBoundingClientRect().bottom,innerHeight):innerHeight)-sr.top)/K-fh-hh-40); /* 16-XII: segons on és la persona (scroll) */ /* 16-XII: només resta el peu si és visible */
     const f={x:80,y:Math.max(680,top),w:920,h:hh}; box(f); return f; }
-  if(page==="ai"&&k==="predict"&&document.body.classList.contains("mob")){ /* 16-XII: card compacta (títol + 2 línies, la resta amb scroll) perquè el mòbil sigui gran */
-    { const i0=detail.querySelector(".in"); if(i0) i0.style.height=""; } detail.classList.remove("scr"); const h0=detail.offsetHeight, mx=380, hh=Math.min(h0,mx), sc=h0>mx+4; detail.classList.toggle("scr",sc);
-    const inn=detail.querySelector(".in"); if(inn){ const cs=getComputedStyle(detail); inn.style.height=sc?(hh-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))+"px":""; inn.scrollTop=0; }
-    const f={x:80,y:660,w:920,h:hh}; box(f); return f; }
+  if(page==="ai"&&k==="predict"&&document.body.classList.contains("mob")){ /* 16-XII: primer el mòbil (mida com a Installation), sota la card compacta amb scroll */
+    { const i0=detail.querySelector(".in"); if(i0) i0.style.height=""; } detail.classList.remove("scr");
+    const sr=stage.getBoundingClientRect(), K=sr.width/1080||1, P=document.getElementById("p-ai"), g=P&&P.querySelector(".aiph"), hd=P&&P.querySelector(".head h1"), hv=document.querySelector("#m-ui .holder");
+    const vis=((hv?Math.min(hv.getBoundingClientRect().bottom,innerHeight):innerHeight)-sr.top)/K;
+    const hb=hd?(hd.getBoundingClientRect().bottom-sr.top)/K:420, gw=(g&&g.offsetWidth)||600, gh=(g&&g.offsetHeight)||1200;
+    const pTop=Math.round(hb+40); let sc=470/gw; const h0=detail.offsetHeight; let y=Math.round(pTop+gh*sc+36);
+    if(vis-30-y<250){ sc=Math.max(.3,(vis-30-250-36-pTop)/gh); y=Math.round(pTop+gh*sc+36); }
+    window.__phL={top:pTop,sc}; const hh=Math.min(h0,Math.max(260,Math.round(vis-30-y))), scr=h0>hh+4; detail.classList.toggle("scr",scr);
+    const inn=detail.querySelector(".in"); if(inn){ const cs=getComputedStyle(detail); inn.style.height=scr?(hh-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))+"px":""; inn.scrollTop=0; }
+    const f={x:80,y,w:920,h:hh}; box(f); return f; }
   detail.classList.remove("scr"); { const inn=detail.querySelector(".in"); if(inn) inn.style.height=""; }
   const h=detail.offsetHeight, top=(page==="ai")?((k==="predict"||k==="data")?660:Math.round((k==="secure"?1680:1690)-h)):Math.round(Math.max(680,Math.min(1215-h/2,1880-h)));
   const f={x:80,y:top,w:920,h}; box(f); return f;
@@ -3930,6 +3936,7 @@ function run(){ if(!document.body.classList.contains('mob'))return; const K=st.g
     if(P.classList.contains('sec')||P.classList.contains('vis')){ let lt=0,e=L[0]; while(e&&e!==st){lt+=e.offsetTop;e=e.offsetParent;} setTop(lt+1250); return; }
     if(g&&P.classList.contains('da')){ let gt=0,e=g; while(e&&e!==st){ gt+=e.offsetTop; e=e.offsetParent; } const cur=parseFloat(g.dataset.ty||0); const gw=g.offsetWidth, gh=g.offsetHeight; const sc=Math.min(1.15,Math.max(.7,900/(gw||900))); g.style.transformOrigin='50% 0'; g.style.scale=sc.toFixed(3); const ty=Math.round(tb+40-gt); g.style.translate='0 '+ty+'px'; setTop(tb+40+gh*sc+40); return; }
     d.style.marginTop='';
+    if(g&&P.classList.contains('ph')&&window.__phL){ let gt=0,e=g; while(e&&e!==st){ gt+=e.offsetTop; e=e.offsetParent; } const L=window.__phL; g.style.transformOrigin='50% 0'; g.style.scale=String(L.sc.toFixed(3)); g.style.translate='0 '+Math.round(L.top-gt)+'px'; return; }
     if(g){ const [,db]=Y(d); let gt=0,e=g; while(e&&e!==st){ gt+=e.offsetTop; e=e.offsetParent; } const gh=g.offsetHeight, gw=g.offsetWidth; const top=Math.max(db+40,gt); const hv=document.querySelector('#m-ui .holder'); const vb=hv?(hv.clientHeight/K-30):1800; const sc=Math.min(1.6,Math.max(.35,Math.min(860/(gw||860),(vb-top)/(gh||1)))); /* 16-XII: mòbil més gran */ g.style.transformOrigin='50% 0'; g.style.scale=String(sc.toFixed(3)); g.style.translate='0 '+Math.round(top-gt)+'px'; if(P.classList.contains('on')) NEED=Math.max(NEED,Math.round(top+gh*sc+120)-BASE); }
   })();
   conf.forEach(([pid,wrapSel,cardSel,dotSel,firstSel])=>{ const P=document.getElementById(pid); if(!P)return; const wrap=P.querySelector(wrapSel); if(!wrap)return;
