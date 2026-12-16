@@ -3488,7 +3488,7 @@ function layout(k){ // coloca el panel centrado en la zona del producto
     const sr=stage.getBoundingClientRect(), K=sr.width/1080||1, hv=document.querySelector("#m-ui .holder"), vb=hv?hv.clientHeight/K:1800;
     { const i0=detail.querySelector(".in"); if(i0) i0.style.height=""; } detail.classList.remove("scr"); /* 16-XII: mesura sempre sense l'alçada anterior */ const h0=detail.offsetHeight, mx=Math.round(Math.max(430,vb*.29)), hh=Math.min(h0,mx), sc=h0>mx+4; detail.classList.toggle("scr",sc);
     const inn=detail.querySelector(".in"); if(inn){ const cs=getComputedStyle(detail); inn.style.height=sc?(hh-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))+"px":""; inn.scrollTop=0; }
-    const ft=document.getElementById("mft"), fr=ft?ft.getBoundingClientRect():null, fh=fr?Math.max(0,(innerHeight-fr.top)/K):0, top=Math.round(vb-fh-hh-40); /* 16-XII: només resta el peu si és visible */
+    const ft=document.getElementById("mft"), fr=ft?ft.getBoundingClientRect():null, fh=fr?Math.max(0,(innerHeight-fr.top)/K):0, top=Math.round(((hv?Math.min(hv.getBoundingClientRect().bottom,innerHeight):innerHeight)-sr.top)/K-fh-hh-40); /* 16-XII: segons on és la persona (scroll) */ /* 16-XII: només resta el peu si és visible */
     const f={x:80,y:Math.max(680,top),w:920,h:hh}; box(f); return f; }
   detail.classList.remove("scr"); { const inn=detail.querySelector(".in"); if(inn) inn.style.height=""; }
   const h=detail.offsetHeight, top=(page==="ai")?((k==="predict"||k==="data")?660:Math.round((k==="secure"?1680:1690)-h)):Math.round(Math.max(680,Math.min(1215-h/2,1880-h)));
