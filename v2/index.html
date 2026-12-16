@@ -2674,7 +2674,7 @@ function fit(){ if(!MQ.matches){ I.style.removeProperty("--ish"); return; } cons
   const cur=parseFloat(I.style.getPropertyValue("--ish"))||0; const ar=a.getBoundingClientRect(), wr=w.getBoundingClientRect(); if(!ar.width) return;
   const m=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--m"))||32;
   const rg=document.createRange(); rg.selectNodeContents(h); const tr=rg.getBoundingClientRect();
-  const z=parseFloat(getComputedStyle(a).zoom)||1; let want=((innerWidth-m)-(ar.right-cur*z))/z; const minL=(tr.right+40-(wr.left-cur*z))/z; want=Math.max(want,Math.min(minL,want)); want=Math.max(0,Math.round(want));
+  const z=parseFloat(getComputedStyle(a).zoom)||1; const bk=document.querySelector("a.book"); const tgt=bk&&bk.getBoundingClientRect().width?bk.getBoundingClientRect().right:(innerWidth-m); /* alineat amb el botó Contact */ let want=cur+(tgt-ar.right)/z; const minL=cur+(tr.right+40-wr.left)/z; want=Math.max(want,Math.min(minL,want)); want=Math.max(0,Math.round(want));
   if(Math.abs(want-cur)>1) I.style.setProperty("--ish",want+"px"); }
 addEventListener("resize",()=>setTimeout(fit,150)); new MutationObserver(()=>setTimeout(fit,60)).observe(I,{attributes:true,attributeFilter:["class"]}); setInterval(fit,1000); fit();})();</script></body>
 </html>
