@@ -3142,6 +3142,8 @@ html body.mob #stage #p-des:not(.go) .dstat{opacity:0!important}
 html body.mob #stage:not(.has-detail) #p-ai .lnd-hdr,html body.mob #stage:not(.has-detail) #p-ai .aibg,html body.mob #stage:not(.has-detail) #p-ai .chips{translate:0 var(--aidy,0px)!important}
 html body.mob #stage #p-ai .lnd-hdr,html body.mob #stage #p-ai .aibg,html body.mob #stage #p-ai .chips{transition:translate .6s cubic-bezier(.3,0,.2,1)}
 html body.mob #stage #p-inst.app #ivdoor{opacity:0!important}
+html body.mob #stage:not(.has-detail) #p-ai .chips .chip{translate:var(--sx,0px) var(--sy,0px)!important;transition:translate .6s cubic-bezier(.3,0,.2,1),opacity .4s ease}
+html body.mob #stage:not(.has-detail) #p-ai .chips{translate:0 calc(var(--aidy,0px) - var(--chup,0px))!important}
 </style>
 </head>
 <body>
@@ -3996,5 +3998,15 @@ function fit(){ if(!document.body.classList.contains("mob")||!P.classList.contai
   const bot=(Math.max(...ch.map(r=>r.bottom))-hr.top)/K-cur; /* distància (negativa) de les cards al hint, sense desplaçament */
   const dy=Math.max(0,Math.round(Math.min(170,-bot-50)));
   if(Math.abs(dy-cur)>2) P.style.setProperty("--aidy",dy+"px"); }
-setInterval(fit,400);addEventListener("resize",fit);})();</script></body>
+setInterval(fit,400);addEventListener("resize",fit);})();</script><script>/* 16-XII: AI features mòbil — cards una mica més separades entre elles i una mica més amunt (només tancades); la porta no es mou */
+(()=>{const P=document.getElementById("p-ai"),st=document.getElementById("stage");if(!P||!st)return;const SP=.14;
+function fit(){ if(!document.body.classList.contains("mob")||!P.classList.contains("on"))return; const cs=[...P.querySelectorAll(".chips .chip")]; if(!cs.length||!cs[0].offsetWidth)return;
+  const box=cs.map(c=>({c,x:c.offsetLeft+c.offsetWidth/2,y:c.offsetTop+c.offsetHeight/2,w:c.offsetWidth,l:c.offsetLeft}));
+  const cy=box.reduce((a,b)=>a+b.y,0)/box.length;
+  box.forEach(b=>{ const dy=Math.round((b.y-cy)*SP); const dx=b.x<540?-12:12; const nl=Math.max(36-b.l,Math.min(1044-(b.l+b.w),dx));
+    b.c.style.setProperty("--sx",nl+"px"); b.c.style.setProperty("--sy",dy+"px"); });
+  const K=st.getBoundingClientRect().width/1080, sub=P.querySelector(".head .sub"); if(!K||!sub)return; const cur=parseFloat(P.style.getPropertyValue("--chup"))||0;
+  const top=Math.min(...cs.map(c=>c.getBoundingClientRect().top)), room=(top-sub.getBoundingClientRect().bottom)/K-44+cur; /* sempre un marge sota el subtítol */
+  const up=Math.round(Math.max(0,Math.min(70,room))); if(Math.abs(up-cur)>2) P.style.setProperty("--chup",up+"px"); }
+setInterval(fit,500);addEventListener("resize",fit);})();</script></body>
 </html>
