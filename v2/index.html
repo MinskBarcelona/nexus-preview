@@ -1795,6 +1795,13 @@ body>.book{right:var(--m,32px)!important}
 /* 16-XII: mesures de Design com a mòbil (línia fina en L enganxada a la peça) */
 .ov .cl{stroke:rgba(150,172,240,.95)!important;stroke-width:2!important}
 .ov .ct{font:300 50px "FS Emeric",Raleway,sans-serif!important;letter-spacing:-.01em}
+
+/* 16-XII: Installation 04 (escriptori) — el mòbil i la card van a la dreta (com Technology); la porta es queda al fons, ben visible */
+@media (min-width:560px) and (min-aspect-ratio:21/20){
+  #inst#inst.appv .frame,#inst#inst.appv .ovf{opacity:1!important}
+  #inst#inst.appv .frame .m9,#inst#inst.appv .frame .m9 video,#inst#inst.appv .frame .m9 img,#inst#inst.appv .frame .m9 canvas{-webkit-mask-image:none!important;mask-image:none!important}
+  #inst .appwrap,#inst #apside{margin-left:var(--ish,0px)!important;transition:opacity .8s ease .2s,scale 1s var(--door) .2s,visibility 0s,margin-left .9s var(--door)}
+}
 </style>
 </head>
 <body>
@@ -2661,5 +2668,13 @@ addEventListener("resize",lay); addEventListener("load",lay); if(document.fonts)
  addEventListener("resize",f); T.addEventListener("click",f,true); setTimeout(f,500); setTimeout(f,2500); new MutationObserver(f).observe(T,{attributes:true,attributeFilter:["class"]});
 })();
 </script>
-</body>
+<script>/* 16-XII: Installation 04 — desplaçament del conjunt mòbil + card cap a la dreta */
+(()=>{const I=document.getElementById("inst");if(!I)return;const MQ=matchMedia("(min-width:560px) and (min-aspect-ratio:21/20)");
+function fit(){ if(!MQ.matches){ I.style.removeProperty("--ish"); return; } const a=I.querySelector("#apside"), w=I.querySelector(".appwrap"), h=I.querySelector(".head h2"); if(!a||!w||!h) return;
+  const cur=parseFloat(I.style.getPropertyValue("--ish"))||0; const ar=a.getBoundingClientRect(), wr=w.getBoundingClientRect(); if(!ar.width) return;
+  const m=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--m"))||32;
+  const rg=document.createRange(); rg.selectNodeContents(h); const tr=rg.getBoundingClientRect();
+  const z=parseFloat(getComputedStyle(a).zoom)||1; let want=((innerWidth-m)-(ar.right-cur*z))/z; const minL=(tr.right+40-(wr.left-cur*z))/z; want=Math.max(want,Math.min(minL,want)); want=Math.max(0,Math.round(want));
+  if(Math.abs(want-cur)>1) I.style.setProperty("--ish",want+"px"); }
+addEventListener("resize",()=>setTimeout(fit,150)); new MutationObserver(()=>setTimeout(fit,60)).observe(I,{attributes:true,attributeFilter:["class"]}); setInterval(fit,1000); fit();})();</script></body>
 </html>

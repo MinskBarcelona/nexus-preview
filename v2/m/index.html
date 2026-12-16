@@ -3139,6 +3139,8 @@ html body.mob #stage #p-des .dcard{opacity:0;transition:opacity .8s ease}
 html body.mob #stage #p-des.go .dcard{opacity:1}
 html body.mob #stage #p-des .dstat{transition:opacity .8s ease!important}
 html body.mob #stage #p-des:not(.go) .dstat{opacity:0!important}
+html body.mob #stage:not(.has-detail) #p-ai .lnd-hdr,html body.mob #stage:not(.has-detail) #p-ai .aibg,html body.mob #stage:not(.has-detail) #p-ai .chips{translate:0 var(--aidy,0px)!important}
+html body.mob #stage #p-ai .lnd-hdr,html body.mob #stage #p-ai .aibg,html body.mob #stage #p-ai .chips{transition:translate .6s cubic-bezier(.3,0,.2,1)}
 </style>
 </head>
 <body>
@@ -3985,5 +3987,13 @@ function fit(){ if(!document.body.classList.contains("mob"))return; const K=st.g
   if(Math.abs(dy-(+P.dataset.dy||0))>1||P.dataset.dy===undefined){ P.dataset.dy=dy; G().forEach(e=>e.style.setProperty("translate","0 "+(dy+(e.matches(".lnd-hdr,.dzoom")?60:0))+"px","important")); } /* conserva el desfasament original (+60) del vídeo i les mides respecte al gràfic */
   window.__desDY=P.classList.contains("on")?dy:0; }
 setInterval(fit,300);addEventListener("resize",fit); /* en fer scroll a iOS la barra canvia la mida: no es torna a mesurar, així res es desquadra */
-new MutationObserver(()=>{ if(P.classList.contains("on")||P.classList.contains("enter")) fit(); }).observe(P,{attributes:true,attributeFilter:["class"]}); fit();})();</script></body>
+new MutationObserver(()=>{ if(P.classList.contains("on")||P.classList.contains("enter")) fit(); }).observe(P,{attributes:true,attributeFilter:["class"]}); fit();})();</script><script>/* 16-XII: AI features mòbil — tot el bloc (porta + cards) baixa perquè no trepitgi el subtítol, sense tocar el «Tap to see the details» */
+(()=>{const P=document.getElementById("p-ai"),st=document.getElementById("stage");if(!P||!st)return;let done=false;
+function fit(){ if(!document.body.classList.contains("mob")||!P.classList.contains("on")||st.classList.contains("has-detail"))return; const K=st.getBoundingClientRect().width/1080;if(!K)return;
+  const cur=parseFloat(P.style.getPropertyValue("--aidy"))||0; const ch=[...P.querySelectorAll(".chips .chip")].map(c=>c.getBoundingClientRect()).filter(r=>r.height); const h=P.querySelector(".hint");
+  if(!ch.length||!h)return; const hr=h.getBoundingClientRect(); if(!hr.height)return;
+  const bot=(Math.max(...ch.map(r=>r.bottom))-hr.top)/K-cur; /* distància (negativa) de les cards al hint, sense desplaçament */
+  const dy=Math.max(0,Math.round(Math.min(170,-bot-50)));
+  if(Math.abs(dy-cur)>2) P.style.setProperty("--aidy",dy+"px"); }
+setInterval(fit,400);addEventListener("resize",fit);})();</script></body>
 </html>
