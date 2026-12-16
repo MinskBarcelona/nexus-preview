@@ -1808,12 +1808,12 @@ body>.book{right:var(--m,32px)!important}
   #ai#ai#ai#ai.ph .frame .m9 img,#ai#ai#ai#ai.ph .frame .aiw img{opacity:1!important;filter:none!important}
   #ai#ai#ai#ai.ph .frame,#ai#ai#ai#ai.ph .edgefill{filter:none!important;opacity:1!important}
   #ai#ai#ai.ph .aiph{translate:var(--phx,0px) var(--phy,0px)!important;scale:var(--phs,1)!important;transform-origin:50% 0!important}
-  #ai#ai .aiph{transition:translate .9s cubic-bezier(.3,0,.2,1),scale .9s cubic-bezier(.3,0,.2,1),opacity .6s ease!important}
+  
 }
 
 @media (min-width:560px) and (min-aspect-ratio:21/20){
   /* 16-XII: Predicting — la porta del fons igual que a Installation (mateixa mida i posició) */
-  #ai .phdoor{position:absolute;left:50%;top:-3.2svh;width:calc(100svh * 16 / 9);height:100svh;translate:-50% 0;background:url(assets/inst1010-poster.jpg) center/cover no-repeat;opacity:0;pointer-events:none;z-index:0;transition:opacity .8s ease}
+  #ai .phdoor{position:absolute;left:50%;top:-3.2svh;width:calc(100svh * 16 / 9);height:100svh;translate:-50% 0;background:url(../web/assets/inst1010-poster.jpg) center/cover no-repeat;opacity:0;pointer-events:none;z-index:0;transition:opacity .8s ease}
   #ai.ph .phdoor{opacity:1}
   #ai#ai#ai#ai.ph .frame,#ai#ai#ai#ai.ph .ovf{opacity:0!important;transition:opacity .6s ease}
 }
@@ -2700,5 +2700,5 @@ function fit(){ if(!MQ.matches) return; const ph=A.querySelector(".aiph"), cs=[.
   /* la card 02 activa és més alta: es fa servir la 03 com a base */ const base=c3.top-26;
   const s=Math.max(.8,Math.min(1.6,(base-top)/h0)); const nx=(c3.left+c3.width/2)-(l0+w0/2), ny=top-t0;
   const q=v=>Math.round(v); const vx=nx/z, vy=ny/z; if(Math.abs(vx-cx)>1||Math.abs(vy-cy)>1||Math.abs(s-sc)>.01){ A.style.setProperty("--phx",q(vx)+"px"); A.style.setProperty("--phy",q(vy)+"px"); A.style.setProperty("--phs",s.toFixed(3)); } }
-addEventListener("resize",()=>setTimeout(fit,150)); setInterval(fit,800); fit();})();</script><script>(()=>{const p=document.querySelector("#ai .pin");if(p&&!p.querySelector(".phdoor")){const d=document.createElement("div");d.className="phdoor";d.setAttribute("aria-hidden","true");p.insertBefore(d,p.firstChild.nextSibling);}})();</script></body>
+addEventListener("resize",()=>setTimeout(fit,150)); new MutationObserver(fit).observe(A,{attributes:true,attributeFilter:["class"]}); setInterval(fit,800); fit();})();</script><script>(()=>{const p=document.querySelector("#ai .pin");if(p&&!p.querySelector(".phdoor")){const d=document.createElement("div");d.className="phdoor";d.setAttribute("aria-hidden","true");p.insertBefore(d,p.firstChild.nextSibling);}})();</script></body>
 </html>
