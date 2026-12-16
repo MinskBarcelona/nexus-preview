@@ -3129,7 +3129,7 @@ html body.mob #stage.has-detail .page.on#p-tech::after{content:"";position:absol
 .carr.off{opacity:0;pointer-events:none}
 .carr:focus-visible i{outline:3px solid #fff;outline-offset:4px}
 
-html body.mob #stage #p-mod>.mdots{translate:none!important} /* 16-XII: punts junts amb la card, posició calculada al JS */
+html body.mob #stage #p-mod>.mdots,html body.mob #stage #p-inst>.isdots{translate:none!important} /* 16-XII: punts junts amb la card, posició calculada al JS */
 
 /* 16-XII: −34% en franja sota el subtítol (blanc) */
 html body.mob #stage #p-des .dstat .dnum{font-size:104px!important;font-weight:200!important;flex:none;line-height:.9!important;text-shadow:none!important}
@@ -3141,6 +3141,7 @@ html body.mob #stage #p-des .dstat{transition:opacity .8s ease!important}
 html body.mob #stage #p-des:not(.go) .dstat{opacity:0!important}
 html body.mob #stage:not(.has-detail) #p-ai .lnd-hdr,html body.mob #stage:not(.has-detail) #p-ai .aibg,html body.mob #stage:not(.has-detail) #p-ai .chips{translate:0 var(--aidy,0px)!important}
 html body.mob #stage #p-ai .lnd-hdr,html body.mob #stage #p-ai .aibg,html body.mob #stage #p-ai .chips{transition:translate .6s cubic-bezier(.3,0,.2,1)}
+html body.mob #stage #p-inst.app #ivdoor{opacity:0!important}
 </style>
 </head>
 <body>
@@ -3741,7 +3742,7 @@ function ivFade(t,tok,cb){ const v=ivV(), c=document.getElementById("ivcap"); tr
 function ivStep(p,i){ if(p===i) return; const tok=++ivTok; clearTimeout(ivLoopT); const s=$("#p-inst"), v=ivV(); if(!v) return;
   const hidden=s.classList.contains("ivh"); s.classList.remove("appv");
   const toApp=()=>{ if(tok===ivTok) s.classList.add("ivh","appv"); };
-  if(i===3){ v.pause(); v.ontimeupdate=null; toApp(); return; }      // d: fins al final i fos al mòbil
+  if(i===3){ /* 16-XII: com a escriptori, darrere el mòbil es veu la porta sencera (frame 0) */ s.classList.add("appv"); if(hidden){ v.pause(); v.ontimeupdate=null; try{ v.currentTime=0; }catch(e){} s.classList.remove("ivh"); } else ivFade(0,tok); return; }      // d: fins al final i fos al mòbil
   if(i===4){ if(hidden){ v.pause(); try{ v.currentTime=0; }catch(e){} s.classList.remove("ivh"); } else ivFade(0,tok); return; }   // e: frame 0 congelat
   const t=ISTOP[i], after=()=>{ if(i===2) ivLoop(tok); };
   if(p<0){ try{ v.currentTime=0; }catch(e){} s.classList.remove("ivh"); ivPlay(t,tok,after); return; }
@@ -3927,7 +3928,7 @@ function run(){ if(!document.body.classList.contains('mob'))return; const K=st.g
   })();
   conf.forEach(([pid,wrapSel,cardSel,dotSel,firstSel])=>{ const P=document.getElementById(pid); if(!P)return; const wrap=P.querySelector(wrapSel); if(!wrap)return;
     let limit=ctaTop-G2; if(pid==='p-des'&&P.classList.contains('on')&&window.__desDY){ NEED=Math.max(NEED,window.__desDY); } /* 16-XII: Design baixa el vídeo i la card (la pàgina s'allarga) */
-    if(dotSel){ const d=P.querySelector(dotSel); if(d){ const dh=d.offsetHeight||130; let dt=ctaTop-G2-dh-(pid==='p-inst'?170:0); if(pid==='p-mod'){ const hv=document.querySelector('#m-ui .holder'); const vb=hv?hv.clientHeight/K:BASE; dt=Math.round(Math.min(ctaTop-dh, vb-dh-30)); } /* 16-XII: carrusel una mica més amunt */ d.style.setProperty('top',dt+'px','important'); limit=dt-(pid==='p-mod'?8:G1); } }
+    if(dotSel){ const d=P.querySelector(dotSel); if(d){ const dh=d.offsetHeight||130; const ISA=(pid==='p-inst'&&P.classList.contains('app')); let dt=ctaTop-G2-dh-(ISA?170:0); if(pid==='p-mod'||(pid==='p-inst'&&!ISA)){ const hv=document.querySelector('#m-ui .holder'); const vb=hv?hv.clientHeight/K:BASE; dt=Math.round(Math.min(ctaTop-dh, vb-dh-30)); } /* 16-XII: carrusel una mica més amunt */ d.style.setProperty('top',dt+'px','important'); limit=dt-((pid==='p-mod'||(pid==='p-inst'&&!ISA))?8:G1); } }
     /* 10-XII: abans que hi hagi targeta activa (entrada a la secció) es col·loca amb la primera, perquè després no llisqui */ const card=P.querySelector(cardSel)||(firstSel&&P.querySelector(firstSel)); if(!card||card.offsetHeight===0){ if(!P.classList.contains('on')&&!P.classList.contains('enter')){ wrap.style.removeProperty('translate'); delete wrap.dataset.ty; } return; }
     const cur=parseFloat(wrap.dataset.ty||0); const sr=st.getBoundingClientRect();
     /* 10-XII: posició de maquetació (offsetTop), no la visual: mentre la targeta s'anima (entrada, escala) la mesura visual canviava i la targeta saltava */
