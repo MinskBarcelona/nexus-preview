@@ -2141,7 +2141,7 @@ function stepper(id, STOP, onSettle, START){
     whenReady(v,()=>{ if(k!==tok) return; const t=STOP[i]; if(first){ /* entrar directament a un pas: només es reprodueix el tram d'aquell pas */ let st=0; if(START) st=START[i]; else for(let j=0;j<i;j++) if(STOP[j]<t-0.05) st=Math.max(st,STOP[j]); try{ v.currentTime=st; }catch(e){} }
       if(!first&&Math.abs(t-v.currentTime)<0.05){ v.pause(); settle(k); return; }
       
-      if((first||i>prev) && t>=v.currentTime-0.02){ if(id==="inst"&&i===2&&!first){ v.pause(); setTimeout(()=>{ if(k===tok) playTo(t,k); },500); } else playTo(t,k); }
+      if((first||i===prev+1) && t>=v.currentTime-0.02){ /* 16-XII: si se salta algun pas, no es reprodueix tot el tram del mig: es va directament al tram del pas triat */ if(id==="inst"&&i===2&&!first){ v.pause(); setTimeout(()=>{ if(k===tok) playTo(t,k); },500); } else playTo(t,k); }
       else { /* clicar un altre apartat (enrere o salt): es torna a reproduir l'animació d'aquell pas des del seu inici */
         const st=START?START[i]:(i===0?0:STOP[i-1]); if(Math.abs(st-t)<0.05){ fadeTo(t,k); return; }
         fadeTo(st,k,()=>{ if(k!==tok) return; if(id==="inst"&&i===2) setTimeout(()=>{ if(k===tok) playTo(t,k); },1500); else playTo(t,k); }); } }); }
