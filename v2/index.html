@@ -1785,6 +1785,16 @@ body>.book{right:var(--m,32px)!important}
   #tech#tech .tdet .tb *{white-space:normal!important;min-width:0}
   #tech.open .fig[aria-expanded="true"] .card{opacity:1!important;border-color:#8E9BFF!important;box-shadow:0 0 0 2px #8E9BFF,0 0 34px rgba(66,86,249,.55)!important}
 }
+
+/* 16-XII: a Design (escriptori) la card i el −34% apareixen alhora */
+@media (min-width:560px) and (min-aspect-ratio:21/20){
+  #des .side.r .card{opacity:0;translate:0 14px;transition:opacity .8s ease,translate .9s var(--door,ease)!important}
+  #des.done .side.r .card{opacity:1;translate:0 0;transition-delay:1.8s,1.8s!important}
+}
+
+/* 16-XII: mesures de Design com a mòbil (línia fina en L enganxada a la peça) */
+.ov .cl{stroke:rgba(150,172,240,.95)!important;stroke-width:2!important}
+.ov .ct{font:300 50px "FS Emeric",Raleway,sans-serif!important;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -1904,9 +1914,8 @@ body>.book{right:var(--m,32px)!important}
     </div></div><div class="size"></div></div>
     <div class="ovf" style="--oy:0.66;--oym:.7;--ox:-11.1cqw" aria-hidden="true"><div class="m9"><svg class="ov" viewBox="0 0 1080 1920" aria-hidden="true">
         <rect class="mbox" x="240" y="965" width="615" height="325" fill="none" stroke="none"/>
-        <path class="cl" pathLength="1" d="M240,915 H855 M240,895 V935 M855,895 V935"/>
-        <path class="cl" pathLength="1" d="M190,965 V1290 M170,965 H210 M170,1290 H210"/>
-        <text class="ct" x="160" y="1146" text-anchor="end">90</text><text class="ct" x="547" y="885" text-anchor="middle">140</text>
+        <path class="cl" pathLength="1" d="M240,1290 V965 H855"/>
+        <text class="ct" x="214" y="1144" text-anchor="end">90</text><text class="ct" x="547" y="941" text-anchor="middle">140</text>
       </svg></div></div>
     <div class="head">
       <p class="kicker">Nexus <b>Design</b></p>
