@@ -3487,7 +3487,7 @@ function layout(k){ // coloca el panel centrado en la zona del producto
     const sr=stage.getBoundingClientRect(), K=sr.width/1080||1, hv=document.querySelector("#m-ui .holder"), vb=hv?hv.clientHeight/K:1800;
     const h0=detail.offsetHeight, mx=Math.round(Math.max(520,vb*.38)), hh=Math.min(h0,mx), sc=h0>mx+4; detail.classList.toggle("scr",sc);
     const inn=detail.querySelector(".in"); if(inn){ const cs=getComputedStyle(detail); inn.style.height=sc?(hh-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))+"px":""; inn.scrollTop=0; }
-    const ft=document.getElementById("mft"), fh=ft?(+ft.dataset.h||ft.querySelector(".mfbar")?.offsetHeight||0):0, top=Math.round(vb-fh-hh-40);
+    const ft=document.getElementById("mft"), fr=ft?ft.getBoundingClientRect():null, fh=fr?Math.max(0,(innerHeight-fr.top)/K):0, top=Math.round(vb-fh-hh-40); /* 16-XII: només resta el peu si és visible */
     const f={x:80,y:Math.max(680,top),w:920,h:hh}; box(f); return f; }
   detail.classList.remove("scr"); { const inn=detail.querySelector(".in"); if(inn) inn.style.height=""; }
   const h=detail.offsetHeight, top=(page==="ai")?((k==="predict"||k==="data")?660:Math.round((k==="secure"?1680:1690)-h)):Math.round(Math.max(680,Math.min(1215-h/2,1880-h)));
@@ -3909,7 +3909,7 @@ function run(){ if(!document.body.classList.contains('mob'))return; const K=st.g
   })();
   conf.forEach(([pid,wrapSel,cardSel,dotSel,firstSel])=>{ const P=document.getElementById(pid); if(!P)return; const wrap=P.querySelector(wrapSel); if(!wrap)return;
     let limit=ctaTop-G2;
-    if(dotSel){ const d=P.querySelector(dotSel); if(d){ const dh=d.offsetHeight||130; const dt=ctaTop-G2-dh; d.style.setProperty('top',dt+'px','important'); limit=dt-G1; } }
+    if(dotSel){ const d=P.querySelector(dotSel); if(d){ const dh=d.offsetHeight||130; const dt=ctaTop-G2-dh-((pid==='p-mod'||pid==='p-inst')?110:0); /* 16-XII: carrusel una mica més amunt */ d.style.setProperty('top',dt+'px','important'); limit=dt-G1; } }
     /* 10-XII: abans que hi hagi targeta activa (entrada a la secció) es col·loca amb la primera, perquè després no llisqui */ const card=P.querySelector(cardSel)||(firstSel&&P.querySelector(firstSel)); if(!card||card.offsetHeight===0){ if(!P.classList.contains('on')&&!P.classList.contains('enter')){ wrap.style.removeProperty('translate'); delete wrap.dataset.ty; } return; }
     const cur=parseFloat(wrap.dataset.ty||0); const sr=st.getBoundingClientRect();
     /* 10-XII: posició de maquetació (offsetTop), no la visual: mentre la targeta s'anima (entrada, escala) la mesura visual canviava i la targeta saltava */
@@ -3945,5 +3945,10 @@ window.__stRun=run; addEventListener('resize',kick); setInterval(run,500); run()
   N.addEventListener("click",e=>{ e.stopPropagation(); const a=c.get(); if(a<c.n-1) c.go(a+1); });
   setInterval(upd,250); window.addEventListener("resize",upd); });
 })();
-</script></body>
+</script><script>/* 16-XII: scroll tàctil manual de la card de Technology (iOS no deixava fer scroll) */
+(()=>{const d=document.getElementById("detail");if(!d)return;const i=d.querySelector(".in");if(!i)return;let y0=null,s0=0,v=0,lt=0,ly=0,raf=0;
+i.addEventListener("touchstart",e=>{if(!d.classList.contains("scr"))return;cancelAnimationFrame(raf);y0=e.touches[0].clientY;ly=y0;lt=performance.now();s0=i.scrollTop;v=0;},{passive:true});
+i.addEventListener("touchmove",e=>{if(y0===null)return;const y=e.touches[0].clientY,k=d.getBoundingClientRect().height/d.offsetHeight||1,now=performance.now();i.scrollTop=s0+(y0-y)/k;v=((ly-y)/k)/Math.max(1,now-lt);ly=y;lt=now;e.preventDefault();e.stopPropagation();},{passive:false});
+i.addEventListener("touchend",()=>{if(y0===null)return;y0=null;const step=()=>{if(Math.abs(v)<.02)return;i.scrollTop+=v*16;v*=.94;raf=requestAnimationFrame(step);};step();});
+})();</script></body>
 </html>
