@@ -1807,7 +1807,7 @@ body>.book{right:var(--m,32px)!important}
 @media (min-width:560px) and (min-aspect-ratio:21/20){
   #ai#ai#ai#ai.ph .frame .m9 img,#ai#ai#ai#ai.ph .frame .aiw img{opacity:1!important;filter:none!important}
   #ai#ai#ai#ai.ph .frame,#ai#ai#ai#ai.ph .edgefill{filter:none!important;opacity:1!important}
-  #ai#ai#ai.ph .aiph{translate:var(--phx,0px) var(--phy,0px)!important;scale:var(--phs,1)!important;transform-origin:50% 0!important}
+  #ai#ai#ai .aiph{translate:var(--phx,0px) var(--phy,0px)!important;scale:var(--phs,1)!important;transform-origin:50% 0!important} /* 16-XII: el mòbil es queda al seu lloc també quan es fon (sortint de Predicting) */
   
 }
 
@@ -2693,7 +2693,7 @@ function fit(){ if(!MQ.matches){ I.style.removeProperty("--ish"); return; } cons
   if(Math.abs(want-cur)>1) I.style.setProperty("--ish",want+"px"); }
 addEventListener("resize",()=>setTimeout(fit,150)); new MutationObserver(()=>setTimeout(fit,60)).observe(I,{attributes:true,attributeFilter:["class"]}); setInterval(fit,1000); fit();})();</script><script>/* 16-XII: AI · Predicting — col·locació del mòbil (escriptori) */
 (()=>{const A=document.getElementById("ai");if(!A)return;const MQ=matchMedia("(min-width:560px) and (min-aspect-ratio:21/20)");
-function fit(){ if(!MQ.matches) return; const ph=A.querySelector(".aiph"), cs=[...A.querySelectorAll(".stack .card")], nav=document.querySelector("header.top"); if(!ph||cs.length<3) return;
+function fit(){ if(!MQ.matches||!A.classList.contains("ph")) return; const ph=A.querySelector(".aiph"), cs=[...A.querySelectorAll(".stack .card")], nav=document.querySelector("header.top"); if(!ph||cs.length<3) return;
   const cx=+(A.style.getPropertyValue("--phx").replace("px",""))||0, cy=+(A.style.getPropertyValue("--phy").replace("px",""))||0, sc=+A.style.getPropertyValue("--phs")||1;
   const z=parseFloat(getComputedStyle(ph).zoom)||1; const r=ph.getBoundingClientRect(); if(!r.height) return; const w0=r.width/sc, h0=r.height/sc, l0=r.left+(r.width-w0)/2-cx*z, t0=r.top-cy*z;
   const c3=cs[2].getBoundingClientRect(), top=(nav?nav.getBoundingClientRect().bottom:80)+18, bot=Math.min(...cs.map(c=>c.getBoundingClientRect().top))-26;
