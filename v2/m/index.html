@@ -3485,7 +3485,7 @@ function layout(k){ // coloca el panel centrado en la zona del producto
   fill(k); const s=detail.style; s.transition="none"; s.transform="none"; s.left="80px"; s.width="920px"; s.height="auto"; s.top="0px";
   if(page==="tech"&&document.body.classList.contains("mob")){ /* 16-XII: card compacta a baix amb scroll intern; el motor queda visible */
     const sr=stage.getBoundingClientRect(), K=sr.width/1080||1, hv=document.querySelector("#m-ui .holder"), vb=hv?hv.clientHeight/K:1800;
-    const h0=detail.offsetHeight, mx=Math.round(Math.max(520,vb*.38)), hh=Math.min(h0,mx), sc=h0>mx+4; detail.classList.toggle("scr",sc);
+    const h0=detail.offsetHeight, mx=Math.round(Math.max(430,vb*.29)), hh=Math.min(h0,mx), sc=h0>mx+4; detail.classList.toggle("scr",sc);
     const inn=detail.querySelector(".in"); if(inn){ const cs=getComputedStyle(detail); inn.style.height=sc?(hh-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))+"px":""; inn.scrollTop=0; }
     const ft=document.getElementById("mft"), fr=ft?ft.getBoundingClientRect():null, fh=fr?Math.max(0,(innerHeight-fr.top)/K):0, top=Math.round(vb-fh-hh-40); /* 16-XII: només resta el peu si és visible */
     const f={x:80,y:Math.max(680,top),w:920,h:hh}; box(f); return f; }
