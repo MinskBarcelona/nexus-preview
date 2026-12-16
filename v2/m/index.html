@@ -3129,6 +3129,10 @@ html body.mob #stage #p-mod>.mdots{translate:none!important} /* 16-XII: punts ju
 html body.mob #stage #p-des .dstat .dnum{font-size:104px!important;font-weight:200!important;flex:none;line-height:.9!important;text-shadow:none!important}
 html body.mob #stage #p-des .dstat .dcap{margin:0!important;font-size:36px!important;font-weight:500!important;line-height:1.25!important;color:#fff!important;text-align:left!important;max-width:620px!important;flex:0 1 auto}
 html body.mob #stage #p-des .dstat .gleg{display:none!important}
+html body.mob #stage #p-des .dcard{opacity:0;transition:opacity .8s ease}
+html body.mob #stage #p-des.go .dcard{opacity:1}
+html body.mob #stage #p-des .dstat{transition:opacity .8s ease!important}
+html body.mob #stage #p-des:not(.go) .dstat{opacity:0!important}
 </style>
 </head>
 <body>
@@ -3766,9 +3770,9 @@ function desIntro(){ desT.forEach(clearTimeout); desT=[]; const s=$("#p-des"); s
   s.classList.remove("z1","z2","z3","z4","go","cmp","nxr"); void s.offsetWidth;
           // apropament a l'operador
   desT.push(setTimeout(()=>s.classList.add("z2"),400));       // fosa cap al motor
-  desT.push(setTimeout(()=>s.classList.add("z3"),1700)); desT.push(setTimeout(()=>s.classList.add("z4"),4800));       // cotes
-  desT.push(setTimeout(()=>{ if(page==="des"){ nxPlace(); s.classList.add("nxr"); } },4200)); desT.push(setTimeout(()=>{ if(page==="des"){ s.classList.add("cmp"); nxMove(); } },8500)); desT.push(setTimeout(()=>{ s.classList.add("go"); const t0=performance.now(), D=1500;
-    const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); n.textContent="−"+Math.round(34*e); if(k<1&&s.classList.contains("go")) requestAnimationFrame(f); }; requestAnimationFrame(f); },5400)); }
+  desT.push(setTimeout(()=>s.classList.add("z3"),1700)); desT.push(setTimeout(()=>s.classList.add("z4"),6600)); /* 16-XII: mides → pausa → % i card → comparativa */       // cotes
+  desT.push(setTimeout(()=>{ if(page==="des"){ nxPlace(); s.classList.add("nxr"); } },6600)); desT.push(setTimeout(()=>{ if(page==="des"){ s.classList.add("cmp"); nxMove(); } },9400)); desT.push(setTimeout(()=>{ s.classList.add("go"); const t0=performance.now(), D=1500;
+    const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); n.textContent="−"+Math.round(34*e); if(k<1&&s.classList.contains("go")) requestAnimationFrame(f); }; requestAnimationFrame(f); },5000)); }
 $("#d-link").addEventListener("click",()=>{ soon(); });
 document.querySelectorAll(".fw:not(.f0)").forEach(i=>i.src=document.querySelector(".fw.f0").src);
 let instT=[], instI=null, instA=-1;
@@ -3800,9 +3804,9 @@ function desIntro(){ desT.forEach(clearTimeout); desT=[]; const s=$("#p-des"), v
   s.classList.remove("z1","z2","z3","z4","go","cmp","nxr"); void s.offsetWidth; n.textContent="0";
   try{ v.pause(); v.currentTime=0; }catch(e){}
   const after=()=>{ if(page!=="des"||s.classList.contains("z3")) return; s.classList.add("z3");
-    desT.push(setTimeout(()=>s.classList.add("z4"),2500));
-    /* comparativa NEXUS vs mercat, recol·locada sobre el perfil del header v01 */ desT.push(setTimeout(()=>{ if(page==="des"){ nxPlace(); s.classList.add("nxr"); } },4300)); desT.push(setTimeout(()=>{ if(page==="des"){ s.classList.add("cmp"); nxMove(); } },8300)); desT.push(setTimeout(()=>{ s.classList.add("go"); const t0=performance.now(), D=1500;
-      const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); n.textContent="−"+Math.round(34*e); if(k<1&&s.classList.contains("go")) requestAnimationFrame(f); }; requestAnimationFrame(f); },2500)); };
+    desT.push(setTimeout(()=>s.classList.add("z4"),5200)); /* 16-XII: mides → pausa → % i card → comparativa */
+    /* comparativa NEXUS vs mercat, recol·locada sobre el perfil del header v01 */ desT.push(setTimeout(()=>{ if(page==="des"){ nxPlace(); s.classList.add("nxr"); } },5200)); desT.push(setTimeout(()=>{ if(page==="des"){ s.classList.add("cmp"); nxMove(); } },9000)); desT.push(setTimeout(()=>{ s.classList.add("go"); const t0=performance.now(), D=1500;
+      const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); n.textContent="−"+Math.round(34*e); if(k<1&&s.classList.contains("go")) requestAnimationFrame(f); }; requestAnimationFrame(f); },3600)); };
   v.onended=after;
   desT.push(setTimeout(()=>{ s.classList.add("z2"); const p=v.play(); if(p) p.catch(()=>after()); },300));
   const fb=()=>{ if(s.classList.contains("z3")) return; if(!v.paused&&!v.ended&&v.currentTime<v.duration-.05){ desT.push(setTimeout(fb,400)); return; } after(); }; desT.push(setTimeout(fb,6500)); }   // per si el vídeo no es pot reproduir
@@ -3963,7 +3967,7 @@ i.addEventListener("touchmove",e=>{if(y0===null)return;const y=e.touches[0].clie
 i.addEventListener("touchend",()=>{if(y0===null)return;let tot=s0+(y0-ly)/k;y0=null;const step=()=>{if(Math.abs(v)<.02)return;tot+=v*16;v*=.94;apply(tot);raf=requestAnimationFrame(step);};step();});
 })();</script><script>/* 16-XII: Design mòbil — el −34% en una franja entre el subtítol i el vídeo (blanc). El vídeo, el gràfic i les mides baixen d'entrada el que calgui (càlcul únic, sense moviment) */
 (()=>{const P=document.getElementById("p-des"),st=document.getElementById("stage");if(!P||!st)return;const d=P.querySelector(".dstat");if(!d)return;
-const set=(k,v)=>d.style.setProperty(k,v,"important"); const GAP=56, GAP2=90; let it0=null;
+const set=(k,v)=>d.style.setProperty(k,v,"important"); const GAP=56, GAP2=170; let it0=null;
 const G=()=>[...P.querySelectorAll(".lnd-hdr,.dzoom,.dcmp,.nxbox")];
 function fit(){ if(!document.body.classList.contains("mob"))return; const K=st.getBoundingClientRect().width/1080;if(!K)return;
   const sr=st.getBoundingClientRect(), sub=P.querySelector(".head .sub"); if(!sub||!sub.offsetHeight)return;

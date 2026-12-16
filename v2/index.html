@@ -1397,7 +1397,7 @@ body>.book{right:max(var(--m,32px),calc((100vw - 1560px) / 2))!important}
 }
 #home.nop .head>*{transition:none!important}
 #des .stat{transition:opacity .8s ease!important}
-#des.done .stat{transition-delay:1.8s!important}
+#des.done .stat{transition-delay:3.4s!important}
 .dcm .nx img{left:48.3%!important;top:50%!important;width:66%!important}
 /* AI 02/03: porta enfosquida de manera uniforme (sense requadre ni màscara) */
 @media (min-width:560px) and (min-aspect-ratio:21/20){
@@ -1789,7 +1789,7 @@ body>.book{right:var(--m,32px)!important}
 /* 16-XII: a Design (escriptori) la card i el −34% apareixen alhora */
 @media (min-width:560px) and (min-aspect-ratio:21/20){
   #des .side.r .card{opacity:0;translate:0 14px;transition:opacity .8s ease,translate .9s var(--door,ease)!important}
-  #des.done .side.r .card{opacity:1;translate:0 0;transition-delay:1.8s,1.8s!important}
+  #des.done .side.r .card{opacity:1;translate:0 0;transition-delay:3.4s,3.4s!important}
 }
 
 /* 16-XII: mesures de Design com a mòbil (línia fina en L enganxada a la peça) */
@@ -2081,7 +2081,7 @@ function playOnce(id,fwd){ const v=$("#v-"+id); load(v);
 /* Design i Installation 16:9: un cop el vídeo té imatge, s'amaga el pòster de sota (si no, es veu a les vores fosses) */
 ["des","inst","mod"].forEach(id=>{ const v=$("#v-"+id), im=v&&v.parentElement.querySelector("img"); if(v&&im){ const h=()=>{ if(v.readyState>=2) im.style.opacity=0; }; ["playing","seeked","loadeddata"].forEach(e=>v.addEventListener(e,h)); } });
 $("#v-des").addEventListener("ended",()=>{ const s=$("#des"); if(s.classList.contains("done")) return; s.classList.add("done");
-  const n=$("#dpct"); n.textContent="−0"; setTimeout(()=>{ const t0=performance.now(); const f=t=>{ const k=Math.min(1,(t-t0)/1500), e=1-Math.pow(1-k,3); n.textContent="−"+Math.round(34*e); if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); },1900); });
+  const n=$("#dpct"); n.textContent="−0"; setTimeout(()=>{ const t0=performance.now(); const f=t=>{ const k=Math.min(1,(t-t0)/1500), e=1-Math.pow(1-k,3); n.textContent="−"+Math.round(34*e); if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); },3500); }); /* 16-XII: mides → pausa → % i card → comparativa */
 { const T=$("#tech"), D=T.querySelector(".tdet");
   const close=()=>{ D.classList.remove("in2"); D.style.transform=""; D.style.opacity=""; D.style.transition=""; T.classList.remove("open"); D.setAttribute("aria-hidden","true"); $$("#tech .fig").forEach(x=>x.setAttribute("aria-expanded","false")); };
   window.__techClose=close;
@@ -2530,7 +2530,7 @@ if(FP){ addEventListener("scroll",()=>{ if(scrollX||scrollY) scrollTo(0,0); }); 
     const run=()=>{ reset(); if(!MQ.matches) return; base=geo(); if(!base) return; const by=base.y+base.h, x=base.x+base.w*.187, y=base.y, w=base.w*.814, h=base.h;
       nx.style.transition="none"; put(nx,x,y,w,h); void nx.offsetWidth; nx.style.transition="";
       put(ga,x,by-h*.77,w,h*.77); put(gb,x,by-h*.972,w*.882,h*.972);
-      T.push(setTimeout(()=>S.classList.add("c1"),3000)); T.push(setTimeout(()=>{ S.classList.add("c2"); put(nx,x,by-h*.637,w*.76,h*.637); },5900)); };
+      T.push(setTimeout(()=>S.classList.add("c1"),5200)); T.push(setTimeout(()=>{ S.classList.add("c2"); put(nx,x,by-h*.637,w*.76,h*.637); },7600)); };
     let on2=false; new MutationObserver(()=>{ const d=S.classList.contains("done")&&S.classList.contains("act"); if(d&&!on2){ on2=true; run(); } else if(!d&&on2){ on2=false; reset(); } }).observe(S,{attributes:true,attributeFilter:["class"]});
     /* 1-XII: en redimensionar, la comparativa es recol·loca a l'estat on és (sense tornar a animar) */
     const relay=()=>{ if(!on2||!MQ.matches) return; const g=geo(); if(!g) return; const by=g.y+g.h, x=g.x+g.w*.187, y=g.y, w=g.w*.814, h=g.h;
