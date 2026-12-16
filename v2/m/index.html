@@ -3945,10 +3945,12 @@ window.__stRun=run; addEventListener('resize',kick); setInterval(run,500); run()
   N.addEventListener("click",e=>{ e.stopPropagation(); const a=c.get(); if(a<c.n-1) c.go(a+1); });
   setInterval(upd,250); window.addEventListener("resize",upd); });
 })();
-</script><script>/* 16-XII: scroll tàctil manual de la card de Technology (iOS no deixava fer scroll) */
-(()=>{const d=document.getElementById("detail");if(!d)return;const i=d.querySelector(".in");if(!i)return;let y0=null,s0=0,v=0,lt=0,ly=0,raf=0;
-i.addEventListener("touchstart",e=>{if(!d.classList.contains("scr"))return;cancelAnimationFrame(raf);y0=e.touches[0].clientY;ly=y0;lt=performance.now();s0=i.scrollTop;v=0;},{passive:true});
-i.addEventListener("touchmove",e=>{if(y0===null)return;const y=e.touches[0].clientY,k=d.getBoundingClientRect().height/d.offsetHeight||1,now=performance.now();i.scrollTop=s0+(y0-y)/k;v=((ly-y)/k)/Math.max(1,now-lt);ly=y;lt=now;e.preventDefault();e.stopPropagation();},{passive:false});
-i.addEventListener("touchend",()=>{if(y0===null)return;y0=null;const step=()=>{if(Math.abs(v)<.02)return;i.scrollTop+=v*16;v*=.94;raf=requestAnimationFrame(step);};step();});
+</script><script>/* 16-XII: scroll tàctil manual de la card de Technology; en arribar al final continua amb la pàgina */
+(()=>{const d=document.getElementById("detail");if(!d)return;const i=d.querySelector(".in");if(!i)return;const H=()=>document.querySelector("#m-ui .holder");
+let y0=null,s0=0,h0=0,v=0,lt=0,ly=0,raf=0,k=1;
+const apply=tot=>{const mx=i.scrollHeight-i.clientHeight,c=Math.max(0,Math.min(mx,tot));i.scrollTop=c;const h=H();if(h)h.scrollTop=h0+(tot-c)*k;};
+i.addEventListener("touchstart",e=>{if(!d.classList.contains("scr"))return;cancelAnimationFrame(raf);y0=e.touches[0].clientY;ly=y0;lt=performance.now();s0=i.scrollTop;const h=H();h0=h?h.scrollTop:0;k=d.getBoundingClientRect().height/d.offsetHeight||1;v=0;},{passive:true});
+i.addEventListener("touchmove",e=>{if(y0===null)return;const y=e.touches[0].clientY,now=performance.now();apply(s0+(y0-y)/k);v=((ly-y)/k)/Math.max(1,now-lt);ly=y;lt=now;e.preventDefault();e.stopPropagation();},{passive:false});
+i.addEventListener("touchend",()=>{if(y0===null)return;let tot=s0+(y0-ly)/k;y0=null;const step=()=>{if(Math.abs(v)<.02)return;tot+=v*16;v*=.94;apply(tot);raf=requestAnimationFrame(step);};step();});
 })();</script></body>
 </html>
