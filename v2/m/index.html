@@ -3510,16 +3510,12 @@ function layout(k){ // coloca el panel centrado en la zona del producto
     const inn=detail.querySelector(".in"); if(inn){ const cs=getComputedStyle(detail); inn.style.height=sc?(hh-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))+"px":""; inn.scrollTop=0; }
     const ft=document.getElementById("mft"), fr=ft?ft.getBoundingClientRect():null, fh=fr?Math.max(0,(innerHeight-fr.top)/K):0, top=Math.round(((hv?Math.min(hv.getBoundingClientRect().bottom,innerHeight):innerHeight)-sr.top)/K-fh-hh-40); /* 16-XII: segons on és la persona (scroll) */ /* 16-XII: només resta el peu si és visible */
     const f={x:80,y:Math.max(680,top),w:920,h:hh}; box(f); return f; }
-  if(page==="ai"&&k==="predict"&&document.body.classList.contains("mob")){ /* 16-XII: primer el mòbil (mida com a Installation), sota la card compacta amb scroll */
+  if(page==="ai"&&k==="predict"&&document.body.classList.contains("mob")){ /* 16-XII: primer el mòbil (mida com a Installation), sota la card amb tot el text (es fa scroll de pàgina) */
     { const i0=detail.querySelector(".in"); if(i0) i0.style.height=""; } detail.classList.remove("scr");
-    const sr=stage.getBoundingClientRect(), K=sr.width/1080||1, P=document.getElementById("p-ai"), g=P&&P.querySelector(".aiph"), hd=P&&P.querySelector(".head h1"), hv=document.querySelector("#m-ui .holder");
-    const vis=((hv?Math.min(hv.getBoundingClientRect().bottom,innerHeight):innerHeight)-sr.top)/K;
+    const sr=stage.getBoundingClientRect(), K=sr.width/1080||1, P=document.getElementById("p-ai"), g=P&&P.querySelector(".aiph"), hd=P&&P.querySelector(".head h1");
     const hb=hd?(hd.getBoundingClientRect().bottom-sr.top)/K:420, gw=(g&&g.offsetWidth)||600, gh=(g&&g.offsetHeight)||1200;
-    const pTop=Math.round(hb+40); let sc=470/gw; const h0=detail.offsetHeight; let y=Math.round(pTop+gh*sc+36);
-    if(vis-30-y<250){ sc=Math.max(.3,(vis-30-250-36-pTop)/gh); y=Math.round(pTop+gh*sc+36); }
-    window.__phL={top:pTop,sc}; const hh=Math.min(h0,Math.max(260,Math.round(vis-30-y))), scr=h0>hh+4; detail.classList.toggle("scr",scr);
-    const inn=detail.querySelector(".in"); if(inn){ const cs=getComputedStyle(detail); inn.style.height=scr?(hh-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))+"px":""; inn.scrollTop=0; }
-    const f={x:80,y,w:920,h:hh}; box(f); return f; }
+    const pTop=Math.round(hb+40), sc=470/gw, y=Math.round(pTop+gh*sc+36); window.__phL={top:pTop,sc};
+    const f={x:80,y,w:920,h:detail.offsetHeight}; box(f); return f; }
   detail.classList.remove("scr"); { const inn=detail.querySelector(".in"); if(inn) inn.style.height=""; }
   const h=detail.offsetHeight, top=(page==="ai")?((k==="predict"||k==="data")?660:Math.round((k==="secure"?1680:1690)-h)):Math.round(Math.max(680,Math.min(1215-h/2,1880-h)));
   const f={x:80,y:top,w:920,h}; box(f); return f;
@@ -3825,9 +3821,9 @@ function desIntro(){ desT.forEach(clearTimeout); desT=[]; const s=$("#p-des"), v
   s.classList.remove("z1","z2","z3","z4","go","cmp","nxr"); void s.offsetWidth; n.textContent="0";
   try{ v.pause(); v.currentTime=0; }catch(e){}
   const after=()=>{ if(page!=="des"||s.classList.contains("z3")) return; s.classList.add("z3");
-    desT.push(setTimeout(()=>s.classList.add("z4"),5200)); /* 16-XII: mides → pausa → % i card → comparativa */
-    /* comparativa NEXUS vs mercat, recol·locada sobre el perfil del header v01 */ desT.push(setTimeout(()=>{ if(page==="des"){ nxPlace(); s.classList.add("nxr"); } },5200)); desT.push(setTimeout(()=>{ if(page==="des"){ s.classList.add("cmp"); nxMove(); } },9000)); desT.push(setTimeout(()=>{ s.classList.add("go"); const t0=performance.now(), D=1500;
-      const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); n.textContent="−"+Math.round(34*e); if(k<1&&s.classList.contains("go")) requestAnimationFrame(f); }; requestAnimationFrame(f); },3600)); };
+    desT.push(setTimeout(()=>s.classList.add("z4"),4600)); /* 16-XII: mides → pausa → % i card → comparativa */
+    /* comparativa NEXUS vs mercat, recol·locada sobre el perfil del header v01 */ desT.push(setTimeout(()=>{ if(page==="des"){ nxPlace(); s.classList.add("nxr"); } },4600)); desT.push(setTimeout(()=>{ if(page==="des"){ s.classList.add("cmp"); nxMove(); } },8400)); desT.push(setTimeout(()=>{ s.classList.add("go"); const t0=performance.now(), D=1500;
+      const f=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3); n.textContent="−"+Math.round(34*e); if(k<1&&s.classList.contains("go")) requestAnimationFrame(f); }; requestAnimationFrame(f); },2800)); };
   v.onended=after;
   desT.push(setTimeout(()=>{ s.classList.add("z2"); const p=v.play(); if(p) p.catch(()=>after()); },300));
   const fb=()=>{ if(s.classList.contains("z3")) return; if(!v.paused&&!v.ended&&v.currentTime<v.duration-.05){ desT.push(setTimeout(fb,400)); return; } after(); }; desT.push(setTimeout(fb,6500)); }   // per si el vídeo no es pot reproduir
@@ -3941,7 +3937,7 @@ function run(){ if(!document.body.classList.contains('mob'))return; const K=st.g
   })();
   conf.forEach(([pid,wrapSel,cardSel,dotSel,firstSel])=>{ const P=document.getElementById(pid); if(!P)return; const wrap=P.querySelector(wrapSel); if(!wrap)return;
     let limit=ctaTop-G2; if(pid==='p-des'&&P.classList.contains('on')&&window.__desDY){ NEED=Math.max(NEED,window.__desDY); } /* 16-XII: Design baixa el vídeo i la card (la pàgina s'allarga) */
-    if(dotSel){ const d=P.querySelector(dotSel); if(d){ const dh=d.offsetHeight||130; const ISA=(pid==='p-inst'&&P.classList.contains('app')); let dt=ctaTop-G2-dh-(ISA?170:0); if(pid==='p-mod'||(pid==='p-inst'&&!ISA)){ const hv=document.querySelector('#m-ui .holder'); const vb=hv?hv.clientHeight/K:BASE; dt=Math.round(Math.min(ctaTop-dh, vb-dh-30)); } /* 16-XII: carrusel una mica més amunt */ d.style.setProperty('top',dt+'px','important'); limit=dt-((pid==='p-mod'||(pid==='p-inst'&&!ISA))?8:G1); } }
+    if(dotSel){ const d=P.querySelector(dotSel); if(d){ const dh=d.offsetHeight||130; const ISA=(pid==='p-inst'&&P.classList.contains('app')); let dt=ctaTop-G2-dh-(ISA?170:0); if(pid==='p-mod'||(pid==='p-inst'&&!ISA)){ const hv=document.querySelector('#m-ui .holder'); const vb=hv?hv.clientHeight/K:BASE; dt=Math.round(Math.min(ctaTop-dh, vb-dh-12)); } /* 16-XII: carrusel una mica més amunt */ d.style.setProperty('top',dt+'px','important'); limit=dt-((pid==='p-mod'||(pid==='p-inst'&&!ISA))?8:G1); } }
     /* 10-XII: abans que hi hagi targeta activa (entrada a la secció) es col·loca amb la primera, perquè després no llisqui */ const card=P.querySelector(cardSel)||(firstSel&&P.querySelector(firstSel)); if(!card||card.offsetHeight===0){ if(!P.classList.contains('on')&&!P.classList.contains('enter')){ wrap.style.removeProperty('translate'); delete wrap.dataset.ty; } return; }
     const cur=parseFloat(wrap.dataset.ty||0); const sr=st.getBoundingClientRect();
     /* 10-XII: posició de maquetació (offsetTop), no la visual: mentre la targeta s'anima (entrada, escala) la mesura visual canviava i la targeta saltava */
