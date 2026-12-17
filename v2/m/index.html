@@ -4047,5 +4047,11 @@ function fit(){ prep(); document.querySelectorAll("#iswrap .is:not(.isapp)").for
     if(lines>4&&lh){ const first=w.children[0], l1=parseFloat(getComputedStyle(first).lineHeight)||lh; const n1=Math.min(4,Math.round(first.offsetHeight/l1)); let hgt=n1*l1; if(n1<4){ const sec=w.children[1]; const l2=parseFloat(getComputedStyle(sec).lineHeight)||lh; hgt+= (sec.offsetTop-first.offsetTop-first.offsetHeight) + (4-n1)*l2; } w.style.maxHeight=Math.round(hgt+56)+"px"; w.classList.add("scr"); }
     w.dataset.done="1"; upd(c); }); }
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>setTimeout(fit,300)); setInterval(fit,800); addEventListener("resize",()=>{ document.querySelectorAll("#iswrap .isc").forEach(w=>w.dataset.done=""); fit(); });
-})();</script></body>
+})();</script><style>/* 17-XII home: cap etiqueta trepitja un cercle (mòbils amb lletra ampliada o autoajust de text) */html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html body.mob #stage .tile b{white-space:nowrap}html body.mob #stage .tile.t4 b{white-space:normal}</style>
+<script>/* 17-XII: si alguna etiqueta de la home toca un cercle o una altra etiqueta, s'encongeix fins que no es toquin */
+(function(){function fit(){var T=[].slice.call(document.querySelectorAll('#p-home .tile'));if(!T.length)return;var L=T.map(function(t){return t.querySelector('b')}),R=T.map(function(t){return t.querySelector('.ring')});L.forEach(function(b){b.style.removeProperty('font-size')});
+function hit(a,c){return a.left<c.right-1&&c.left<a.right-1&&a.top<c.bottom-1&&c.top<a.bottom-1}
+for(var k=0;k<14;k++){var bad=false;for(var i=0;i<L.length;i++){var a=L[i].getBoundingClientRect();for(var j=0;j<T.length;j++){if(j===i)continue;if(hit(a,R[j].getBoundingClientRect())||hit(a,L[j].getBoundingClientRect())){bad=true;break}}if(bad)break}if(!bad)break;L.forEach(function(b){var f=parseFloat(getComputedStyle(b).fontSize);b.style.setProperty('font-size',(f*0.94)+'px','important')})}}
+var tm;function q(){clearTimeout(tm);tm=setTimeout(fit,150)}addEventListener('load',q);addEventListener('resize',q);document.fonts&&document.fonts.ready.then(q);setTimeout(q,1500);})();</script>
+</body>
 </html>
