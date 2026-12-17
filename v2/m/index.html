@@ -2804,8 +2804,9 @@ body:has(#p-ai.ph) .bcta{z-index:30}
 .mfx .mcon .lb{left:166px;right:auto;top:568px;transform:translateX(-50%);font:400 46px/1.32 Raleway,sans-serif;letter-spacing:.01em;text-transform:none;text-align:center;text-shadow:none}
 .mfx .msen{left:0;top:0;width:1080px;height:1920px}
 .msen .scn{position:absolute;inset:0;mix-blend-mode:screen;opacity:0;transition:opacity 1s ease .2s;
-  background:linear-gradient(180deg,rgba(160,178,255,.75) 42%,rgba(66,86,249,.35) 75%,rgba(66,86,249,.12));
+  background:linear-gradient(180deg,rgba(201,210,255,.95) 42%,rgba(108,125,255,.55) 62%,rgba(66,86,249,.22));
   clip-path:polygon(540px 820px,720px 1210px,360px 1210px)}
+.msen .scn{filter:none}.msen:has(.scn){}
 #p-mod.ms3 .msen .scn{opacity:1;animation:mscan 3.4s cubic-bezier(.45,0,.55,1) .4s infinite alternate}
 @keyframes mscan{0%{clip-path:polygon(540px 820px,720px 1210px,360px 1210px)}25%{clip-path:polygon(540px 820px,810px 1210px,450px 1210px)}75%{clip-path:polygon(540px 820px,630px 1210px,270px 1210px)}100%{clip-path:polygon(540px 820px,720px 1210px,360px 1210px)}}
 .msen .sd{position:absolute;left:540px;top:818px;width:44px;height:7px;translate:-50% -50%;border-radius:4px;background:#AEB8FF;box-shadow:0 0 14px 3px rgba(66,86,249,.9);opacity:0;transition:opacity .5s ease}
@@ -4073,5 +4074,6 @@ var tm;function q(){clearTimeout(tm);tm=setTimeout(fit,150)}addEventListener('lo
 <style>/* 17-XII Technology · More moving power: taula de configuracions llegible al mòbil (mateixa mida que el text) */html body.mob #stage #d-spec .sh{font-size:44px!important;margin:10px 0 14px}html body.mob #stage #d-spec dl{display:block!important;font-size:44px!important;line-height:1.45;margin:0 0 30px}html body.mob #stage #d-spec dt{font-size:44px!important;white-space:normal;margin-top:18px}html body.mob #stage #d-spec dt:first-child{margin-top:0}html body.mob #stage #d-spec dd{font-size:44px!important;white-space:normal;margin:4px 0 0}html body.mob #stage #d-spec .sh b,html body.mob #stage #d-spec dd i{font-size:inherit!important}</style>
 <style>/* 17-XII: l'arc de la home amb l'alçada del disseny (1920), no la de l'escenari allargat, perquè passi pel centre dels cercles */html body.mob #stage #p-home .tiles .arc{height:1920px!important;bottom:auto!important}</style>
 <script>/* 17-XII: el contacte del peu també obre el formulari en finestra emergent, no en una pestanya nova */document.querySelectorAll("#mft .mfk").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); try{ const b=document.getElementById("mftb"); if(b&&b.getAttribute("aria-expanded")==="true") b.click(); openMeet(); }catch(_){ window.open(a.href,"_blank","noopener"); } }));</script>
+<style>/* 17-XII llum de Modular amb vores difuminades, com la d'AI features */html body.mob #stage .mfx .msen .scn{-webkit-mask-image:none}html body.mob #stage .mfx .msen{filter:blur(4px)}</style>
 </body>
 </html>
