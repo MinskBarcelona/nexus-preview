@@ -3144,6 +3144,11 @@ html body.mob #stage #p-ai .lnd-hdr,html body.mob #stage #p-ai .aibg,html body.m
 html body.mob #stage #p-inst.app #ivdoor{opacity:0!important}
 html body.mob #stage:not(.has-detail) #p-ai .chips .chip{translate:var(--sx,0px) var(--sy,0px)!important;transition:translate .6s cubic-bezier(.3,0,.2,1),opacity .4s ease}
 html body.mob #stage:not(.has-detail) #p-ai .chips{translate:0 calc(var(--aidy,0px) - var(--chup,0px))!important}
+html body.mob #stage #p-inst .is .isc{display:block;overflow:hidden;position:relative}
+html body.mob #stage #p-inst .is .isc.scr{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding-bottom:56px;-webkit-mask-image:linear-gradient(#000 calc(100% - 70px),transparent);mask-image:linear-gradient(#000 calc(100% - 70px),transparent)}
+html body.mob #stage #p-inst .is .isc.scr::-webkit-scrollbar{display:none}
+html body.mob #stage #p-inst .is .iscr{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:22px;letter-spacing:.2em;color:rgba(255,255,255,.85);pointer-events:none;transition:opacity .3s}
+html body.mob #stage #p-inst .is .isc>span{display:block}
 </style>
 </head>
 <body>
@@ -3514,12 +3519,19 @@ function layout(k){ // coloca el panel centrado en la zona del producto
     { const i0=detail.querySelector(".in"); if(i0) i0.style.height=""; } detail.classList.remove("scr");
     const sr=stage.getBoundingClientRect(), K=sr.width/1080||1, P=document.getElementById("p-ai"), g=P&&P.querySelector(".aiph"), hd=P&&P.querySelector(".head h1");
     const hb=hd?(hd.getBoundingClientRect().bottom-sr.top)/K:420, gw=(g&&g.offsetWidth)||600, gh=(g&&g.offsetHeight)||1200;
-    const pTop=Math.round(hb+40), sc=470/gw, y=Math.round(pTop+gh*sc+36); window.__phL={top:pTop,sc};
+    const pTop=Math.round(hb+40), sc=470/gw, y=Math.round(pTop+gh*sc+36); window.__phL={top:pTop,sc}; clamp4();
     const f={x:80,y,w:920,h:detail.offsetHeight}; box(f); return f; }
   detail.classList.remove("scr"); { const inn=detail.querySelector(".in"); if(inn) inn.style.height=""; }
+  if(page==="ai") clamp4();
   const h=detail.offsetHeight, top=(page==="ai")?((k==="predict"||k==="data")?660:Math.round((k==="secure"?1680:1690)-h)):Math.round(Math.max(680,Math.min(1215-h/2,1880-h)));
   const f={x:80,y:top,w:920,h}; box(f); return f;
 }
+/* 17-XII: cards de més de 4 línies → scroll intern (mòbil) */
+function clamp4(){ const inn=detail.querySelector(".in"); if(!inn||!document.body.classList.contains("mob")) return 0; inn.style.height=""; detail.classList.remove("scr");
+  const txt=[...inn.querySelectorAll("p,span,div")].filter(e=>e.offsetHeight&&!e.querySelector("p,span,div")&&e.textContent.trim().length>40); if(!txt.length) return 0;
+  const t0=txt[0], lh=parseFloat(getComputedStyle(t0).lineHeight)||parseFloat(getComputedStyle(t0).fontSize)*1.3; let lines=0; txt.forEach(e=>{ lines+=Math.round(e.offsetHeight/(parseFloat(getComputedStyle(e).lineHeight)||lh)); });
+  if(lines<=4) return 0; const ir=inn.getBoundingClientRect(), tr=t0.getBoundingClientRect(), K=ir.height/inn.offsetHeight||1; const head=(tr.top-ir.top)/K;
+  inn.style.height=Math.round(head+4*lh+18)+"px"; inn.scrollTop=0; detail.classList.add("scr"); return 1; }
 const GROW=d=>`left ${d}s ${DOOR},top ${d}s ${DOOR},width ${d}s ${DOOR},height ${d}s ${DOOR}`;
 function fromChip(k,f){const c=chipOf(k);return `translate(${c.offsetLeft-f.x}px,${c.offsetTop-f.y}px) scale(${c.offsetWidth/f.w},${c.offsetHeight/f.h})`;}
 const AITR=[[5.0,1049,1341,1016,1078,943],[6.0,1048,1342,1014,1078,928],[7.0,1047,1343,1012,1078,912],[8.0,1046,1344,1006,1078,896],[9.0,1047,1344,1000,1078,894],[10.0,1045,1345,988,1078,891],[11.0,1040,1346,974,1078,890],[12.0,1034,1348,961,1078,888],[13.0,1025,1350,948,1078,887],[14.0,1011,1353,932,1078,887],[15.0,998,1356,920,1078,888],[16.0,987,1359,908,1078,890],[17.0,976,1362,896,1078,891],[18.0,966,1364,885,1074,891],[19.0,959,1366,877,1067,890],[20.0,952,1368,871,1056,888],[21.0,947,1369,866,1040,886],[22.0,938,1370,861,1023,883],[23.0,929,1370,855,1006,880],[24.0,917,1370,843,991,878],[25.0,902,1371,826,978,878],[26.0,885,1372,807,968,877],[27.0,870,1375,787,960,878],[28.0,856,1378,769,954,879],[29.0,844,1381,757,949,880],[30.0,833,1384,750,942,880],[31.0,824,1387,746,933,880],[32.0,817,1389,745,920,879],[33.0,810,1391,742,904,877],[34.0,802,1392,732,888,874],[35.0,794,1393,720,875,871],[36.0,782,1394,704,864,868],[37.0,771,1394,688,856,866],[38.0,752,1397,666,850,865],[39.0,732,1400,648,845,865],[40.0,712,1404,630,839,866],[41.0,696,1408,616,834,867],[42.0,675,1412,597,824,868],[43.0,661,1415,584,812,868],[44.0,650,1418,574,798,866],[45.0,641,1420,564,780,865],[46.0,632,1421,554,757,859],[47.0,626,1422,547,735,854],[48.0,618,1422,538,712,848],[49.0,606,1422,524,692,844],[50.0,590,1422,502,674,840],[51.0,571,1424,476,661,842],[52.0,549,1426,448,651,844],[53.0,527,1430,422,645,847],[54.0,506,1435,400,637,850],[55.0,488,1439,387,631,852],[56.0,473,1443,380,622,852],[57.0,462,1446,376,608,851],[58.0,452,1448,373,586,848],[59.0,445,1448,367,563,845],[60.0,435,1450,355,538,842],[61.0,428,1451,343,516,838],[62.0,409,1454,320,497,836],[63.0,383,1458,290,486,834],[64.0,352,1464,259,478,834],[65.0,324,1469,233,472,834],[66.0,290,1475,204,462,835],[67.0,264,1480,182,452,835],[68.0,244,1484,166,438,835],[69.0,231,1488,155,420,834],[70.0,218,1491,142,396,832],[71.0,212,1493,132,368,830],[72.0,208,1494,122,339,826],[73.0,203,1494,109,310,822],[74.0,192,1494,92,284,819],[75.0,175,1494,68,266,817],[76.0,156,1496,45,254,816],[77.0,140,1500,24,247,816],[78.0,128,1504,9,244,816],[79.0,122,1507,0,243,817]];
@@ -4015,5 +4027,20 @@ function fit(){ if(!document.body.classList.contains("mob")||!P.classList.contai
   const K=st.getBoundingClientRect().width/1080, sub=P.querySelector(".head .sub"); if(!K||!sub)return; const cur=parseFloat(P.style.getPropertyValue("--chup"))||0;
   const top=Math.min(...cs.map(c=>c.getBoundingClientRect().top)), room=(top-sub.getBoundingClientRect().bottom)/K-80+cur; /* sempre un marge sota el subtítol */
   const up=Math.round(Math.max(0,Math.min(70,room))); if(Math.abs(up-cur)>2) P.style.setProperty("--chup",up+"px"); }
-setInterval(fit,500);addEventListener("resize",fit);})();</script></body>
+setInterval(fit,500);addEventListener("resize",fit);})();</script><script>/* 17-XII: Installation mòbil — cards de més de 4 línies amb scroll intern (com Technology) */
+(()=>{ if(!document.body.classList.contains("mob")) return; const H=()=>document.querySelector("#m-ui .holder");
+function touchScroll(sc,box){ let y0=null,s0=0,h0=0,v=0,lt=0,ly=0,raf=0,k=1,chain=0; const mx=()=>Math.max(0,sc.scrollHeight-sc.clientHeight);
+  const apply=t=>{const m=mx(),q=Math.max(0,Math.min(m,t));sc.scrollTop=q;const h=H();if(h&&chain&&((chain>0&&t>m)||(chain<0&&t<0)))h.scrollTop=h0+(t-q)*k;};
+  sc.addEventListener("touchstart",e=>{if(mx()<2)return;cancelAnimationFrame(raf);y0=e.touches[0].clientY;ly=y0;lt=performance.now();s0=sc.scrollTop;const h=H();h0=h?h.scrollTop:0;k=box.getBoundingClientRect().height/box.offsetHeight||1;v=0;chain=s0>=mx()-2?1:(s0<=1?-1:0);},{passive:true});
+  sc.addEventListener("touchmove",e=>{if(y0===null)return;const y=e.touches[0].clientY,n=performance.now(),dy=(y0-y)/k;if(Math.abs(dy)<4&&!sc.dataset.v)return;sc.dataset.v=1;if((chain>0&&dy<0)||(chain<0&&dy>0))chain=0;apply(s0+dy);v=((ly-y)/k)/Math.max(1,n-lt);ly=y;lt=n;e.preventDefault();e.stopPropagation();},{passive:false});
+  sc.addEventListener("touchend",()=>{if(y0===null)return;delete sc.dataset.v;let t=s0+(y0-ly)/k;y0=null;const step=()=>{if(Math.abs(v)<.02)return;t+=v*16;v*=.94;apply(t);raf=requestAnimationFrame(step);};step();}); }
+function prep(){ document.querySelectorAll("#iswrap .is:not(.isapp)").forEach(c=>{ if(c.querySelector(".isc")) return; const parts=[...c.querySelectorAll(":scope>.ix,:scope>.ib")]; if(!parts.length) return;
+    const w=document.createElement("div"); w.className="isc"; parts[0].before(w); parts.forEach(e=>w.appendChild(e)); const hint=document.createElement("div"); hint.className="iscr"; hint.innerHTML="SCROLL ↓"; c.appendChild(hint); touchScroll(w,c); w.addEventListener("scroll",()=>upd(c)); }); }
+function upd(c){ const w=c.querySelector(".isc"),h=c.querySelector(".iscr"); if(!w) return; h.style.opacity=(w.classList.contains("scr")&&w.scrollTop+w.clientHeight<w.scrollHeight-6)?"1":"0"; }
+function fit(){ prep(); document.querySelectorAll("#iswrap .is:not(.isapp)").forEach(c=>{ const w=c.querySelector(".isc"); if(!w||!c.offsetWidth) return; if(w.dataset.done==="1"){ upd(c); return; }
+    w.style.maxHeight=""; w.classList.remove("scr"); let lines=0, lh=0; [...w.children].forEach(e=>{ const l=parseFloat(getComputedStyle(e).lineHeight)||32; if(!lh) lh=l; lines+=Math.round(e.offsetHeight/l); });
+    if(lines>4&&lh){ const first=w.children[0], l1=parseFloat(getComputedStyle(first).lineHeight)||lh; const n1=Math.min(4,Math.round(first.offsetHeight/l1)); let hgt=n1*l1; if(n1<4){ const sec=w.children[1]; const l2=parseFloat(getComputedStyle(sec).lineHeight)||lh; hgt+= (sec.offsetTop-first.offsetTop-first.offsetHeight) + (4-n1)*l2; } w.style.maxHeight=Math.round(hgt+56)+"px"; w.classList.add("scr"); }
+    w.dataset.done="1"; upd(c); }); }
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>setTimeout(fit,300)); setInterval(fit,800); addEventListener("resize",()=>{ document.querySelectorAll("#iswrap .isc").forEach(w=>w.dataset.done=""); fit(); });
+})();</script></body>
 </html>
