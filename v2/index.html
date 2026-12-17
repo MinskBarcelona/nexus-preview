@@ -2322,7 +2322,7 @@ ctl.ai=(()=>{ const S=$("#ai"), a=$("#v-ai"), b=$("#v-aic"), cards=$$("#ai .stac
     const draw=()=>{ if(v.readyState<2) return; beam(); syncBg();
       try{ if(bv&&bv.readyState>=2&&Math.abs(bv.currentTime-v.currentTime)<0.15) bx.drawImage(bv,0,0,bg.width,bg.height); else bx.drawImage(v,0,0,1280,720,0,0,bg.width,bg.height); }catch(e){}
       /* 17-XII Smart vision: la llum es fa amb la forma exacta del con del vídeo (mateixa amplada sempre), omplerta amb el mateix degradat i vores suaus que Connected */
-      if(false&&cfg.bm==="ai30y"&&box.__f&&box.__f[3]>0.01){ /* 17-XII: Smart vision només amb la llum original del vídeo */ try{ const f=box.__f, W=bg.width, H=bg.height, sx=W/1280, sy=H/720, ax=BT.a[0], ay=BT.a[1], w=f[1]*1.35+60;
+      if(cfg.bm==="ai30y"&&box.__f&&box.__f[3]>0.01){ /* 17-XII: Smart vision = llum del vídeo, retintada amb el mateix degradat i brillantor que Connected (sense vectors) */ try{ const f=box.__f, W=bg.width, H=bg.height, sx=W/1280, sy=H/720, ax=BT.a[0], ay=BT.a[1], w=f[1]*1.35+60;
         const oc=box.__oc||(box.__oc=document.createElement("canvas")); if(oc.width!==W/2){ oc.width=W/2; oc.height=H/2; } const o=oc.getContext("2d",{willReadFrequently:true});
         o.setTransform(1,0,0,1,0,0); o.globalCompositeOperation="source-over"; o.clearRect(0,0,oc.width,oc.height); o.setTransform(.5,0,0,.5,0,0); o.save(); o.beginPath(); o.moveTo(ax*sx,(ay-12)*sy); o.lineTo((f[0]+w)*sx,(f[2]+20)*sy); o.lineTo((f[0]-w)*sx,(f[2]+20)*sy); o.closePath(); o.clip();
         o.filter="blur(2px)"; o.drawImage(v,0,0,1280,720,0,0,W,H); o.restore(); o.filter="none";
