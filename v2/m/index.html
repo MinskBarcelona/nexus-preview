@@ -3810,7 +3810,9 @@ function desIntro(){ desT.forEach(clearTimeout); desT=[]; const s=$("#p-des"); s
 $("#d-link").addEventListener("click",()=>{ soon(); });
 document.querySelectorAll(".fw:not(.f0)").forEach(i=>i.src=document.querySelector(".fw.f0").src);
 let instT=[], instI=null, instA=-1;
-function instShow(n,user){ instA=n; const s=$("#p-inst"); if(user) $("#swhint2").classList.remove("on");
+/* 17-XII iPhone: al pas de l'app (Smarter maintenance) s'alliberen els vídeos de la porta perquè Safari no es quedi sense memòria; es recuperen en sortir */
+function ivMem(free){ ["iv1","iv2","iv3"].forEach(id=>{ const v=document.getElementById(id); if(!v) return; if(free){ if(v.getAttribute("src")){ v.dataset.src=v.getAttribute("src"); try{v.pause();}catch(e){} v.removeAttribute("src"); try{v.load();}catch(e){} } } else if(v.dataset.src&&!v.getAttribute("src")){ v.setAttribute("src",v.dataset.src); } }); }
+function instShow(n,user){ instA=n; ivMem(n===3); const s=$("#p-inst"); if(user) $("#swhint2").classList.remove("on");
   document.querySelectorAll("#iswrap .is").forEach((c,k)=>{ c.classList.toggle("on",k===n); c.classList.toggle("prev",k<n); });
   document.querySelectorAll("#isdots button").forEach((d,k)=>d.classList.toggle("on",k===n));
   s.classList.remove("f1","app","s0","s1","s2","s4"); void s.offsetWidth; if(n===0) s.classList.add("f1"); if(n===0||n===1||n===2||n===4) s.classList.add("s"+n); if(n===3){ s.classList.add("app"); appShow(0); } else if(appA>=0) appOff(); ivShow(n); }
