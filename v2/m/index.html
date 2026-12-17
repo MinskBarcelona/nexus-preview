@@ -3139,7 +3139,7 @@ html body.mob #stage #p-des .dcard{opacity:0;transition:opacity .8s ease}
 html body.mob #stage #p-des.go .dcard{opacity:1}
 html body.mob #stage #p-des .dstat{transition:opacity .8s ease!important}
 html body.mob #stage #p-des:not(.go) .dstat{opacity:0!important}
-html body.mob #stage:not(.has-detail) #p-ai .lnd-hdr,html body.mob #stage:not(.has-detail) #p-ai .aibg{translate:0 calc(var(--aidy,0px) + var(--chdn,0px))!important}html body.mob #stage:not(.has-detail) #p-ai .chips{translate:0 var(--aidy,0px)!important}
+html body.mob #stage:not(.has-detail) #p-ai .lnd-hdr,html body.mob #stage:not(.has-detail) #p-ai .aibg{translate:0 calc(var(--aidy,0px) + var(--chdn,0px))!important}html body.mob #stage #p-ai .lnd-hdr,html body.mob #stage #p-ai .aibg{translate:0 0;transition:translate .9s cubic-bezier(.45,0,.25,1),opacity .6s ease!important}html body.mob #stage:not(.has-detail) #p-ai .chips{translate:0 var(--aidy,0px)!important}
 html body.mob #stage #p-ai .lnd-hdr,html body.mob #stage #p-ai .aibg,html body.mob #stage #p-ai .chips{transition:translate .6s cubic-bezier(.3,0,.2,1)}
 html body.mob #stage #p-inst.app #ivdoor{opacity:0!important}
 html body.mob #stage:not(.has-detail) #p-ai .chips .chip{translate:var(--sx,0px) var(--sy,0px)!important;transition:translate .6s cubic-bezier(.3,0,.2,1),opacity .4s ease}
@@ -4031,9 +4031,11 @@ function fit(){ if(!document.body.classList.contains("mob")||!P.classList.contai
   const cy=box.reduce((a,b)=>a+b.y,0)/box.length;
   box.forEach(b=>{ const dy=Math.round((b.y-cy)*SP); const dx=b.x<540?-6:6; const nl=Math.max(36-b.l,Math.min(1044-(b.l+b.w),dx));
     b.c.style.setProperty("--sx",nl+"px"); b.c.style.setProperty("--sy",dy+"px"); });
-  const K=st.getBoundingClientRect().width/1080, sub=P.querySelector(".head .sub"); if(!K||!sub)return; const cur=parseFloat(P.style.getPropertyValue("--chup"))||0;
-  const top=Math.min(...cs.map(c=>c.getBoundingClientRect().top)), room=(top-sub.getBoundingClientRect().bottom)/K-80+cur; /* sempre un marge sota el subtítol */
-  const up=Math.round(Math.min(70,room)); /* en pantalles baixes pot ser negatiu: les cards (i la porta) baixen per no trepitjar el subtítol */ if(Math.abs(up-cur)>2){ P.style.setProperty("--chup",up+"px"); P.style.setProperty("--chdn",Math.max(0,-up)+"px"); } }
+  const sub=P.querySelector(".head .sub"); if(!sub)return; const cur=parseFloat(P.style.getPropertyValue("--chup"))||0;
+  const oy=e=>{ let y=0; while(e&&e!==st){ y+=e.offsetTop; e=e.offsetParent; } return y; }; /* posicions de maquetació (sense translate/animacions), en unitats de l'escenari */
+  const dy=parseFloat(getComputedStyle(P).getPropertyValue("--aidy"))||0;
+  const room=Math.min(...cs.map(c=>oy(c)))+dy-(oy(sub)+sub.offsetHeight)-80; /* sempre un marge sota el subtítol */
+  const up=Math.round(Math.min(70,room)); if(Math.abs(up-cur)>2){ P.style.setProperty("--chup",up+"px"); P.style.setProperty("--chdn",Math.min(110,Math.max(0,-up))+"px"); } }
 setInterval(fit,500);addEventListener("resize",fit);})();</script><script>/* 17-XII: Installation mòbil — cards de més de 4 línies amb scroll intern (com Technology) */
 (()=>{ if(!document.body.classList.contains("mob")) return; const H=()=>document.querySelector("#m-ui .holder");
 function touchScroll(sc,box){ let y0=null,s0=0,h0=0,v=0,lt=0,ly=0,raf=0,k=1,chain=0; const mx=()=>Math.max(0,sc.scrollHeight-sc.clientHeight);
