@@ -1506,7 +1506,7 @@ html #ft,html.fp #ft{display:block!important}
 #ft .ftt:hover i,#ft.open .ftt i{border-color:var(--blue,#4256F9);background:rgba(66,86,249,.18)}
 #ft .ftt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .45s var(--door,ease)}
 #ft.open .ftt svg{rotate:180deg}
-#ft .ftpan{position:absolute;left:0;right:0;bottom:var(--ft);z-index:1;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px);padding:clamp(22px,3vh,34px) max(var(--m,40px),calc((100vw - 1560px) / 2));
+#ft .ftpan{position:absolute;left:0;right:0;bottom:var(--ft);z-index:1;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,56px);padding:clamp(22px,3vh,34px) max(var(--m,40px),calc((100vw - 1560px) / 2));
   background:radial-gradient(40% 120% at 10% 0%,rgba(66,86,249,.18),transparent 70%),linear-gradient(180deg,rgba(8,12,40,.94),rgba(4,6,22,.97));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(66,86,249,.35);
   translate:0 100%;opacity:0;visibility:hidden;transition:translate .55s cubic-bezier(.3,0,.2,1),opacity .35s ease,visibility 0s .55s}
 #ft.open .ftpan{translate:0 0;opacity:1;visibility:visible;transition:translate .55s cubic-bezier(.3,0,.2,1),opacity .35s ease,visibility 0s}
@@ -1563,7 +1563,7 @@ html.fp .pin,html.fp .steps .pin{bottom:var(--ft)!important;height:auto!importan
   #tech#tech .cols{translate:-50% 5svh}
 }
 #ft .ftcx .ftk{margin-top:14px}
-#ft #ftpan{grid-template-columns:repeat(3,auto)!important;justify-content:space-between;column-gap:clamp(32px,4vw,72px)!important;text-align:left;align-items:start}
+#ft #ftpan{grid-template-columns:repeat(4,auto)!important;justify-content:space-between;column-gap:clamp(32px,4vw,72px)!important;text-align:left;align-items:start}
 #ft #ftpan .ftc:last-child{text-align:right}
 #ft #ftpan .ftc{padding:0;margin:0;border:0}
 #ft #ftpan .ftc b{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:500;margin-bottom:10px}
@@ -1817,7 +1817,7 @@ body>.book{right:var(--m,32px)!important}
   #ai.ph .phdoor{opacity:1}
   #ai#ai#ai#ai.ph .frame,#ai#ai#ai#ai.ph .ovf{opacity:0!important;transition:opacity .6s ease}
 }
-#ft .ftcp{margin-right:auto}#ft .ftlogo{height:34px;width:auto;display:block;margin:0 0 18px}</style>
+#ft .ftcp{margin-right:auto}#ft .ftlogo{height:40px;width:auto;display:block;margin:0}</style>
 </head>
 <body>
 <header class="top">
@@ -2611,7 +2611,8 @@ if(FP){ addEventListener("scroll",()=>{ if(scrollX||scrollY) scrollTo(0,0); }); 
 </script>
 <footer id="ft" aria-label="Legal information">
   <div class="ftpan" id="ftpan" role="region" aria-label="Manusa information">
-    <div class="ftc"><img class="ftlogo" src="assets/logo-ia.png" alt="Manusa intelligent access" height="34"><b>Contact</b><p>Av. de la Via Augusta, 85-87<br>08174 Sant Cugat del Vallès<br>Tel. <a href="tel:900827700">900 82 77 00</a><br>International <a href="tel:+34935915700">+34 93 591 57 00</a><br><a href="mailto:manusa@manusa.com">manusa@manusa.com</a></p></div>
+    <div class="ftc ftlg"><img class="ftlogo" src="assets/logo-ia.png" alt="Manusa intelligent access" height="34"></div>
+    <div class="ftc"><b>Contact</b><p>Av. de la Via Augusta, 85-87<br>08174 Sant Cugat del Vallès<br>Tel. <a href="tel:900827700">900 82 77 00</a><br>International <a href="tel:+34935915700">+34 93 591 57 00</a><br><a href="mailto:manusa@manusa.com">manusa@manusa.com</a></p></div>
     <div class="ftc"><b>Legal</b><p><a href="https://www.manusa.com/en/legal" target="_blank" rel="noopener">Legal notice and privacy policy</a><br><a href="https://www.manusa.com/en/gdpr" target="_blank" rel="noopener">Data protection</a><br><a href="https://www.manusa.com/en/cookie-policy" target="_blank" rel="noopener">Cookie list</a></p></div>
     <div class="ftc ftcx"><b>Get in touch</b><p>Talk to our team about Nexus.</p><a class="ftk" href="https://www.manusa.com/en/contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Contact</a></div>
     
