@@ -4054,5 +4054,6 @@ function hit(a,c){return a.left<c.right-1&&c.left<a.right-1&&a.top<c.bottom-1&&c
 for(var k=0;k<14;k++){var bad=false;for(var i=0;i<L.length;i++){var a=L[i].getBoundingClientRect();for(var j=0;j<T.length;j++){if(j===i)continue;if(hit(a,R[j].getBoundingClientRect())||hit(a,L[j].getBoundingClientRect())){bad=true;break}}if(bad)break}if(!bad)break;L.forEach(function(b){var f=parseFloat(getComputedStyle(b).fontSize);b.style.setProperty('font-size',(f*0.94)+'px','important')})}}
 var tm;function q(){clearTimeout(tm);tm=setTimeout(fit,150)}addEventListener('load',q);addEventListener('resize',q);document.fonts&&document.fonts.ready.then(q);setTimeout(q,1500);})();</script>
 <script>document.querySelectorAll("#mft .mfnx a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const B=document.getElementById("mftb");if(B.getAttribute("aria-expanded")==="true")B.click();try{__mGo(a.dataset.nx)}catch(_){}}));</script>
+<style>/* 17-XII Installation pas 1: porta una mica més avall; torna suau en passar a Fewer parts */#p-inst .lnd-hdr>video,#p-inst .lnd-hdr>canvas{transition:translate 2s cubic-bezier(.45,0,.25,1)}#p-inst.s0 .lnd-hdr>video,#p-inst.s0 .lnd-hdr>canvas{translate:0 90px}</style>
 </body>
 </html>
