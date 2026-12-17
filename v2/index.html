@@ -1333,13 +1333,13 @@ body>.book svg{width:18px;height:18px}
 .dcm .nx img{position:absolute;left:50%;top:55%;width:56%;translate:-50% -50%;opacity:0;transition:opacity 1s ease}
 .dcm .nx span{position:absolute;right:14px;top:10px;font:600 clamp(12px,1vw,16px) "FS Emeric",Raleway,sans-serif;letter-spacing:.14em;color:#fff;opacity:0;transition:opacity .8s ease}
 .dcm .t{position:absolute;right:12px;top:6px;font:300 clamp(16px,1.6vw,24px) "FS Emeric",Raleway,sans-serif;color:#fff;opacity:0;transition:opacity 1s ease}
-#des.c1 .dcm .nx rect{animation:dcD 1.2s cubic-bezier(.45,0,.35,1) forwards,dcF 1.8s ease 1.2s forwards}
+#des.c1 .dcm .nx rect{animation:dcD 1.2s cubic-bezier(.45,0,.35,1) forwards,dcF 1.8s ease 1.2s forwards,dcO .01s linear forwards}
 #des.c1 .dcm .nx img{opacity:1;transition-delay:1.2s}
 #des .frame .m9,#des .ov{transition:opacity 2.6s ease 1.4s}
 #des.c1 .frame .m9{opacity:.55}#des.c1 .ov,#des.c1 .ovf{opacity:0}
 #des.c2 .dcm .nx span{opacity:1;transition-delay:1.2s}
-#des.c2 .dcm .ga rect{animation:dcD 1.6s cubic-bezier(.65,0,.35,1) 1s forwards}
-#des.c2 .dcm .gb rect{animation:dcD 1.6s cubic-bezier(.65,0,.35,1) 2s forwards}
+#des.c2 .dcm .ga rect{animation:dcD 1.6s cubic-bezier(.65,0,.35,1) 1s forwards,dcO .01s linear 1s forwards}
+#des.c2 .dcm .gb rect{animation:dcD 1.6s cubic-bezier(.65,0,.35,1) 2s forwards,dcO .01s linear 2s forwards}
 #des.c2 .dcm .ga .t{opacity:1;transition-delay:2.4s}
 #des.c2 .dcm .gb .t{opacity:1;transition-delay:3.4s}
 #des:not(.c1) .dcm *{animation:none!important;transition:none!important}
@@ -1817,7 +1817,7 @@ body>.book{right:var(--m,32px)!important}
   #ai.ph .phdoor{opacity:1}
   #ai#ai#ai#ai.ph .frame,#ai#ai#ai#ai.ph .ovf{opacity:0!important;transition:opacity .6s ease}
 }
-#ft .ftcp{margin-right:auto}#ft #ftpan .ftc p{white-space:nowrap}@media (max-width:1200px){#ft #ftpan{column-gap:28px!important}#ft #ftpan .ftc p{font-size:12px}#ft .ftlogo{height:30px}}#ft .ftlogo{height:40px;width:auto;display:block;margin:0}/* 17-XII Installation pas 1: porta de perfil una mica més petita perquè no toqui el menú; torna a 1 suaument en passar a Fewer parts */#inst .frame .fy{transform-origin:50% 72%;transition:scale 2.2s cubic-bezier(.45,0,.25,1)}#inst.sl .frame .fy{scale:.86}/* 17-XII Installation: les vores del vídeo es fonen amb el fons amb un degradat el·líptic ample (no es veu el rectangle en cap pantalla) */#inst#inst#inst#inst:not(.appv) .frame .m9{-webkit-mask-image:radial-gradient(ellipse 56% 60% at 50% 48%,#000 58%,rgba(0,0,0,.55) 80%,transparent 100%)!important;mask-image:radial-gradient(ellipse 56% 60% at 50% 48%,#000 58%,rgba(0,0,0,.55) 80%,transparent 100%)!important}</style>
+#ft .ftcp{margin-right:auto}#ft #ftpan .ftc p{white-space:nowrap}@media (max-width:1200px){#ft #ftpan{column-gap:28px!important}#ft #ftpan .ftc p{font-size:12px}#ft .ftlogo{height:30px}}#ft .ftlogo{height:40px;width:auto;display:block;margin:0}/* 17-XII Installation pas 1: porta de perfil una mica més petita perquè no toqui el menú; torna a 1 suaument en passar a Fewer parts */#inst .frame .fy{transform-origin:50% 72%;transition:scale 2.2s cubic-bezier(.45,0,.25,1)}#inst.sl .frame .fy{scale:.86}/* 17-XII Installation: les vores del vídeo es fonen amb el fons amb un degradat el·líptic ample (no es veu el rectangle en cap pantalla) */#inst#inst#inst#inst:not(.appv) .frame .m9{-webkit-mask-image:radial-gradient(ellipse 56% 60% at 50% 48%,#000 58%,rgba(0,0,0,.55) 80%,transparent 100%)!important;mask-image:radial-gradient(ellipse 56% 60% at 50% 48%,#000 58%,rgba(0,0,0,.55) 80%,transparent 100%)!important}/* 17-XII Design: els requadres de la comparativa no deixen puntets abans de dibuixar-se */.dcm rect{opacity:0;width:calc(100% - 2px);height:calc(100% - 2px)}@keyframes dcO{to{opacity:1}}</style>
 </head>
 <body>
 <header class="top">
