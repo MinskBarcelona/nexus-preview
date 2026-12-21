@@ -3684,7 +3684,7 @@ const NAVP=["tech","mod","des","inst","ai"];
 document.querySelectorAll(".hnav").forEach(n=>n.querySelectorAll(".hi").forEach((b,i)=>b.addEventListener("click",()=>{ NAVP[i]?go(NAVP[i]):soon(); })));
 document.querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>{ (["tech","ai","mod","des","inst"].includes(b.dataset.go))?go(b.dataset.go):soon(); }));
 $(".logo").addEventListener("click",()=>go("home"));
-const MEET={en:"https://events.manusa.com/en/bau2027",de:"https://events.manusa.com/de/bau2027"};
+const MEET={en:"https://events.manusa.com/en/nexus-web",de:"https://events.manusa.com/de/nexus-web"};
 function openMeet(){ closeNow(); $("#meetf").src=MEET[lang]||MEET.en; $("#meetov").classList.add("on"); arm(); }
 function closeMeet(){ const o=$("#meetov"); if(!o.classList.contains("on")) return; o.classList.remove("on"); setTimeout(()=>{ if(!o.classList.contains("on")) $("#meetf").src="about:blank"; },600); }
 $(".bcta").addEventListener("click",openMeet);
