@@ -4076,5 +4076,12 @@ var tm;function q(){clearTimeout(tm);tm=setTimeout(fit,150)}addEventListener('lo
 <script>/* 17-XII: el contacte del peu també obre el formulari en finestra emergent, no en una pestanya nova */document.querySelectorAll("#mft .mfk").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); try{ const b=document.getElementById("mftb"); if(b&&b.getAttribute("aria-expanded")==="true") b.click(); openMeet(); }catch(_){ window.open(a.href,"_blank","noopener"); } }));</script>
 <style>/* 17-XII llum de Modular amb vores difuminades, com la d'AI features */html body.mob #stage .mfx .msen .scn{-webkit-mask-image:none}html body.mob #stage .mfx .msen{filter:blur(4px)}</style>
 <style>/* 21-XII Modular mòbil: el text de la targeta activa ha de rebre el dit perquè funcioni el scroll intern */html body.mob #stage #mcards .mc.on .mx.scr{pointer-events:auto!important;touch-action:none}</style>
+<style>/* 21-XII: mateixa mida de text a totes les caixes (la de Modular, Design i Installation): títol 46 / text 43 px d'escenari */
+html body.mob #stage .detail h2{font-size:46px!important;line-height:1.2!important}
+html body.mob #stage .detail .lead,html body.mob #stage .detail .body,html body.mob #stage .detail .sh,html body.mob #stage .detail dt,html body.mob #stage .detail dd,html body.mob #stage .detail p,html body.mob #stage .detail li{font-size:43px!important;line-height:1.4!important}
+html body.mob #stage #p-inst .is .ib{font-size:43px!important;line-height:1.4!important}
+html body.mob #stage #p-tech .chip .ct,html body.mob #stage #p-ai .chip .n{font-size:46px!important;line-height:1.2!important}
+html body.mob #stage #p-tech .chip .n{font-size:43px!important;line-height:1.2!important}
+</style>
 </body>
 </html>
