@@ -3685,7 +3685,9 @@ document.querySelectorAll(".hnav").forEach(n=>n.querySelectorAll(".hi").forEach(
 document.querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>{ (["tech","ai","mod","des","inst"].includes(b.dataset.go))?go(b.dataset.go):soon(); }));
 $(".logo").addEventListener("click",()=>go("home"));
 const MEET={en:"https://events.manusa.com/en/nexus-web",de:"https://events.manusa.com/de/nexus-web"};
-function openMeet(){ closeNow(); $("#meetf").src=MEET[lang]||MEET.en; $("#meetov").classList.add("on"); arm(); }
+function meetFit(){ /* 22-XII: el formulari es dibuixa a la mida real del mòbil (abans s'encongia amb tot l'escenari i es veia molt petit) */ const st=document.getElementById("stage"), f=$("#meetf"); if(!st||!f) return; const k=st.getBoundingClientRect().width/st.offsetWidth; if(!k||k>=1){ f.style.cssText=""; return; } const ov=$("#meetov"), r=ov.getBoundingClientRect(), top=r.top+160*k, vh=(window.visualViewport?visualViewport.height:innerHeight); f.style.width=r.width+"px"; f.style.height=Math.max(200,Math.min(r.bottom,vh)-top)+"px"; f.style.transformOrigin="0 0"; f.style.transform="scale("+(1/k)+")"; }
+addEventListener("resize",()=>{ if($("#meetov").classList.contains("on")) meetFit(); });
+function openMeet(){ closeNow(); meetFit(); $("#meetf").src=MEET[lang]||MEET.en; $("#meetov").classList.add("on"); arm(); }
 function closeMeet(){ const o=$("#meetov"); if(!o.classList.contains("on")) return; o.classList.remove("on"); setTimeout(()=>{ if(!o.classList.contains("on")) $("#meetf").src="about:blank"; },600); }
 $(".bcta").addEventListener("click",openMeet);
 $("#mclose").addEventListener("click",()=>{ closeMeet(); arm(); });
